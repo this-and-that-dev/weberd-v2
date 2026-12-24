@@ -955,6 +955,11 @@ export function DiagramCanvas({
     source: RelationshipRouteNodePosition,
     target: RelationshipRouteNodePosition,
   ) {
+    // 좌클릭(기본 버튼)일 때만 관계선 경로 드래그를 시작한다.
+    if (event.button !== 0) {
+      return;
+    }
+
     if (!canEdit || relationshipToolActive || relationship.id !== selectedRelationshipId) {
       return;
     }
@@ -1355,6 +1360,11 @@ export function DiagramCanvas({
   }
 
   function startCanvasAreaSelection(event: React.PointerEvent<HTMLDivElement>) {
+    // 좌클릭(기본 버튼)만 영역 선택 또는 텍스트 생성을 시작하고, 휠/우클릭은 제외한다.
+    if (event.button !== 0) {
+      return;
+    }
+
     if (canvasPanActive || relationshipToolActive || isCanvasAreaSelectionBlocked(event.target)) {
       return;
     }
@@ -1966,6 +1976,10 @@ export function DiagramCanvas({
                   }
                 }}
                 onPointerDown={(event) => {
+                  if (event.button !== 0) {
+                    return;
+                  }
+
                   if (!canEdit || canvasPanActive || relationshipToolActive) {
                     return;
                   }
@@ -2051,6 +2065,10 @@ export function DiagramCanvas({
                       textNoteResizeState.current = null;
                     }}
                     onPointerDown={(event) => {
+                      if (event.button !== 0) {
+                        return;
+                      }
+
                       event.preventDefault();
                       event.stopPropagation();
 
@@ -2165,6 +2183,10 @@ export function DiagramCanvas({
                 }}
                 onDoubleClick={(event) => handleTableDoubleClick(table.id, event)}
                 onPointerDown={(event) => {
+                  if (event.button !== 0) {
+                    return;
+                  }
+
                   if (!canEdit || canvasPanActive || relationshipToolActive) {
                     return;
                   }
@@ -2377,6 +2399,10 @@ export function DiagramCanvas({
                       resizeState.current = null;
                     }}
                     onPointerDown={(event) => {
+                      if (event.button !== 0) {
+                        return;
+                      }
+
                       event.preventDefault();
                       event.stopPropagation();
 

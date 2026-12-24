@@ -19,6 +19,13 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RelationshipRouteWaypoints } from "@/features/projects/canvas/orthogonal-relationship-route";
+import {
+  getCanvasPanTrigger,
+  getNextCanvasPanScrollPosition,
+  isMiddleMouseCanvasPanEvent,
+  isPointerInsideViewportContent,
+  type CanvasPanTrigger,
+} from "@/features/projects/canvas-pan.mjs";
 import type {
   PendingRelationshipRouteChange,
   PendingTableLayoutChange,
@@ -305,9 +312,17 @@ export function CanvasZoomController({
   const [optimisticLayoutSnapshot, setOptimisticLayoutSnapshot] = useState<DiagramLayoutSnapshot | null>(null);
   const [layoutHistoryDiagramId, setLayoutHistoryDiagramId] = useState<string | null>(null);
   const [layoutRevision, setLayoutRevision] = useState(0);
+  const [isMiddlePanning, setIsMiddlePanning] = useState(false);
   const canvasScrollRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLElement>(null);
-  const panState = useRef<{ startX: number; startY: number; scrollLeft: number; scrollTop: number } | null>(null);
+  const panState = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    scrollLeft: number;
+    scrollTop: number;
+    trigger: CanvasPanTrigger;
+  } | null>(null);
   const gestureScaleRef = useRef(1);
   const hasLoadedStoredScaleRef = useRef(false);
   const hasLoadedStoredDisplayModeRef = useRef(false);
@@ -511,25 +526,179 @@ export function CanvasZoomController({
     toggleProjectWorkspaceFullscreen();
   };
 
-  const handlePanStart = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (activeTool !== "pan" || !canvasScrollRef.current) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+  const beginCanvasPan = (e: React.PointerEvent<HTMLDivElement>, trigger: CanvasPanTrigger) => {
+    const canvas = canvasScrollRef.current;
+
+    if (!canvas) {
+      return;
+    }
+
+    // 휠 클릭 드래그는 하위 테이블·텍스트·영역 선택 핸들러와 브라우저 기본 동작을 차단한 뒤 화면 이동만 수행한다.
+    e.preventDefault();
+    if (trigger === "middle") {
+      e.stopPropagation();
+      setIsMiddlePanning(true);
+    }
+
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // 합성 포인터 이벤트 등 포인터 캡처를 지원하지 않는 환경에서도 패닝 상태가 깨지지 않게 무시한다.
+    }
+
     panState.current = {
+      pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
-      scrollLeft: canvasScrollRef.current.scrollLeft,
-      scrollTop: canvasScrollRef.current.scrollTop,
+      scrollLeft: canvas.scrollLeft,
+      scrollTop: canvas.scrollTop,
+      trigger,
     };
   };
 
-  const handlePanMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (activeTool !== "pan" || !panState.current || !canvasScrollRef.current) return;
-    canvasScrollRef.current.scrollLeft = panState.current.scrollLeft - (e.clientX - panState.current.startX);
-    canvasScrollRef.current.scrollTop = panState.current.scrollTop - (e.clientY - panState.current.startY);
+  const handlePanStartCapture = (e: React.PointerEvent<HTMLDivElement>) => {
+    const canvas = canvasScrollRef.current;
+
+    if (!canvas) {
+      return;
+    }
+
+    const pointerInsideContent = isPointerInsideViewportContent({
+      clientX: e.clientX,
+      clientY: e.clientY,
+      rect: canvas.getBoundingClientRect(),
+      clientWidth: canvas.clientWidth,
+      clientHeight: canvas.clientHeight,
+    });
+    const trigger = getCanvasPanTrigger({
+      activeTool,
+      button: e.button,
+      target: e.target,
+      pointerInsideContent,
+    });
+
+    // 캡처 단계에서는 휠 클릭(가운데 버튼)만 선점해 테이블·노트 위에서도 도구 전환 없이 화면 이동이 동작하게 한다.
+    if (trigger !== "middle") {
+      return;
+    }
+
+    beginCanvasPan(e, trigger);
   };
 
-  const handlePanEnd = () => {
+  const handleMiddleMouseDownCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    const canvas = canvasScrollRef.current;
+
+    if (!canvas || !isMiddleMouseCanvasPanEvent(e)) {
+      return;
+    }
+
+    const pointerInsideContent = isPointerInsideViewportContent({
+      clientX: e.clientX,
+      clientY: e.clientY,
+      rect: canvas.getBoundingClientRect(),
+      clientWidth: canvas.clientWidth,
+      clientHeight: canvas.clientHeight,
+    });
+
+    if (!pointerInsideContent) {
+      return;
+    }
+
+    // 브라우저 기본 가운데 클릭 자동 스크롤(autoscroll) 아이콘이 뜨는 것을 막는다.
+    e.preventDefault();
+  };
+
+  const handleCanvasAuxClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isMiddleMouseCanvasPanEvent(e)) {
+      return;
+    }
+
+    // 휠 클릭 종료 시 링크 열기 등 브라우저 보조 클릭 기본 동작이 실행되지 않게 막는다.
+    e.preventDefault();
+  };
+
+  const handlePanStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    const canvas = canvasScrollRef.current;
+
+    if (!canvas || panState.current) {
+      return;
+    }
+
+    const pointerInsideContent = isPointerInsideViewportContent({
+      clientX: e.clientX,
+      clientY: e.clientY,
+      rect: canvas.getBoundingClientRect(),
+      clientWidth: canvas.clientWidth,
+      clientHeight: canvas.clientHeight,
+    });
+    const trigger = getCanvasPanTrigger({
+      activeTool,
+      button: e.button,
+      target: e.target,
+      pointerInsideContent,
+    });
+
+    if (trigger !== "tool") {
+      return;
+    }
+
+    beginCanvasPan(e, trigger);
+  };
+
+  const handlePanMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const currentPan = panState.current;
+    const canvas = canvasScrollRef.current;
+
+    if (!currentPan || currentPan.pointerId !== e.pointerId || !canvas) {
+      return;
+    }
+
+    if (currentPan.trigger === "tool" && activeTool !== "pan") {
+      panState.current = null;
+      return;
+    }
+
+    if (currentPan.trigger === "middle") {
+      e.preventDefault();
+    }
+
+    const nextScroll = getNextCanvasPanScrollPosition({
+      startX: currentPan.startX,
+      startY: currentPan.startY,
+      startScrollLeft: currentPan.scrollLeft,
+      startScrollTop: currentPan.scrollTop,
+      clientX: e.clientX,
+      clientY: e.clientY,
+    });
+    canvas.scrollLeft = nextScroll.scrollLeft;
+    canvas.scrollTop = nextScroll.scrollTop;
+  };
+
+  const handlePanEnd = (e?: React.PointerEvent<HTMLDivElement>) => {
+    const currentPan = panState.current;
+
+    if (!currentPan) {
+      return;
+    }
+
+    if (e && currentPan.pointerId !== e.pointerId) {
+      return;
+    }
+
+    if (e) {
+      try {
+        if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // 이미 포인터 캡처가 해제된 경우에도 종료 정리가 정상 완료되도록 예외를 무시한다.
+      }
+    }
+
     panState.current = null;
+    if (currentPan.trigger === "middle") {
+      setIsMiddlePanning(false);
+    }
   };
 
   const syncScrollMetrics = useCallback(() => {
@@ -861,9 +1030,18 @@ export function CanvasZoomController({
           <div
             ref={handleCanvasViewportChange}
             className={`min-h-0 h-full overflow-auto bg-[linear-gradient(90deg,var(--canvas-grid)_1px,transparent_1px),linear-gradient(180deg,var(--canvas-grid)_1px,transparent_1px)] bg-[size:24px_24px] [scrollbar-gutter:stable] ${
-              activeTool === "pan" ? "cursor-grab active:cursor-grabbing" : ""
+              isMiddlePanning
+                ? "cursor-grabbing select-none"
+                : activeTool === "pan"
+                  ? "cursor-grab active:cursor-grabbing"
+                  : ""
             }`}
+            onAuxClick={handleCanvasAuxClick}
+            onLostPointerCapture={handlePanEnd}
+            onMouseDownCapture={handleMiddleMouseDownCapture}
+            onPointerCancel={handlePanEnd}
             onPointerDown={handlePanStart}
+            onPointerDownCapture={handlePanStartCapture}
             onPointerMove={handlePanMove}
             onPointerUp={handlePanEnd}
             onScroll={syncScrollMetrics}
