@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B 추천안 - 테이블 영역 변형 비교</title>
+    <style>
+      :root {
+        --background: #f6f8fb;
+        --surface: #ffffff;
+        --surface-muted: #f3f6fa;
+        --surface-soft: #f8fafc;
+        --border: #d9e1ec;
+        --border-strong: #b9c7da;
+        --border-subtle: #e8edf4;
+        --text-primary: #101828;
+        --text-secondary: #475467;
+        --text-muted: #667085;
+        --accent: #2563eb;
+        --accent-muted: #eaf1ff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      h1, h2, p { margin: 0; }
+
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.3;
+      }
+
+      .intro p {
+        margin-top: 6px;
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        padding: 0 9px;
+        color: var(--text-muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      .option {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 10px 24px rgba(16, 24, 40, 0.05);
+      }
+
+      .option.recommended {
+        border-color: #9bbcff;
+        box-shadow: 0 14px 34px rgba(37, 99, 235, 0.13);
+      }
+
+      .option-head {
+        min-height: 124px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px;
+      }
+
+      .option.recommended .option-head {
+        background: linear-gradient(180deg, #f5f8ff 0%, #fff 100%);
+      }
+
+      .kicker {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      h2 {
+        margin-top: 6px;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .option-head p {
+        margin-top: 7px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .sidebar {
+        height: 690px;
+        background: var(--surface);
+      }
+
+      .toolbar {
+        display: grid;
+        gap: 8px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 12px;
+      }
+
+      .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 8px;
+      }
+
+      .button,
+      .icon-button,
+      .mini-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text-secondary);
+      }
+
+      .button {
+        height: 34px;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .icon-button {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .folder-more {
+        border-color: transparent;
+        background: transparent;
+      }
+
+      .folder-more:hover {
+        background: var(--surface-muted);
+      }
+
+      .search {
+        display: flex;
+        height: 34px;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        padding: 0 10px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .folder {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .folder-list {
+        padding-bottom: 16px;
+      }
+
+      .folder.selected {
+        background: var(--accent-muted);
+      }
+
+      .folder-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: start;
+        padding: 12px;
+      }
+
+      .folder-title {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .desc {
+        margin-top: 5px;
+        overflow: hidden;
+        color: var(--text-secondary);
+        display: -webkit-box;
+        font-size: 12px;
+        line-height: 1.45;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      .meta {
+        margin-top: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .table-panel {
+        margin: 0 10px 20px;
+        background: var(--surface);
+      }
+
+      .table-panel.left-line {
+        border-left: 3px solid var(--accent);
+        border-top: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        border-radius: 7px;
+      }
+
+      .table-panel.soft-band {
+        border-top: 1px solid #cfd9e8;
+        background: linear-gradient(90deg, #f9fbff 0%, #fff 38%);
+      }
+
+      .table-panel.header-chip {
+        border: 1px solid var(--border-strong);
+        border-radius: 7px;
+      }
+
+      .table-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 10px;
+      }
+
+      .left-line .table-head,
+      .header-chip .table-head {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .soft-band .table-head {
+        padding: 11px 2px 7px 10px;
+      }
+
+      .table-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .table-title .chip {
+        display: inline-flex;
+        height: 20px;
+        align-items: center;
+        border-radius: 999px;
+        background: var(--accent-muted);
+        padding: 0 7px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 850;
+      }
+
+      .table-count {
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      .mini-add {
+        width: 28px;
+        height: 28px;
+        font-size: 19px;
+      }
+
+      .table-add-icon {
+        position: relative;
+        display: inline-grid;
+        width: 16px;
+        height: 16px;
+        place-items: center;
+      }
+
+      .table-add-icon::before {
+        content: "";
+        width: 13px;
+        height: 13px;
+        border: 1.5px solid currentColor;
+        border-radius: 2px;
+        background:
+          linear-gradient(currentColor, currentColor) 50% 0 / 1px 100% no-repeat,
+          linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat;
+      }
+
+      .table-add-icon::after {
+        content: "+";
+        position: absolute;
+        right: -3px;
+        top: -5px;
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 12px;
+        font-weight: 850;
+        line-height: 1;
+      }
+
+      .table-list {
+        display: grid;
+        gap: 4px;
+        padding: 8px;
+      }
+
+      .soft-band .table-list {
+        padding: 4px 0 10px 10px;
+      }
+
+      .table-item {
+        display: grid;
+        gap: 4px;
+        border-radius: 6px;
+        padding: 8px;
+      }
+
+      .left-line .table-item.active,
+      .left-line .table-item:hover,
+      .header-chip .table-item.active,
+      .header-chip .table-item:hover {
+        background: var(--surface-muted);
+      }
+
+      .soft-band .table-item {
+        border-left: 1px solid var(--border-subtle);
+        border-radius: 0;
+        padding: 8px 8px 8px 12px;
+      }
+
+      .soft-band .table-item.active {
+        border-left-color: var(--accent);
+        background: #f4f7fc;
+      }
+
+      .table-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 850;
+        line-height: 1.25;
+      }
+
+      .physical {
+        overflow: hidden;
+        color: var(--text-secondary);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .column {
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .note-list {
+        display: grid;
+        gap: 8px;
+        padding: 12px 14px 14px;
+      }
+
+      .note {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 8px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .tag {
+        display: inline-flex;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        padding: 2px 7px;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 850;
+      }
+
+      @media (max-width: 1180px) {
+        .compare-grid { grid-template-columns: 1fr; }
+        .sidebar { height: auto; min-height: 620px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>B 추천안 기준 테이블 영역 변형</h1>
+          <p>업무 행은 그대로 두고, 선택된 업무 아래 테이블 영역의 형태만 다르게 비교했습니다.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">선택 업무에 종속</span>
+          <span class="pill">테이블 영역 가독성</span>
+          <span class="pill">패널 밀도</span>
+        </div>
+      </section>
+
+      <section class="compare-grid">
+        <article class="option">
+          <header class="option-head">
+            <span class="kicker">B-1. 연결 카드</span>
+            <h2>테이블 영역을 독립 카드처럼 묶기</h2>
+            <p>이전 추천안에 가장 가까운 형태입니다. 카드 경계가 명확해서 테이블 영역 인지가 쉽습니다.</p>
+          </header>
+          <div class="sidebar">
+            <div class="toolbar">
+              <div class="action-grid">
+                <button class="button primary">＋ 업무</button>
+                <button class="button">DDL</button>
+                <button class="icon-button">−</button>
+              </div>
+              <div class="search">⌕ 테이블 검색</div>
+            </div>
+            <section class="folder selected">
+              <div class="folder-main">
+                <div>
+                  <div class="folder-title"><span>▰</span><span>전시</span></div>
+                  <p class="desc">TEST 모델의 전시 업무 영역입니다. 기획/프로모션 테이블을 관리합니다.</p>
+                  <p class="meta">테이블 4개 · 오늘 00:16</p>
+                </div>
+                <button class="icon-button folder-more">⋯</button>
+              </div>
+              <div class="table-panel left-line">
+                <div class="table-head">
+                  <div>
+                    <span class="table-title">테이블</span>
+                    <span class="table-count">테이블 4개</span>
+                  </div>
+                  <button class="mini-add"><span class="table-add-icon" aria-hidden="true"></span></button>
+                </div>
+                <div class="table-list">
+                  <div class="table-item active"><span class="table-name">전시</span><span class="physical">DS_PROMO</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시혜택</span><span class="physical">DS_PROMO_BENE</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시요일</span><span class="physical">DS_PROMO_DAY</span><span class="column">컬럼 7개</span></div>
+                  <div class="table-item"><span class="table-name">DS_PROMO_DS_PROMO_DAYS</span><span class="physical">DS_PROMO_DS_PROMO_DAYS</span><span class="column">컬럼 3개</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="note-list">
+            <div class="note"><span class="tag">인상</span><span>가장 안정적이고 현재 UI에서 전환하기 쉽습니다.</span></div>
+            <div class="note"><span class="tag">주의</span><span>카드가 강해지면 폴더 행 전체가 조금 무거워 보일 수 있습니다.</span></div>
+          </div>
+        </article>
+
+        <article class="option recommended">
+          <header class="option-head">
+            <span class="kicker">B-2. 추천 변형</span>
+            <h2>테이블을 하위 들여쓰기 목록으로 표현</h2>
+            <p>카드 느낌을 줄이고 폴더 아래의 하위 목록처럼 보이게 합니다. 업무와 테이블의 계층이 가장 자연스럽습니다.</p>
+          </header>
+          <div class="sidebar">
+            <div class="toolbar">
+              <div class="action-grid">
+                <button class="button primary">＋ 업무</button>
+                <button class="button">DDL</button>
+                <button class="icon-button">−</button>
+              </div>
+              <div class="search">⌕ 테이블 검색</div>
+            </div>
+            <section class="folder selected">
+              <div class="folder-main">
+                <div>
+                  <div class="folder-title"><span>▰</span><span>전시</span></div>
+                  <p class="desc">TEST 모델의 전시 업무 영역입니다. 기획/프로모션 테이블을 관리합니다.</p>
+                  <p class="meta">테이블 4개 · 오늘 00:16</p>
+                </div>
+                <button class="icon-button folder-more">⋯</button>
+              </div>
+              <div class="table-panel soft-band">
+                <div class="table-head">
+                  <div>
+                    <span class="table-title">테이블</span>
+                    <span class="table-count">4개</span>
+                  </div>
+                  <button class="mini-add"><span class="table-add-icon" aria-hidden="true"></span></button>
+                </div>
+                <div class="table-list">
+                  <div class="table-item active"><span class="table-name">전시</span><span class="physical">DS_PROMO</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시혜택</span><span class="physical">DS_PROMO_BENE</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시요일</span><span class="physical">DS_PROMO_DAY</span><span class="column">컬럼 7개</span></div>
+                  <div class="table-item"><span class="table-name">DS_PROMO_DS_PROMO_DAYS</span><span class="physical">DS_PROMO_DS_PROMO_DAYS</span><span class="column">컬럼 3개</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="note-list">
+            <div class="note"><span class="tag">인상</span><span>업무 아래에 펼쳐진 하위 목록처럼 보여서 구조가 부드럽습니다.</span></div>
+            <div class="note"><span class="tag">권장</span><span>패널이 덜 답답하고, 테이블이 많은 업무에서도 스크롤 흐름이 자연스럽습니다.</span></div>
+          </div>
+        </article>
+
+        <article class="option">
+          <header class="option-head">
+            <span class="kicker">B-3. 헤더 칩 강조</span>
+            <h2>테이블 섹션을 얇은 패널로 분리</h2>
+            <p>테이블 영역 자체는 명확한 패널로 두되, 업무명은 칩이 아니라 작은 보조 정보로만 표시합니다.</p>
+          </header>
+          <div class="sidebar">
+            <div class="toolbar">
+              <div class="action-grid">
+                <button class="button primary">＋ 업무</button>
+                <button class="button">DDL</button>
+                <button class="icon-button">−</button>
+              </div>
+              <div class="search">⌕ 테이블 검색</div>
+            </div>
+            <section class="folder selected">
+              <div class="folder-main">
+                <div>
+                  <div class="folder-title"><span>▰</span><span>전시</span></div>
+                  <p class="desc">TEST 모델의 전시 업무 영역입니다. 기획/프로모션 테이블을 관리합니다.</p>
+                  <p class="meta">테이블 4개 · 오늘 00:16</p>
+                </div>
+                <button class="icon-button folder-more">⋯</button>
+              </div>
+              <div class="table-panel header-chip">
+                <div class="table-head">
+                  <div>
+                    <span class="table-title">테이블</span>
+                    <span class="table-count">전시 · 4개</span>
+                  </div>
+                  <button class="mini-add"><span class="table-add-icon" aria-hidden="true"></span></button>
+                </div>
+                <div class="table-list">
+                  <div class="table-item active"><span class="table-name">전시</span><span class="physical">DS_PROMO</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시혜택</span><span class="physical">DS_PROMO_BENE</span><span class="column">컬럼 8개</span></div>
+                  <div class="table-item"><span class="table-name">전시요일</span><span class="physical">DS_PROMO_DAY</span><span class="column">컬럼 7개</span></div>
+                  <div class="table-item"><span class="table-name">DS_PROMO_DS_PROMO_DAYS</span><span class="physical">DS_PROMO_DS_PROMO_DAYS</span><span class="column">컬럼 3개</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="note-list">
+            <div class="note"><span class="tag">인상</span><span>테이블 영역은 명확하지만 칩이 없어 덜 장식적입니다.</span></div>
+            <div class="note"><span class="tag">주의</span><span>업무명은 바로 위 업무 행에만 두고, 테이블 패널은 개수 정보만 보조로 둡니다.</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

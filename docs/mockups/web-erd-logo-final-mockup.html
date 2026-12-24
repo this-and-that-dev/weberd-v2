@@ -1,0 +1,441 @@
+<style>
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .logo-card {
+    border: 1px solid #d7dee8;
+    border-radius: 8px;
+    background: #fbfcfe;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .logo-card:hover {
+    border-color: #3f93d0;
+    box-shadow: 0 14px 34px rgba(44, 91, 133, 0.16);
+  }
+
+  .logo-card.final-card {
+    order: -2;
+    grid-column: span 2;
+    border-color: #d99b2b;
+    box-shadow: 0 18px 42px rgba(217, 155, 43, 0.18);
+  }
+
+  .logo-card.candidate-card {
+    order: 1;
+  }
+
+  .logo-stage {
+    min-height: 205px;
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(90deg, rgba(81, 106, 133, 0.08) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(81, 106, 133, 0.08) 1px, transparent 1px),
+      #f6f9fc;
+    background-size: 24px 24px;
+  }
+
+  .theme-pair-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .theme-preview {
+    display: grid;
+    place-items: center;
+    min-height: 173px;
+    border-radius: 8px;
+  }
+
+  .theme-preview.light {
+    background: #f6f9fc;
+  }
+
+  .theme-preview.dark {
+    background: #0b1624;
+  }
+
+  .theme-preview svg {
+    max-width: 100%;
+  }
+
+  .logo-body {
+    padding: 13px;
+  }
+
+  .logo-body h3 {
+    margin: 0 0 7px;
+    color: #16212f;
+    font-size: 15px;
+  }
+
+  .logo-body p {
+    min-height: 58px;
+    margin: 0;
+    color: #526173;
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+
+  .use-row {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    gap: 9px;
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top: 1px solid #e1e8f0;
+  }
+
+  .favicon-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 28px) 1fr;
+    align-items: center;
+    gap: 9px;
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top: 1px solid #e1e8f0;
+  }
+
+  .favicon-chip {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .favicon-chip.light {
+    background: #f6f9fc;
+  }
+
+  .favicon-chip.dark {
+    background: #0b1624;
+  }
+
+  .wordmark {
+    color: #16212f;
+    font-size: 16px;
+    font-weight: 780;
+    letter-spacing: 0;
+  }
+
+  .wordmark span {
+    color: #2d84c7;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .tag-row span {
+    border: 1px solid #d8e0ea;
+    border-radius: 999px;
+    padding: 3px 6px;
+    color: #395069;
+    background: #fff;
+    font-size: 10.5px;
+  }
+
+  .kept {
+    background: #eef6fd;
+  }
+
+  .new {
+    background: #f4f7f0;
+  }
+
+  .latest {
+    background: #fff7df;
+  }
+
+  @media (max-width: 1320px) {
+    .logo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .logo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .logo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<h2>Web ERD 로고 최종 후보</h2>
+<p class="subtitle">최종 H를 상단에 두고, 나머지는 후보군으로 정리했습니다. 모든 후보는 라이트/다크 배경에서 함께 비교합니다.</p>
+
+<div class="logo-grid">
+  <section class="logo-card candidate-card" data-choice="b-relationship-grid" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210"><rect x="47" y="24" width="144" height="144" rx="32" fill="#142437"/><path d="M82 73H156M82 73V119M156 73V119M82 119H156" stroke="#f8fbff" stroke-width="10" stroke-linecap="round"/><rect x="62" y="53" width="40" height="40" rx="11" fill="#3a9ad6"/><rect x="136" y="53" width="40" height="40" rx="11" fill="#25aa7a"/><rect x="62" y="99" width="40" height="40" rx="11" fill="#f0b64b"/><rect x="136" y="99" width="40" height="40" rx="11" fill="#ffffff"/><text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#25aa7a">ERD</tspan></text></svg>
+    </div>
+    <div class="logo-body"><h3>A. Relationship Grid</h3><p>더 앱 아이콘답고 단단합니다.</p><div class="tag-row"><span class="kept">기존</span><span>아이콘성</span></div><div class="use-row"><svg width="28" height="28" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="13" fill="#142437"/><rect x="16" y="18" width="13" height="13" rx="4" fill="#3a9ad6"/><rect x="35" y="18" width="13" height="13" rx="4" fill="#25aa7a"/><rect x="16" y="33" width="13" height="13" rx="4" fill="#f0b64b"/><rect x="35" y="33" width="13" height="13" rx="4" fill="#fff"/></svg><div class="wordmark">Web <span>ERD</span></div></div></div>
+  </section>
+
+
+
+
+
+  <section class="logo-card candidate-card" data-choice="h-wordmark-node" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210"><rect x="40" y="34" width="158" height="118" rx="28" fill="#ffffff" stroke="#15283d" stroke-width="7"/><text x="119" y="98" text-anchor="middle" fill="#15283d" font-size="46" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text><path d="M63 121H92M146 121H175" stroke="#2d84c7" stroke-width="8" stroke-linecap="round"/><circle cx="63" cy="121" r="9" fill="#f2b84f"/><circle cx="175" cy="121" r="9" fill="#22a77c"/><path d="M92 121C105 139 132 139 146 121" fill="none" stroke="#15283d" stroke-width="6" stroke-linecap="round"/><text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#2d84c7">ERD</tspan></text></svg>
+    </div>
+    <div class="logo-body"><h3>B. ERD Word Node</h3><p>ERD 글자 자체를 심볼 중심에 둡니다.</p><div class="tag-row"><span class="new">신규</span><span>즉시 인지</span></div><div class="use-row"><svg width="28" height="28" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="13" fill="#fff" stroke="#15283d" stroke-width="4"/><text x="32" y="35" text-anchor="middle" fill="#15283d" font-size="15" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text></svg><div class="wordmark">Web <span>ERD</span></div></div></div>
+  </section>
+
+  <section class="logo-card candidate-card" data-choice="k-square-erd-grid" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="Square ERD grid logo">
+        <rect x="54" y="22" width="130" height="130" rx="26" fill="#102235"/>
+        <path d="M76 59H162M76 91H162M76 123H162" stroke="#29405a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M91 44V138M129 44V138" stroke="#29405a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M77 48H64V136H77M161 48H174V136H161" fill="none" stroke="#f8fbff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="82" y="57" width="35" height="29" rx="7" fill="#2d84c7"/>
+        <rect x="126" y="57" width="31" height="29" rx="7" fill="#22a77c"/>
+        <rect x="104" y="104" width="36" height="27" rx="7" fill="#f2b84f"/>
+        <path d="M117 72H126M122 86V104" stroke="#f8fbff" stroke-width="5" stroke-linecap="round"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#102235">ERD</tspan></text>
+      </svg>
+    </div>
+    <div class="logo-body">
+      <h3>C. Square ERD Grid</h3>
+      <p>B/D/J를 합친 정사각형 심볼입니다. 개발자 괄호와 캔버스 그리드가 함께 보입니다.</p>
+      <div class="tag-row"><span class="latest">추가</span><span>정사각형</span><span>균형형</span></div>
+      <div class="use-row">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#102235"/>
+          <path d="M18 22H46M18 32H46M18 42H46M24 16V48M39 16V48" stroke="#29405a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20 18H15V46H20M44 18H49V46H44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="23" y="23" width="11" height="9" rx="3" fill="#2d84c7"/>
+          <rect x="36" y="23" width="10" height="9" rx="3" fill="#22a77c"/>
+          <rect x="30" y="38" width="11" height="8" rx="3" fill="#f2b84f"/>
+        </svg>
+        <div class="wordmark">Web <span>ERD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-card candidate-card" data-choice="l-square-word-canvas" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="Square word canvas logo">
+        <rect x="53" y="22" width="132" height="132" rx="27" fill="#ffffff" stroke="#15283d" stroke-width="8"/>
+        <path d="M75 55H163M75 83H163M75 111H163" stroke="#e1e9f2" stroke-width="6" stroke-linecap="round"/>
+        <path d="M91 43V133M147 43V133" stroke="#e1e9f2" stroke-width="6" stroke-linecap="round"/>
+        <text x="119" y="94" text-anchor="middle" fill="#15283d" font-size="38" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+        <rect x="72" y="114" width="28" height="23" rx="7" fill="#2d84c7"/>
+        <rect x="139" y="114" width="28" height="23" rx="7" fill="#22a77c"/>
+        <path d="M100 126C113 142 128 142 139 126" fill="none" stroke="#f2b84f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="100" cy="126" r="6" fill="#f2b84f"/>
+        <circle cx="139" cy="126" r="6" fill="#f2b84f"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#2d84c7">ERD</tspan></text>
+      </svg>
+    </div>
+    <div class="logo-body">
+      <h3>D. Square Word Canvas</h3>
+      <p>H/J를 더 강하게 합친 정사각형 로고입니다. 작은 크기에서도 ERD 글자가 먼저 읽힙니다.</p>
+      <div class="tag-row"><span class="latest">추가</span><span>정사각형</span><span>직관형</span></div>
+      <div class="use-row">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" stroke="#15283d" stroke-width="4"/>
+          <path d="M17 21H47M17 31H47M17 41H47M24 16V48M41 16V48" stroke="#e1e9f2" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="32" y="34" text-anchor="middle" fill="#15283d" font-size="15" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+          <path d="M22 43C28 50 36 50 42 43" fill="none" stroke="#f2b84f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wordmark">Web <span>ERD</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="logo-card candidate-card" data-choice="n-connected-word-canvas" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="Connected square word canvas logo">
+        <rect x="54" y="22" width="130" height="130" rx="26" fill="#102235"/>
+        <path d="M78 58H160M78 92H160M78 126H160M92 45V138M146 45V138" stroke="#263d57" stroke-width="6" stroke-linecap="round"/>
+        <text x="119" y="89" text-anchor="middle" fill="#f8fbff" font-size="36" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+        <rect x="72" y="112" width="27" height="23" rx="7" fill="#2d84c7"/>
+        <rect x="139" y="112" width="27" height="23" rx="7" fill="#22a77c"/>
+        <path d="M99 124C113 108 126 108 139 124" fill="none" stroke="#f2b84f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="99" cy="124" r="6" fill="#f2b84f"/>
+        <circle cx="139" cy="124" r="6" fill="#f2b84f"/>
+        <path d="M86 112V101M153 112V101" stroke="#f8fbff" stroke-width="5" stroke-linecap="round"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#102235">ERD</tspan></text>
+      </svg>
+    </div>
+    <div class="logo-body">
+      <h3>E. Connected Word Canvas</h3>
+      <p>L을 더 아이콘답게 압축했습니다. 어두운 정사각형 안에서 ERD와 관계선이 한 덩어리로 보입니다.</p>
+      <div class="tag-row"><span class="latest">L 개선</span><span>앱 아이콘</span><span>응집감</span></div>
+      <div class="use-row">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#102235"/>
+          <path d="M18 23H46M18 34H46M18 45H46M24 16V48M40 16V48" stroke="#263d57" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="32" y="31" text-anchor="middle" fill="#f8fbff" font-size="13" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+          <rect x="18" y="39" width="10" height="8" rx="3" fill="#2d84c7"/>
+          <rect x="36" y="39" width="10" height="8" rx="3" fill="#22a77c"/>
+          <path d="M28 43C31 37 34 37 36 43" fill="none" stroke="#f2b84f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wordmark">Web <span>ERD</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="logo-card candidate-card" data-choice="k-refined-word-canvas-balanced" onclick="toggleSelect(this)">
+    <div class="logo-stage">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="Balanced refined word canvas logo">
+        <rect x="54" y="22" width="130" height="130" rx="26" fill="#ffffff" stroke="#15283d" stroke-width="8"/>
+        <path d="M77 62H161M77 121H161M91 45V137M147 45V137" stroke="#e2eaf2" stroke-width="6" stroke-linecap="round"/>
+        <text x="119" y="82" text-anchor="middle" fill="#15283d" font-size="34" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+        <path d="M96 88L85 103M142 88L153 103" stroke="#15283d" stroke-width="5" stroke-linecap="round"/>
+        <rect x="70" y="103" width="35" height="28" rx="8" fill="#2d84c7"/>
+        <rect x="133" y="103" width="35" height="28" rx="8" fill="#22a77c"/>
+        <path d="M105 117H133" stroke="#f2b84f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="105" cy="117" r="7" fill="#f2b84f"/>
+        <circle cx="133" cy="117" r="7" fill="#f2b84f"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#2d84c7">ERD</tspan></text>
+      </svg>
+    </div>
+    <div class="logo-body">
+      <h3>F. Refined Word Canvas Soft</h3>
+      <p>J의 열린 느낌은 유지하고, ERD 양쪽에서 테이블로 짧은 사선 관계선이 내려오는 균형형입니다.</p>
+      <div class="tag-row"><span class="latest">J 개선</span><span>사선 관계선</span><span>라벨 없음</span></div>
+      <div class="use-row">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" stroke="#15283d" stroke-width="4"/>
+          <path d="M17 24H47M17 43H47M24 16V48M41 16V48" stroke="#e2eaf2" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="32" y="30" text-anchor="middle" fill="#15283d" font-size="12" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+          <path d="M27 32L23 39M37 32L41 39" stroke="#15283d" stroke-width="2" stroke-linecap="round"/>
+          <rect x="18" y="39" width="12" height="8" rx="3" fill="#2d84c7"/>
+          <rect x="36" y="39" width="12" height="8" rx="3" fill="#22a77c"/>
+          <path d="M30 43H36" stroke="#f2b84f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wordmark">Web <span>ERD</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+  <section class="logo-card final-card" data-choice="m-white-orthogonal-gold" onclick="toggleSelect(this)">
+    <div class="logo-stage theme-pair-stage">
+      <div class="theme-preview light">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="White orthogonal gold relationship logo">
+        <rect x="54" y="22" width="130" height="130" rx="26" fill="#ffffff" stroke="#15283d" stroke-width="8"/>
+        <path d="M78 59H160M78 92H160M78 125H160M92 45V138M146 45V138" stroke="#e2eaf2" stroke-width="6" stroke-linecap="round"/>
+        <text x="119" y="81" text-anchor="middle" fill="#15283d" font-size="38" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+        <path d="M87 92V106M151 92V106" stroke="#d99b2b" stroke-width="4" stroke-linecap="round"/>
+        <rect x="72" y="106" width="31" height="26" rx="8" fill="#2d84c7"/>
+        <rect x="136" y="106" width="31" height="26" rx="8" fill="#22a77c"/>
+        <path d="M103 119H136" stroke="#d99b2b" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="103" cy="119" r="6.5" fill="#d99b2b"/>
+        <circle cx="136" cy="119" r="6.5" fill="#d99b2b"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#2d84c7">ERD</tspan></text>
+      </svg>
+      </div>
+      <div class="theme-preview dark">
+      <svg width="166" height="146" viewBox="0 0 238 210" role="img" aria-label="Dark orthogonal gold relationship logo">
+        <rect x="54" y="22" width="130" height="130" rx="26" fill="#132a40" stroke="#b8c7d8" stroke-width="7"/>
+        <path d="M78 59H160M78 92H160M78 125H160M92 45V138M146 45V138" stroke="#37526d" stroke-width="6" stroke-linecap="round"/>
+        <text x="119" y="81" text-anchor="middle" fill="#f8fbff" font-size="38" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+        <path d="M87 92V106M151 92V106" stroke="#d99b2b" stroke-width="4" stroke-linecap="round"/>
+        <rect x="72" y="106" width="31" height="26" rx="8" fill="#2d84c7"/>
+        <rect x="136" y="106" width="31" height="26" rx="8" fill="#22a77c"/>
+        <path d="M103 119H136" stroke="#d99b2b" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="103" cy="119" r="6.5" fill="#d99b2b"/>
+        <circle cx="136" cy="119" r="6.5" fill="#d99b2b"/>
+        <text x="119" y="195" text-anchor="middle" fill="#16212f" font-size="28" font-weight="800" font-family="Inter, Arial, sans-serif">Web <tspan fill="#102235">ERD</tspan></text>
+      </svg>
+      </div>
+    </div>
+    <div class="logo-body">
+      <h3>최종 H. Orthogonal Gold Pair</h3>
+      <p>라이트/다크를 한 카드에서 비교합니다. 다크 버전은 외곽선과 내부 그리드 대비를 높였습니다.</p>
+      <div class="tag-row"><span class="latest">라이트</span><span>다크</span><span>직각 직선</span><span>굵은 골드</span></div>
+      <div class="favicon-pair">
+        <div class="favicon-chip light">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" stroke="#15283d" stroke-width="4"/>
+          <path d="M18 23H46M18 34H46M18 45H46M24 16V48M40 16V48" stroke="#e2eaf2" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="32" y="30" text-anchor="middle" fill="#15283d" font-size="13.5" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+          <path d="M23 34V38M41 34V38" stroke="#d99b2b" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="18" y="38" width="11" height="9" rx="3" fill="#2d84c7"/>
+          <rect x="35" y="38" width="11" height="9" rx="3" fill="#22a77c"/>
+          <path d="M29 42.5H35" stroke="#d99b2b" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="29" cy="42.5" r="2.3" fill="#d99b2b"/>
+          <circle cx="35" cy="42.5" r="2.3" fill="#d99b2b"/>
+        </svg>
+        </div>
+        <div class="favicon-chip dark">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="12" fill="#132a40" stroke="#b8c7d8" stroke-width="3.5"/>
+          <path d="M18 23H46M18 34H46M18 45H46M24 16V48M40 16V48" stroke="#37526d" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="32" y="30" text-anchor="middle" fill="#f8fbff" font-size="13.5" font-weight="850" font-family="Inter, Arial, sans-serif">ERD</text>
+          <path d="M23 34V38M41 34V38" stroke="#d99b2b" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="18" y="38" width="11" height="9" rx="3" fill="#2d84c7"/>
+          <rect x="35" y="38" width="11" height="9" rx="3" fill="#22a77c"/>
+          <path d="M29 42.5H35" stroke="#d99b2b" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="29" cy="42.5" r="2.3" fill="#d99b2b"/>
+          <circle cx="35" cy="42.5" r="2.3" fill="#d99b2b"/>
+        </svg>
+        </div>
+        <div class="wordmark">Web <span>ERD</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll(".logo-card.candidate-card .logo-stage").forEach((stage) => {
+    if (stage.classList.contains("theme-pair-stage")) {
+      return;
+    }
+
+    const svg = stage.querySelector("svg");
+    if (!svg) {
+      return;
+    }
+
+    const lightPreview = document.createElement("div");
+    lightPreview.className = "theme-preview light";
+    const darkPreview = document.createElement("div");
+    darkPreview.className = "theme-preview dark";
+
+    lightPreview.append(svg);
+    darkPreview.append(svg.cloneNode(true));
+
+    stage.classList.add("theme-pair-stage");
+    stage.replaceChildren(lightPreview, darkPreview);
+  });
+</script>

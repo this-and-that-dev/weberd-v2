@@ -1,0 +1,2087 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>피드백 상세 하단 리뷰 섹션 목업</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --surface-muted: #f3f5f8;
+        --border: #d9dee7;
+        --text: #151922;
+        --text-secondary: #4f5b6d;
+        --text-muted: #7a8494;
+        --accent: #246bfe;
+        --accent-strong: #174fd3;
+        --accent-soft: #e8f0ff;
+        --ok: #0f8f5f;
+        --warn: #a05a00;
+        --danger: #b42318;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+
+      main {
+        width: min(100%, 1024px);
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+
+      button,
+      select {
+        font: inherit;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .detail-card,
+      .side-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .detail-card {
+        padding: 20px;
+      }
+
+      .side-card {
+        padding: 16px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        height: 32px;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: var(--text);
+      }
+
+      .title {
+        margin-top: 16px;
+        font-size: 24px;
+        line-height: 1.25;
+        letter-spacing: 0;
+      }
+
+      .sub {
+        margin-top: 8px;
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        min-height: 28px;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0 10px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .badge.bug {
+        border-color: #ffd0c8;
+        background: #fff5f3;
+        color: #b42318;
+      }
+
+      .badge.high {
+        border-color: #f8d79b;
+        background: #fff8ea;
+        color: #9a5a00;
+      }
+
+      .badge.ok {
+        border-color: #bfe7d2;
+        background: #effbf5;
+        color: var(--ok);
+      }
+
+      .status-form {
+        display: inline-flex;
+        height: 28px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+      }
+
+      .status-form select {
+        height: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0 4px 0 10px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+        outline: 0;
+      }
+
+      .status-form button {
+        height: 100%;
+        border: 0;
+        border-left: 1px solid var(--border);
+        background: transparent;
+        padding: 0 10px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .content-block {
+        margin-top: 24px;
+      }
+
+      .content-block h2,
+      .side-card h2 {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .content-box {
+        margin-top: 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 12px;
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+
+      .attachment-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .attachment {
+        min-height: 92px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(36, 107, 254, 0.08), rgba(15, 143, 95, 0.08)),
+          var(--surface-muted);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .side-list {
+        margin-top: 4px;
+      }
+
+      .info-row {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+
+      .info-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .info-row dt {
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .info-row dd {
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .info-row a {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        gap: 6px;
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .review-area {
+        margin-top: 24px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: 0;
+      }
+
+      .review-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .review-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .review-help {
+        margin-top: 4px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .review-progress {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        align-items: start;
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 12px;
+      }
+
+      .review-progress::before {
+        content: "";
+        position: absolute;
+        top: 42px;
+        left: calc(100% / 6);
+        right: calc(100% / 6);
+        height: 2px;
+        background: #d9dee7;
+      }
+
+      .review-progress-step {
+        position: relative;
+        display: grid;
+        gap: 6px;
+        justify-items: center;
+        color: var(--text-secondary);
+        font-weight: 800;
+      }
+
+      .review-progress-dot {
+        position: relative;
+        z-index: 1;
+        width: 10px;
+        height: 10px;
+        border: 2px solid #d9dee7;
+        border-radius: 999px;
+        background: var(--surface);
+      }
+
+      .review-progress-text {
+        display: grid;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .review-progress-name {
+        color: inherit;
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1.25;
+      }
+
+      .review-progress-state {
+        display: inline-flex;
+        min-height: 19px;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface-muted);
+        padding: 0 7px;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .review-progress-step.done {
+        color: var(--text);
+      }
+
+      .review-progress-step.done .review-progress-state {
+        border-color: #ccebdd;
+        background: #effbf5;
+        color: var(--ok);
+      }
+
+      .review-progress-step.done .review-progress-dot {
+        border-color: var(--ok);
+        background: var(--ok);
+      }
+
+      .review-progress-step.active {
+        color: var(--accent);
+      }
+
+      .review-progress-step.active .review-progress-name {
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .review-progress-step:not(.done):not(.active) {
+        color: var(--text-secondary);
+      }
+
+      .review-progress-step.active .review-progress-dot {
+        border-color: var(--accent);
+        background: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      .review-progress-step.active .review-progress-state {
+        border-color: #c8d8ff;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 900;
+      }
+
+      .review-progress-step:not(.done):not(.active) .review-progress-state {
+        border-color: #d9dee7;
+        background: #f8f9fb;
+        color: var(--text-secondary);
+      }
+
+      .panel-actions button {
+        min-height: 32px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 0 10px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .panel-actions .primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .stage-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .stage-row {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .stage-row.current {
+        border-color: var(--accent);
+      }
+
+      .stage-row.pending {
+        background: #f8f9fb;
+      }
+
+      .stage-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+      }
+
+      .stage-summary-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .stage-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .stage-title-row h3 {
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+
+      .stage-status {
+        display: inline-flex;
+        min-height: 22px;
+        align-items: center;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        padding: 0 8px;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .stage-status.done {
+        background: #effbf5;
+        color: var(--ok);
+      }
+
+      .stage-status.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .stage-summary-text {
+        margin-top: 5px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .stage-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-secondary);
+        padding: 0;
+      }
+
+      .stage-toggle:hover:not([disabled]),
+      .stage-toggle:focus-visible {
+        background: var(--surface-muted);
+        color: var(--text);
+      }
+
+      .stage-toggle::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg) translate(-1px, -1px);
+        transition: transform 0.16s ease;
+      }
+
+      .stage-toggle[aria-expanded="true"]::before {
+        transform: rotate(225deg) translate(-1px, -1px);
+      }
+
+      .stage-toggle[disabled] {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .stage-toggle.current::before {
+        width: 8px;
+        height: 8px;
+        border: 0;
+        border-radius: 999px;
+        background: currentColor;
+        transform: none;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      .stage-content {
+        display: none;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 12px;
+      }
+
+      .stage-row.open .stage-content,
+      .stage-row.current .stage-content {
+        display: block;
+      }
+
+      .stage-row.current .stage-toggle {
+        display: none;
+      }
+
+      .stage-note {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 10px;
+      }
+
+      .stage-note label {
+        display: block;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .stage-note p {
+        margin-top: 5px;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .stage-work-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .stage-detail-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 12px;
+      }
+
+      .stage-card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .stage-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .stage-chip {
+        display: inline-flex;
+        min-height: 30px;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        padding: 0 10px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .stage-chip.strong {
+        border-color: transparent;
+        background: #eef1f5;
+        color: var(--text);
+      }
+
+      .stage-time {
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .stage-section {
+        margin-top: 12px;
+      }
+
+      .stage-section:first-of-type {
+        margin-top: 0;
+      }
+
+      .stage-section h4 {
+        margin: 0 0 5px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .stage-section p {
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .stage-section ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .stage-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 14px;
+        margin-top: 12px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .stage-meta-item {
+        display: flex;
+        min-width: 0;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .stage-control-box {
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 10px;
+      }
+
+      .stage-control-box label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .scope-current {
+        display: grid;
+      }
+
+      .scope-current code {
+        border-radius: 4px;
+        background: transparent;
+        padding: 0;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .scope-change {
+        display: grid;
+        gap: 8px;
+      }
+
+      .scope-change summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .scope-change summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .scope-change summary:hover,
+      .scope-change summary:focus-visible {
+        color: var(--accent);
+        outline: 0;
+      }
+
+      .scope-change[open] summary {
+        color: var(--accent);
+      }
+
+      .scope-change-panel {
+        display: grid;
+        gap: 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface-muted);
+        padding: 8px;
+      }
+
+      .scope-change:not([open]) .scope-change-panel {
+        display: none;
+      }
+
+      .scope-change-help {
+        color: var(--text-muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .scope-disclosure {
+        display: inline-flex;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: var(--text-muted);
+      }
+
+      .scope-disclosure:hover {
+        background: var(--surface-muted);
+        color: var(--accent);
+      }
+
+      .scope-disclosure::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 0.16s ease;
+      }
+
+      .scope-change[open] .scope-disclosure::before {
+        transform: rotate(135deg);
+      }
+
+      .scope-combobox {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .scope-input-wrap {
+        position: relative;
+      }
+
+      .scope-input-wrap input {
+        min-height: 36px;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 0 36px 0 10px;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        outline: 0;
+      }
+
+      .scope-input-wrap input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(36, 107, 254, 0.08);
+      }
+
+      .scope-caret {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        color: var(--text-secondary);
+        font-size: 18px;
+        font-weight: 800;
+        transform: translateY(-52%);
+      }
+
+      .scope-options {
+        position: absolute;
+        z-index: 2;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        max-height: 260px;
+        overflow: auto;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 12px 22px rgba(21, 25, 34, 0.12);
+      }
+
+      .scope-option {
+        display: grid;
+        gap: 2px;
+        padding: 10px 12px;
+      }
+
+      .scope-option.active {
+        background: #edf4ff;
+      }
+
+      .scope-option strong {
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .scope-option.active strong {
+        color: var(--accent);
+      }
+
+      .scope-option span {
+        color: var(--text-secondary);
+        font-size: 12px;
+      }
+
+      .scope-combobox button {
+        min-height: 36px;
+        border: 1px solid #c9d6f5;
+        border-radius: 8px;
+        background: #eef3ff;
+        padding: 0 12px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .inline-control {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .inline-control input,
+      .inline-control select,
+      .stage-control-box textarea {
+        min-height: 36px;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 0 10px;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        outline: 0;
+      }
+
+      .stage-control-box textarea {
+        min-height: 82px;
+        resize: vertical;
+        padding-top: 10px;
+        line-height: 1.5;
+      }
+
+      .inline-control input:focus,
+      .inline-control select:focus,
+      .stage-control-box textarea:focus {
+        border-color: var(--accent);
+      }
+
+      .inline-control button,
+      .stage-submit-row button {
+        min-height: 36px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        background: var(--accent);
+        padding: 0 14px;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .stage-submit-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .stage-submit-row .secondary {
+        border-color: var(--border);
+        background: var(--surface);
+        color: var(--text-secondary);
+      }
+
+      .check-row {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .review-area .review-help {
+        max-width: 620px;
+      }
+
+      .b-stage-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .b-stage-card.current {
+        border-color: var(--accent);
+      }
+
+      .b-stage-body {
+        display: grid;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .b-stage-card:not(.open):not(.current) .b-stage-body {
+        display: none;
+      }
+
+      .b-confirmed,
+      .b-log {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 10px;
+      }
+
+      .b-input {
+        padding: 0;
+      }
+
+      .b-conversation {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+      }
+
+      .b-conversation .b-log {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .b-conversation .b-input.chat-composer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .b-confirmed {
+        background: var(--surface);
+      }
+
+      .b-block-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .b-block-title h4 {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .b-block-title span {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .b-value-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .b-value {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .b-value dt {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .b-value dd {
+        margin: 0;
+        min-width: 0;
+      }
+
+      .file-summary {
+        display: grid;
+        gap: 6px;
+      }
+
+      .file-summary details {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 8px 10px;
+      }
+
+      .file-summary summary {
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .file-summary ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .file-summary-note {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .b-log-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .b-log-entry {
+        display: grid;
+        gap: 4px;
+        width: min(78%, 520px);
+      }
+
+      .b-log-entry.ai {
+        justify-self: start;
+      }
+
+      .b-log-entry.user {
+        justify-self: end;
+        width: min(70%, 470px);
+        margin-left: auto;
+      }
+
+      .b-log-item {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 8px 10px;
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .b-log-entry.ai .b-log-item {
+        border-color: var(--border);
+        background: var(--surface);
+      }
+
+      .b-log-entry.user .b-log-item {
+        border-color: #c8d8ff;
+        background: #f4f7ff;
+      }
+
+      .b-log-entry.pending .b-log-item {
+        border-color: #8fb0ff;
+        box-shadow: 0 0 0 3px rgba(36, 107, 254, 0.06);
+      }
+
+      .b-log-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 2px;
+        color: var(--text-secondary);
+        font-size: 11px;
+      }
+
+      .b-log-entry.user .b-log-meta {
+        justify-content: flex-end;
+      }
+
+      .b-log-state {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .b-log-state.pending {
+        color: var(--accent);
+      }
+
+      .b-log-meta strong {
+        color: var(--text-secondary);
+        font-size: 11px;
+      }
+
+      .b-log-entry.user .b-log-meta strong {
+        color: var(--accent);
+      }
+
+      .b-log-time {
+        padding: 0 2px;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .b-log-entry.user .b-log-time {
+        text-align: right;
+      }
+
+      .b-log-messages {
+        display: grid;
+        gap: 6px;
+      }
+
+      .b-log-messages p {
+        margin: 0;
+      }
+
+      .b-log-message {
+        position: relative;
+        display: grid;
+        gap: 4px;
+        margin: -4px -6px;
+        border-radius: 6px;
+        padding: 4px 6px 32px;
+        transition: background 0.16s ease;
+      }
+
+      .b-log-message:hover,
+      .b-log-message:focus-within {
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .b-log-actions {
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 2px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.16s ease;
+        z-index: 2;
+      }
+
+      .b-log-message:hover .b-log-actions,
+      .b-log-message:focus-within .b-log-actions {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .b-log-actions button {
+        display: inline-grid;
+        width: 26px;
+        height: 26px;
+        place-items: center;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        padding: 0;
+        color: var(--text-secondary);
+      }
+
+      .b-log-actions button:hover,
+      .b-log-actions button:focus-visible {
+        background: rgba(36, 107, 254, 0.08);
+        color: var(--accent);
+      }
+
+      .b-log-actions .danger {
+        color: var(--danger);
+      }
+
+      .b-log-actions svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      .message-input {
+        position: relative;
+        background: var(--surface);
+      }
+
+      .message-input:focus-within {
+        background: #ffffff;
+      }
+
+      .b-input textarea {
+        width: 100%;
+        min-height: 84px;
+        resize: none;
+        border: 0;
+        background: transparent;
+        padding: 12px 64px 12px 12px;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+        outline: 0;
+        overflow: hidden;
+        field-sizing: content;
+      }
+
+      .b-input textarea::placeholder {
+        color: #8b95a6;
+      }
+
+      .b-input textarea:focus {
+        border-color: transparent;
+      }
+
+      .b-input:not(.chat-composer) textarea {
+        min-height: 82px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 64px 10px 10px;
+      }
+
+      .message-send {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        padding: 0;
+        transition: background 0.16s ease;
+      }
+
+      .message-send::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid currentColor;
+        border-left: 2px solid currentColor;
+        transform: rotate(45deg) translate(1px, 1px);
+      }
+
+      .message-send::after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 10px;
+        border-radius: 999px;
+        background: currentColor;
+        transform: translateY(2px);
+      }
+
+      .message-send:hover,
+      .message-send:focus-visible {
+        background: #1f5fe7;
+        color: #ffffff;
+      }
+
+      .review-panel {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .panel-head h3 {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      .panel-body {
+        padding: 12px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .review-field {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 10px;
+      }
+
+      .review-field label {
+        display: block;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .review-field p {
+        margin-top: 5px;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .basis {
+        margin-top: 8px;
+        border-color: var(--accent);
+        background: #f8fbff;
+      }
+
+      .basis ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .panel-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        border-top: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 8px;
+      }
+
+      .message {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .avatar {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 999px;
+        background: #e8ecf3;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .bubble {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 8px;
+      }
+
+      .bubble-meta {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .bubble p {
+        margin-top: 4px;
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .reply-form {
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        padding: 10px;
+      }
+
+      .reply-form label {
+        display: block;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .reply-form textarea {
+        width: 100%;
+        min-height: 72px;
+        margin-top: 6px;
+        resize: vertical;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 9px;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        outline: 0;
+      }
+
+      .reply-form textarea:focus {
+        border-color: var(--accent);
+      }
+
+      @media (max-width: 960px) {
+        main {
+          padding: 16px;
+        }
+
+        .page-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .attachment-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stage-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .review-progress {
+          grid-template-columns: 1fr;
+          align-items: stretch;
+        }
+
+        .review-progress::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="page-grid">
+        <section class="detail-card">
+          <a class="back-link" href="#">← 피드백 목록으로 가기</a>
+
+          <h1 class="title">테이블 상세 패널 컬럼 타입 표시 오류</h1>
+          <p class="sub">kang · 2026. 6. 6. 오전 10:02</p>
+
+          <div class="badges">
+            <span class="badge bug">버그</span>
+            <span class="badge high">높음</span>
+            <form class="status-form">
+              <label hidden for="feedback-status">상태</label>
+              <select id="feedback-status" name="status">
+                <option>신규</option>
+                <option>검토 중</option>
+                <option>처리 완료</option>
+                <option>보류</option>
+              </select>
+              <button type="button">상태 저장</button>
+            </form>
+          </div>
+
+          <section class="content-block">
+            <h2>오류/요청 위치</h2>
+            <p class="content-box">프로젝트 작업 화면 · 테이블 상세 패널</p>
+          </section>
+
+          <section class="content-block">
+            <h2>내용</h2>
+            <p class="content-box">테이블 상세 패널에서 컬럼 타입이 일부 축약되어 보이고, 길이와 정밀도 정보가 누락됩니다.</p>
+          </section>
+
+          <section class="content-block">
+            <h2>기대 동작</h2>
+            <p class="content-box">varchar(255), decimal(12,2)처럼 타입 수치 정보가 모두 표시되어야 합니다.</p>
+          </section>
+
+          <section class="content-block">
+            <h2>첨부파일</h2>
+            <div class="attachment-grid">
+              <div class="attachment">table-detail-type.png</div>
+              <div class="attachment">expected-column-view.webp</div>
+            </div>
+          </section>
+
+          <section class="review-area" aria-label="피드백 리뷰">
+            <div class="review-head">
+              <div>
+                <h2 class="review-title">피드백 리뷰</h2>
+                <p class="review-help">단계별 최종 내용과 진행 기록을 함께 관리합니다.</p>
+              </div>
+            </div>
+
+            <div class="review-progress" aria-label="피드백 리뷰 단계">
+              <span class="review-progress-step done">
+                <span class="review-progress-text">
+                  <span class="review-progress-name">검토</span>
+                </span>
+                <span class="review-progress-dot" aria-hidden="true"></span>
+                <span class="review-progress-state">완료</span>
+              </span>
+              <span class="review-progress-step active" aria-current="step">
+                <span class="review-progress-text">
+                  <span class="review-progress-name">진행 및 테스트</span>
+                </span>
+                <span class="review-progress-dot" aria-hidden="true"></span>
+                <span class="review-progress-state">현재 단계</span>
+              </span>
+              <span class="review-progress-step">
+                <span class="review-progress-text">
+                  <span class="review-progress-name">반영</span>
+                </span>
+                <span class="review-progress-dot" aria-hidden="true"></span>
+                <span class="review-progress-state">대기</span>
+              </span>
+            </div>
+
+            <div class="stage-list">
+              <article class="b-stage-card open" data-stage-row>
+                <div class="stage-summary">
+                  <div class="stage-summary-main">
+                    <div>
+                      <div class="stage-title-row">
+                        <h3>검토</h3>
+                        <span class="stage-status done">완료</span>
+                      </div>
+                      <p class="stage-summary-text">기준 문서 지정 완료 · 기획서 기준 불일치와 수정 방향 확정</p>
+                    </div>
+                  </div>
+                  <button class="stage-toggle" type="button" aria-expanded="true" aria-label="접기">
+                    <span class="visually-hidden">접기</span>
+                  </button>
+                </div>
+
+                <div class="b-stage-body">
+                  <div class="b-confirmed">
+                    <dl class="b-value-list">
+                      <div class="b-value">
+                        <dt>기획서 기준 불일치</dt>
+                        <dd>현재 DDL 복사 버튼은 navigator.clipboard.writeText(script)를 직접 호출하고 실패 처리나 대체 복사 경로가 없습니다. HTTP 접속, 브라우저 권한, 클립보드 API 제한 환경에서는 버튼이 눌려도 사용자에게 실패 원인이 표시되지 않을 수 있습니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>수정 방향/결과</dt>
+                        <dd>수정 필요: 클립보드 쓰기 실패를 catch해 실패 상태와 안내를 표시하고, 가능하면 선택 가능한 스크립트 영역을 함께 제공해 수동 복사를 지원합니다. 성공/실패 상태 문구와 HTTP 환경에서의 fallback 동작 테스트를 추가합니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>기준 문서</dt>
+                        <dd>
+                          <div class="scope-current">
+                            <details class="scope-change">
+                              <summary aria-label="기준 문서 다시 지정">
+                                <code>docs/planning/features/tables.md</code>
+                                <span class="scope-disclosure" aria-hidden="true"></span>
+                              </summary>
+                              <div class="scope-change-panel">
+                                <div class="scope-combobox">
+                                  <div class="scope-input-wrap">
+                                    <input id="b-scope-document" value="fe" aria-label="기준 문서 검색" placeholder="문서명 또는 파일명 입력" />
+                                    <span class="scope-caret">⌄</span>
+                                    <div class="scope-options" role="listbox" aria-label="기준 문서 후보">
+                                      <div class="scope-option active" role="option" aria-selected="true">
+                                        <strong>피드백 리뷰 기능 기획</strong>
+                                        <span>feedback-review.md</span>
+                                      </div>
+                                      <div class="scope-option" role="option">
+                                        <strong>버그 및 신규 기능 제보 수집 기능 기획</strong>
+                                        <span>feedback.md</span>
+                                      </div>
+                                      <div class="scope-option" role="option">
+                                        <strong>테이블 관리 기능 기획</strong>
+                                        <span>tables.md</span>
+                                      </div>
+                                      <div class="scope-option" role="option">
+                                        <strong>ERD 편집기 기능 기획</strong>
+                                        <span>erd-editor.md</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <button type="button">선택</button>
+                                </div>
+                                <p class="scope-change-help">기준 문서를 변경하면 현재 검토 내용 재확인이 필요합니다.</p>
+                              </div>
+                            </details>
+                          </div>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="b-conversation">
+                    <div class="b-log">
+                      <div class="b-block-title">
+                        <h4>진행 기록</h4>
+                        <span>권한자 피드백과 AI 응답</span>
+                      </div>
+                      <div class="b-log-list">
+                        <div class="b-log-entry user">
+                          <div class="b-log-meta">
+                            <strong>김민준</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>DDL 복사 버튼이 동작하지 않는 문제를 기준 문서에 맞춰 검토해줘.</p>
+                              <p>HTTP 환경에서도 같은 문제가 나는지 함께 확인해줘.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">오후 3:56</span>
+                        </div>
+                        <div class="b-log-entry ai">
+                          <div class="b-log-meta">
+                            <strong>AI</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>수정 필요: 클립보드 쓰기 실패를 catch해 실패 상태와 안내를 표시하고, 수동 복사를 지원하는 fallback을 제공합니다.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">오후 3:58</span>
+                        </div>
+                        <div class="b-log-entry user">
+                          <div class="b-log-meta">
+                            <strong>김민준</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>실패 안내와 fallback 테스트까지 수정 방향에 포함해 진행 및 테스트 단계로 넘깁니다.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">오후 4:02</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="b-input chat-composer">
+                      <div class="message-input">
+                        <textarea aria-label="검토 피드백 입력" placeholder="검토 결과에 대한 피드백이나 다시 검토할 내용을 입력하세요."></textarea>
+                        <button class="message-send" type="button" aria-label="피드백 보내기">
+                          <span class="visually-hidden">피드백 보내기</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="b-input">
+                    <div class="stage-submit-row">
+                      <button class="secondary" type="button">수정 불필요로 검토 완료</button>
+                      <button type="button">검토 완료 및 진행/테스트로 이동</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="b-stage-card current" data-stage-row>
+                <div class="stage-summary">
+                  <div class="stage-summary-main">
+                    <div>
+                      <div class="stage-title-row">
+                        <h3>진행 및 테스트</h3>
+                        <span class="stage-status active">진행 중</span>
+                      </div>
+                      <p class="stage-summary-text">DDL 복사 실패 처리 진행 중 · fallback 테스트 결과 입력 대기</p>
+                    </div>
+                  </div>
+                  <button class="stage-toggle current" type="button" disabled aria-label="현재 단계">
+                    <span class="visually-hidden">현재 단계</span>
+                  </button>
+                </div>
+
+                <div class="b-stage-body">
+                  <div class="b-confirmed">
+                    <dl class="b-value-list">
+                      <div class="b-value">
+                        <dt>진행 기준 요약 스냅샷</dt>
+                        <dd>DDL 복사 버튼의 클립보드 쓰기 실패 처리와 수동 복사 fallback을 구현하고, 성공/실패 상태 문구와 HTTP 환경 fallback 동작을 검증합니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>수정 결과</dt>
+                        <dd>DDL 복사 버튼에서 클립보드 쓰기 실패를 catch하고 실패 안내 상태를 표시하도록 수정합니다. 클립보드 API 사용이 제한된 환경에서는 사용자가 직접 복사할 수 있도록 선택 가능한 스크립트 영역을 함께 제공합니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>변경 파일</dt>
+                        <dd>
+                          <div class="file-summary">
+                            <span class="file-summary-note">2개 파일 변경 · 주요 파일: ddl-copy-button.tsx</span>
+                            <details>
+                              <summary>변경 파일 목록 보기</summary>
+                              <ul>
+                                <li>frontend/src/features/erd-editor/ddl-copy-button.tsx</li>
+                                <li>frontend/src/features/erd-editor/ddl-copy-button.test.tsx</li>
+                              </ul>
+                            </details>
+                          </div>
+                        </dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>브랜치</dt>
+                        <dd>codex/feedback-128-ddl-copy-fallback</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>커밋 내용</dt>
+                        <dd>fix(erd-editor): DDL 복사 실패 fallback 처리 추가</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>테스트 결과</dt>
+                        <dd>클립보드 쓰기 성공/실패 상태 테스트 추가. HTTP 환경 fallback 안내 테스트 추가 예정.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>반영 예정 요약</dt>
+                        <dd>DDL 복사 실패 시 사용자에게 실패 안내를 표시하고, 제한 환경에서도 스크립트를 직접 복사할 수 있는 대체 경로를 제공하는 변경을 반영 예정입니다.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="b-conversation">
+                    <div class="b-log">
+                      <div class="b-block-title">
+                        <h4>진행 기록</h4>
+                        <span>권한자 피드백과 AI 응답</span>
+                      </div>
+                      <div class="b-log-list">
+                        <div class="b-log-entry user">
+                          <div class="b-log-meta">
+                            <strong>김민준</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>검토 단계의 진행 기준 요약대로 DDL 복사 실패 처리와 fallback 영역을 진행해줘.</p>
+                              <p>실패 문구는 사용자가 바로 원인을 이해할 수 있게 짧게 정리해줘.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">어제 오후 4:12</span>
+                        </div>
+                        <div class="b-log-entry ai">
+                          <div class="b-log-meta">
+                            <strong>AI</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>브랜치 codex/feedback-128-ddl-copy-fallback에서 DDL 복사 버튼 실패 상태와 수동 복사 영역을 추가하는 방향으로 작업을 시작했습니다.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">어제 오후 4:18</span>
+                        </div>
+                        <div class="b-log-entry user">
+                          <div class="b-log-meta">
+                            <strong>김민준</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>HTTP 환경에서 fallback 안내가 보이는지도 테스트 결과에 남겨줘.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">어제 오후 4:23</span>
+                        </div>
+                        <div class="b-log-entry ai">
+                          <div class="b-log-meta">
+                            <strong>AI</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <p>클립보드 성공/실패 테스트와 HTTP fallback 안내 테스트를 진행 및 테스트 결과 후보로 정리했습니다. 저장 시 단계 항목에 반영됩니다.</p>
+                            </div>
+                          </div>
+                          <span class="b-log-time">6. 3. 오후 4:31</span>
+                        </div>
+                        <div class="b-log-entry user pending">
+                          <div class="b-log-meta">
+                            <span class="b-log-state pending">답변 대기</span>
+                            <strong>김민준</strong>
+                          </div>
+                          <div class="b-log-item">
+                            <div class="b-log-messages">
+                              <div class="b-log-message">
+                                <p>테스트 결과를 확인한 뒤 반영 예정 요약에 사용자에게 전달할 문구까지 같이 정리해줘.</p>
+                                <div class="b-log-actions" aria-label="답변 전 피드백 관리">
+                                  <button class="b-log-action-edit" type="button" aria-label="피드백 수정">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                      <path d="M12 20h9" />
+                                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                      <path d="m15 5 4 4" />
+                                    </svg>
+                                    <span class="visually-hidden">수정</span>
+                                  </button>
+                                  <button class="b-log-action-delete danger" type="button" aria-label="피드백 삭제">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                      <path d="M3 6h18" />
+                                      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                      <path d="M10 11v5" />
+                                      <path d="M14 11v5" />
+                                    </svg>
+                                    <span class="visually-hidden">삭제</span>
+                                  </button>
+                                </div>
+                              </div>
+                              <div class="b-log-message">
+                                <p>전달 문구는 내부 테스트 세부 로그를 제외하고 사용자에게 보이는 범위로 줄여줘.</p>
+                                <div class="b-log-actions" aria-label="답변 전 피드백 관리">
+                                  <button class="b-log-action-edit" type="button" aria-label="피드백 수정">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                      <path d="M12 20h9" />
+                                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                      <path d="m15 5 4 4" />
+                                    </svg>
+                                    <span class="visually-hidden">수정</span>
+                                  </button>
+                                  <button class="b-log-action-delete danger" type="button" aria-label="피드백 삭제">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                      <path d="M3 6h18" />
+                                      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                      <path d="M10 11v5" />
+                                      <path d="M14 11v5" />
+                                    </svg>
+                                    <span class="visually-hidden">삭제</span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <span class="b-log-time">오후 4:38</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="b-input chat-composer">
+                      <div class="message-input">
+                        <textarea aria-label="진행 및 테스트 피드백 입력" placeholder="수정 결과, 변경 파일, 커밋, 테스트 결과에 대한 피드백을 입력하세요."></textarea>
+                        <button class="message-send" type="button" aria-label="피드백 보내기">
+                          <span class="visually-hidden">피드백 보내기</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="b-input">
+                    <div class="stage-submit-row">
+                      <button class="secondary" type="button">재진행 요청</button>
+                      <button type="button">진행/테스트 완료 및 반영 단계로 이동</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="b-stage-card" data-stage-row>
+                <div class="stage-summary">
+                  <div class="stage-summary-main">
+                    <div>
+                      <div class="stage-title-row">
+                        <h3>반영</h3>
+                        <span class="stage-status">대기</span>
+                      </div>
+                      <p class="stage-summary-text">진행 및 테스트 완료 후 반영 정보와 피드백 작성자에게 전달할 문구를 확정합니다.</p>
+                    </div>
+                  </div>
+                  <button class="stage-toggle" type="button" aria-expanded="false" aria-label="펼치기">
+                    <span class="visually-hidden">펼치기</span>
+                  </button>
+                </div>
+
+                <div class="b-stage-body">
+                  <div class="b-confirmed">
+                    <dl class="b-value-list">
+                      <div class="b-value">
+                        <dt>반영 예정 요약</dt>
+                        <dd>DDL 복사 실패 시 실패 안내와 수동 복사 fallback을 제공하는 변경을 반영 예정입니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>최종 반영 요약</dt>
+                        <dd>DDL 복사 버튼에서 클립보드 쓰기 실패 시 실패 안내를 표시하고, 제한 환경에서도 사용자가 스크립트를 직접 복사할 수 있는 대체 경로를 제공했습니다.</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>반영 상태</dt>
+                        <dd>반영 대기</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>반영 대상</dt>
+                        <dd>ERD 편집기 DDL 복사 기능 · 피드백 #128</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>관련 커밋</dt>
+                        <dd>fix(erd-editor): DDL 복사 실패 fallback 처리 추가 · a1b2c3d</dd>
+                      </div>
+                      <div class="b-value">
+                        <dt>테스트 확인</dt>
+                        <dd>클립보드 성공/실패 상태와 HTTP 환경 fallback 안내를 확인한 뒤 반영 완료 처리합니다.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="b-input">
+                    <div class="b-block-title">
+                      <h4>작성자 전달 문구</h4>
+                      <span>피드백 작성자에게 최종으로 보여줄 내용</span>
+                    </div>
+                    <div class="message-input">
+                      <textarea>제보해주신 DDL 복사 버튼 문제를 확인해 클립보드 쓰기 실패 시 안내 문구가 표시되도록 수정했습니다. 제한된 환경에서도 스크립트를 직접 복사할 수 있는 영역을 함께 제공하도록 반영할 예정입니다.</textarea>
+                      <button class="message-send" type="button" aria-label="전달 문구 저장">
+                        <span class="visually-hidden">전달 문구 저장</span>
+                      </button>
+                    </div>
+                    <div class="stage-submit-row">
+                      <button class="secondary" type="button">반영 보류</button>
+                      <button type="button">반영 완료</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <aside class="side-card">
+          <h2>수집 정보</h2>
+          <dl class="side-list">
+            <div class="info-row">
+              <dt>현재 URL</dt>
+              <dd><a href="#">테이블 상세 패널 작업 화면 ↗</a></dd>
+            </div>
+            <div class="info-row">
+              <dt>화면</dt>
+              <dd>프로젝트 작업 화면</dd>
+            </div>
+            <div class="info-row">
+              <dt>프로젝트</dt>
+              <dd>Weberd 제품 설계</dd>
+            </div>
+            <div class="info-row">
+              <dt>업무 폴더</dt>
+              <dd>테이블 관리</dd>
+            </div>
+            <div class="info-row">
+              <dt>다이어그램</dt>
+              <dd>코어 ERD</dd>
+            </div>
+            <div class="info-row">
+              <dt>User-Agent</dt>
+              <dd>Chrome / macOS</dd>
+            </div>
+            <div class="info-row">
+              <dt>회신 필요</dt>
+              <dd>아니오</dd>
+            </div>
+            <div class="info-row">
+              <dt>검토 시각</dt>
+              <dd>수집되지 않음</dd>
+            </div>
+            <div class="info-row">
+              <dt>완료 시각</dt>
+              <dd>수집되지 않음</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll("[data-stage-row]").forEach((row) => {
+        const toggle = row.querySelector(".stage-toggle");
+
+        if (!toggle || toggle.disabled) {
+          return;
+        }
+
+        const syncLabel = () => {
+          const isOpen = row.classList.contains("open");
+          const label = isOpen ? "접기" : "펼치기";
+          const hiddenLabel = toggle.querySelector(".visually-hidden");
+
+          if (hiddenLabel) {
+            hiddenLabel.textContent = label;
+          }
+
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        };
+
+        toggle.addEventListener("click", () => {
+          row.classList.toggle("open");
+          syncLabel();
+        });
+
+        syncLabel();
+      });
+
+      document.querySelectorAll(".message-input textarea").forEach((textarea) => {
+        const resizeTextarea = () => {
+          textarea.style.height = "auto";
+          textarea.style.height = `${textarea.scrollHeight}px`;
+        };
+
+        textarea.addEventListener("input", resizeTextarea);
+        resizeTextarea();
+      });
+    </script>
+  </body>
+</html>

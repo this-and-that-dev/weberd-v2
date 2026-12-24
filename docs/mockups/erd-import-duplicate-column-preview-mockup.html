@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ERD 가져오기 중복 컬럼 미리보기 목업</title>
+    <style>
+      :root {
+        --background: #f6f8fb;
+        --surface: #ffffff;
+        --surface-muted: #f3f6fa;
+        --surface-soft: #f8fafc;
+        --border: #d9e1ec;
+        --border-subtle: #e8edf4;
+        --text-primary: #101828;
+        --text-secondary: #475467;
+        --text-muted: #667085;
+        --accent: #2563eb;
+        --accent-muted: #eaf1ff;
+        --danger: #c2410c;
+        --danger-bg: #fff7ed;
+        --danger-border: #fed7aa;
+        --warning: #a16207;
+        --warning-bg: #fefce8;
+        --warning-border: #fde68a;
+        --info: #0369a1;
+        --info-bg: #f0f9ff;
+        --info-border: #bae6fd;
+        --success: #047857;
+        --success-bg: #ecfdf5;
+        --success-border: #a7f3d0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 1420px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+
+      .intro p {
+        margin-top: 7px;
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 26px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        padding: 0 10px;
+        white-space: nowrap;
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      .option-card {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 12px 28px rgb(16 24 40 / 6%);
+      }
+
+      .option-head {
+        min-height: 138px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px;
+      }
+
+      .option-kicker {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .option-head h2 {
+        margin-top: 6px;
+        font-size: 18px;
+        line-height: 1.35;
+      }
+
+      .option-head p {
+        margin-top: 7px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .dialog {
+        padding: 14px;
+      }
+
+      .dialog-shell {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .dialog-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 12px 14px;
+      }
+
+      .dialog-title h3 {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .close-button,
+      .icon-button {
+        display: inline-grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 15px;
+      }
+
+      .form-area {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .file-field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .dropzone {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px dashed #b9c6d6;
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 12px;
+      }
+
+      .dropzone strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .dropzone span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .secondary-button,
+      .primary-button,
+      .danger-link {
+        display: inline-flex;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .primary-button {
+        border-color: #cbd5e1;
+        background: #d1d5db;
+        color: #6b7280;
+      }
+
+      .danger-link {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .preview {
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 12px;
+      }
+
+      .preview-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .file-name {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .file-name span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .meta {
+        margin-top: 4px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .metrics {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .metric {
+        display: inline-flex;
+        height: 24px;
+        align-items: center;
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        background: var(--surface-soft);
+        padding: 0 8px;
+      }
+
+      .metric-danger {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .callout {
+        margin-top: 10px;
+        border: 1px solid var(--warning-border);
+        border-radius: 6px;
+        background: var(--warning-bg);
+        color: var(--warning);
+        padding: 8px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .callout-danger {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .callout-info {
+        border-color: var(--info-border);
+        background: var(--info-bg);
+        color: var(--info);
+      }
+
+      .document-list {
+        margin-top: 10px;
+        max-height: 152px;
+        overflow: auto;
+        border: 1px solid var(--border-subtle);
+        border-radius: 7px;
+      }
+
+      .document-row {
+        display: flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      .document-row:last-child {
+        border-bottom: 0;
+      }
+
+      .document-row strong {
+        min-width: 0;
+        overflow: hidden;
+        color: var(--text-primary);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .document-row span {
+        flex-shrink: 0;
+        color: var(--text-muted);
+      }
+
+      .issue-summary {
+        margin-top: 10px;
+        border: 1px solid var(--danger-border);
+        border-radius: 8px;
+        background: var(--danger-bg);
+      }
+
+      .issue-trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0;
+        background: transparent;
+        color: var(--danger);
+        padding: 9px 10px;
+        text-align: left;
+      }
+
+      .issue-trigger strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .issue-trigger span {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .chevron {
+        flex-shrink: 0;
+        font-size: 14px;
+        transition: transform 160ms ease;
+      }
+
+      .is-open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .issue-detail {
+        display: none;
+        border-top: 1px solid var(--danger-border);
+        padding: 8px;
+      }
+
+      .is-open .issue-detail {
+        display: grid;
+        gap: 8px;
+      }
+
+      .issue-table {
+        overflow: hidden;
+        border: 1px solid #fdba74;
+        border-radius: 6px;
+        background: #fff;
+      }
+
+      .issue-table-header,
+      .issue-table-row {
+        display: grid;
+        grid-template-columns: minmax(88px, 1.1fr) minmax(78px, 0.9fr) minmax(78px, 0.9fr) 44px;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 8px;
+        font-size: 11px;
+      }
+
+      .issue-table-header {
+        background: #fff7ed;
+        color: #9a3412;
+        font-weight: 800;
+      }
+
+      .issue-table-row {
+        border-top: 1px solid #ffedd5;
+        color: var(--text-secondary);
+      }
+
+      .code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .side-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 128px;
+        gap: 10px;
+      }
+
+      .side-panel {
+        border: 1px solid var(--danger-border);
+        border-radius: 8px;
+        background: var(--danger-bg);
+        padding: 10px;
+      }
+
+      .side-panel strong {
+        display: block;
+        color: var(--danger);
+        font-size: 13px;
+      }
+
+      .side-panel p {
+        margin-top: 6px;
+        color: var(--danger);
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .mini-list {
+        margin-top: 10px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .mini-item {
+        border: 1px solid #fdba74;
+        border-radius: 6px;
+        background: #fff;
+        padding: 7px;
+        color: var(--danger);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .tab-strip {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .tab {
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 7px 4px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tab.active {
+        border-bottom-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .validation-overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+        border: 1px solid var(--danger-border);
+        border-radius: 8px;
+        background: var(--danger-bg);
+        padding: 9px 10px;
+      }
+
+      .validation-overview strong {
+        display: block;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      .validation-overview span {
+        display: block;
+        margin-top: 3px;
+        color: var(--danger);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .compact-status {
+        display: inline-flex;
+        height: 26px;
+        align-items: center;
+        border: 1px solid var(--danger-border);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--danger);
+        padding: 0 9px;
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .detail-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .detail-card {
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 9px;
+      }
+
+      .detail-card strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .detail-card p {
+        margin-top: 4px;
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        border-top: 1px solid var(--border-subtle);
+        padding: 12px 14px;
+      }
+
+      .note {
+        border-top: 1px solid var(--border-subtle);
+        background: var(--surface-soft);
+        padding: 12px 14px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 1180px) {
+        main {
+          padding: 18px;
+        }
+
+        .compare-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .option-head {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .intro {
+          display: block;
+        }
+
+        .legend {
+          margin-top: 12px;
+        }
+
+        .side-layout,
+        .preview-top {
+          display: block;
+        }
+
+        .metrics {
+          justify-content: flex-start;
+          margin-top: 10px;
+        }
+
+        .issue-table-header,
+        .issue-table-row {
+          grid-template-columns: minmax(80px, 1fr) minmax(70px, 1fr);
+        }
+
+        .issue-table-header span:nth-child(3),
+        .issue-table-header span:nth-child(4),
+        .issue-table-row span:nth-child(3),
+        .issue-table-row span:nth-child(4) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>ERD 가져오기 중복 컬럼 미리보기 비교안</h1>
+          <p>기존 가져오기 패널의 파일 요약, 경고, 문서 목록 구조를 유지하면서 중복 컬럼 문제를 어디에 표기할지 비교합니다.</p>
+        </div>
+        <div class="legend">
+          <span class="pill">8px 이하 radius</span>
+          <span class="pill">표 기반 상세</span>
+          <span class="pill">가져오기 차단 오류</span>
+        </div>
+      </div>
+
+      <section class="compare-grid" aria-label="중복 컬럼 미리보기 안 비교">
+        <article class="option-card">
+          <div class="option-head">
+            <div class="option-kicker">안 A · 추천</div>
+            <h2>A+C 결합: 즉시 경고 + 검증 탭</h2>
+            <p>상단에는 중복 컬럼 배지를 바로 보여주고, 아래에는 `가져올 데이터`와 `검증 문제` 탭을 둡니다. 문제 인지와 상세 확장성을 같이 가져가는 안입니다.</p>
+          </div>
+          <div class="dialog">
+            <div class="dialog-shell">
+              <div class="dialog-title">
+                <h3>프로젝트 ERD 가져오기</h3>
+                <button class="close-button" aria-label="닫기">×</button>
+              </div>
+              <div class="form-area">
+                <div class="file-field">
+                  <div class="label-row">
+                    <span>ERD 파일</span>
+                    <span>ERwin XML, CWM XMI, JSON · 최대 20MB</span>
+                  </div>
+                  <div class="dropzone">
+                    <div>
+                      <strong>commerce-schema.erwin.xml</strong>
+                      <span>파일을 읽고 구조를 확인했습니다.</span>
+                    </div>
+                    <button class="secondary-button">파일 변경</button>
+                  </div>
+                </div>
+
+                <div class="preview">
+                  <div class="preview-top">
+                    <div class="min">
+                      <p class="file-name"><span>▣</span><span>commerce-schema.erwin.xml</span></p>
+                      <p class="meta">ERwin XML · POSTGRESQL · 업무 1개</p>
+                    </div>
+                    <div class="metrics">
+                      <span class="metric">테이블 24</span>
+                      <span class="metric">컬럼 318</span>
+                      <span class="metric">관계 41</span>
+                      <span class="metric metric-danger">차단 오류 3</span>
+                      <span class="metric">경고 1</span>
+                    </div>
+                  </div>
+
+                  <div class="validation-overview">
+                    <div>
+                      <strong>중복 컬럼이 있어 가져오기를 실행할 수 없습니다.</strong>
+                      <span>검증 문제 탭에서 테이블, 컬럼명, 원본 컬럼 차이를 확인하세요. 컬럼명 비교는 대소문자를 구분하지 않습니다.</span>
+                    </div>
+                    <span class="compact-status">가져오기 차단</span>
+                  </div>
+
+                  <div class="tab-strip" data-tabs="combined">
+                    <button class="tab" data-tab-target="combined-data" type="button">가져올 데이터</button>
+                    <button class="tab active" data-tab-target="combined-issues" type="button">검증 문제 3</button>
+                  </div>
+
+                  <div class="tab-panel" data-tab-panel="combined-data">
+                    <div class="callout callout-info">파일 DBMS가 프로젝트 DBMS와 다릅니다. 가져오기 완료 메시지에도 경고가 표시됩니다.</div>
+
+                    <div class="document-list">
+                      <div class="document-row">
+                        <strong>주문 도메인</strong>
+                        <span>테이블 24 · 컬럼 318 · 제약 38 · 관계 41</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tab-panel active" data-tab-panel="combined-issues">
+                    <div class="callout callout-danger">
+                      중복 컬럼 3건 때문에 가져올 수 없습니다. 같은 테이블 안에서 동일한 컬럼명이 발견되었습니다.
+                    </div>
+                    <div class="issue-table" style="margin-top: 10px">
+                      <div class="issue-table-header">
+                        <span>테이블</span>
+                        <span>중복 컬럼</span>
+                        <span>원본 컬럼 비교</span>
+                        <span>조치</span>
+                      </div>
+                      <div class="issue-table-row">
+                        <span class="code">orders</span>
+                        <span class="code">user_id</span>
+                        <span>4번째 bigint / 고객ID · 9번째 bigint / 주문자ID</span>
+                        <span>이름 분리</span>
+                      </div>
+                      <div class="issue-table-row">
+                        <span class="code">order_items</span>
+                        <span class="code">price</span>
+                        <span>6번째 decimal / 판매가 · 7번째 decimal / 할인후가격</span>
+                        <span>이름 분리</span>
+                      </div>
+                      <div class="issue-table-row">
+                        <span class="code">payments</span>
+                        <span class="code">status</span>
+                        <span>5번째 varchar / 결제상태 · 12번째 varchar / 승인상태</span>
+                        <span>이름 분리</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="footer">
+                <button class="secondary-button">취소</button>
+                <button class="primary-button">파일 가져오기</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">장점: 문제는 상단 배지와 차단 안내로 즉시 보이고, 상세는 검증 탭 안에서 확장됩니다. 지금 요구에는 이 결합안이 가장 균형이 좋습니다.</p>
+        </article>
+
+        <article class="option-card">
+          <div class="option-head">
+            <div class="option-kicker">안 B</div>
+            <h2>요약 우측 진단 패널</h2>
+            <p>기존 미리보기 영역 옆에 진단 전용 좁은 패널을 둡니다. 사용자가 말한 “기존 UI 옆에 표기”에 가장 직접적으로 맞지만 작은 화면에서는 아래로 내려갑니다.</p>
+          </div>
+          <div class="dialog">
+            <div class="dialog-shell">
+              <div class="dialog-title">
+                <h3>프로젝트 ERD 가져오기</h3>
+                <button class="close-button" aria-label="닫기">×</button>
+              </div>
+              <div class="form-area">
+                <div class="file-field">
+                  <div class="label-row">
+                    <span>ERD 파일</span>
+                    <span>ERwin XML, CWM XMI, JSON · 최대 20MB</span>
+                  </div>
+                  <div class="dropzone">
+                    <div>
+                      <strong>commerce-schema.erwin.xml</strong>
+                      <span>미리보기 생성 완료</span>
+                    </div>
+                    <button class="secondary-button">파일 변경</button>
+                  </div>
+                </div>
+
+                <div class="side-layout">
+                  <div class="preview">
+                    <div class="preview-top">
+                      <div>
+                        <p class="file-name"><span>▣</span><span>commerce-schema.erwin.xml</span></p>
+                        <p class="meta">ERwin XML · POSTGRESQL · 업무 1개</p>
+                      </div>
+                    </div>
+                    <div class="metrics" style="justify-content: flex-start; margin-top: 10px">
+                      <span class="metric">테이블 24</span>
+                      <span class="metric">컬럼 318</span>
+                      <span class="metric">관계 41</span>
+                    </div>
+                    <div class="callout">파일 DBMS가 프로젝트 DBMS와 다릅니다.</div>
+                    <div class="document-list">
+                      <div class="document-row">
+                        <strong>주문 도메인</strong>
+                        <span>테이블 24 · 컬럼 318</span>
+                      </div>
+                      <div class="document-row">
+                        <strong>결제 도메인</strong>
+                        <span>테이블 8 · 컬럼 94</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside class="side-panel">
+                    <strong>문제 3건</strong>
+                    <p>중복 컬럼이 있어 가져오기를 실행할 수 없습니다.</p>
+                    <div class="mini-list">
+                      <div class="mini-item">orders.user_id ×2</div>
+                      <div class="mini-item">order_items.price ×2</div>
+                      <div class="mini-item">payments.status ×2</div>
+                    </div>
+                    <button class="danger-link" style="width: 100%; margin-top: 10px">상세 보기</button>
+                  </aside>
+                </div>
+
+                <div class="issue-summary">
+                  <button class="issue-trigger" type="button">
+                    <span>
+                      <strong>상세 보기 클릭 시 아래 영역에 테이블별 상세 표시</strong>
+                      <span>작은 화면에서는 진단 패널이 미리보기 아래로 이동합니다.</span>
+                    </span>
+                    <span class="chevron">⌄</span>
+                  </button>
+                </div>
+              </div>
+              <div class="footer">
+                <button class="secondary-button">취소</button>
+                <button class="primary-button">파일 가져오기</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">장점: 문제 수를 독립 패널로 강하게 인지시킵니다. 단점: 기존 다이얼로그 폭이 좁으면 문서 목록과 진단 패널이 동시에 답답해질 수 있습니다.</p>
+        </article>
+
+        <article class="option-card">
+          <div class="option-head">
+            <div class="option-kicker">안 C</div>
+            <h2>검증 탭으로 문제 분리</h2>
+            <p>미리보기 하단에 `가져올 데이터`와 `검증 문제` 탭을 둡니다. 문제 유형이 컬럼 중복 외에도 늘어날 가능성이 높을 때 확장성은 좋지만 클릭 전 정보 노출이 약합니다.</p>
+          </div>
+          <div class="dialog">
+            <div class="dialog-shell">
+              <div class="dialog-title">
+                <h3>프로젝트 ERD 가져오기</h3>
+                <button class="close-button" aria-label="닫기">×</button>
+              </div>
+              <div class="form-area">
+                <div class="file-field">
+                  <div class="label-row">
+                    <span>ERD 파일</span>
+                    <span>ERwin XML, CWM XMI, JSON · 최대 20MB</span>
+                  </div>
+                  <div class="dropzone">
+                    <div>
+                      <strong>commerce-schema.erwin.xml</strong>
+                      <span>검증 문제를 확인하세요.</span>
+                    </div>
+                    <button class="secondary-button">파일 변경</button>
+                  </div>
+                </div>
+
+                <div class="preview">
+                  <div class="preview-top">
+                    <div>
+                      <p class="file-name"><span>▣</span><span>commerce-schema.erwin.xml</span></p>
+                      <p class="meta">ERwin XML · POSTGRESQL · 업무 1개</p>
+                    </div>
+                    <div class="metrics">
+                      <span class="metric">테이블 24</span>
+                      <span class="metric">컬럼 318</span>
+                      <span class="metric metric-danger">문제 3</span>
+                    </div>
+                  </div>
+
+                  <div class="tab-strip">
+                    <button class="tab">가져올 데이터</button>
+                    <button class="tab active">검증 문제 3</button>
+                  </div>
+
+                  <div class="detail-list">
+                    <div class="detail-card">
+                      <strong><span class="code">orders.user_id</span> 컬럼명이 2번 나옵니다.</strong>
+                      <p>같은 테이블의 4번째, 9번째 컬럼이 동일한 물리명을 사용합니다. 타입은 모두 bigint이지만 하나만 저장할 수 없습니다.</p>
+                    </div>
+                    <div class="detail-card">
+                      <strong><span class="code">order_items.price</span> 컬럼명이 2번 나옵니다.</strong>
+                      <p>판매가 컬럼과 할인 후 가격 컬럼이 같은 물리명을 사용합니다. 원본 파일에서 이름을 분리해야 합니다.</p>
+                    </div>
+                    <div class="detail-card">
+                      <strong><span class="code">payments.status</span> 컬럼명이 2번 나옵니다.</strong>
+                      <p>결제 상태와 승인 상태가 같은 물리명으로 매핑되었습니다. 가져오기 전 원본 매핑을 확인하세요.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="footer">
+                <button class="secondary-button">취소</button>
+                <button class="primary-button">파일 가져오기</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">장점: 향후 필수 항목 누락, 제약조건 중복, 관계 누락까지 같은 검증 탭에 묶기 좋습니다. 단점: 현재 요청처럼 즉시 옆에 드러나는 느낌은 약합니다.</p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      document.querySelectorAll(".issue-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const box = trigger.closest(".issue-summary");
+          box.classList.toggle("is-open");
+        });
+      });
+
+      document.querySelectorAll("[data-tabs]").forEach((tabs) => {
+        tabs.querySelectorAll("[data-tab-target]").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.getAttribute("data-tab-target");
+            tabs.querySelectorAll("[data-tab-target]").forEach((item) => item.classList.toggle("active", item === tab));
+            document.querySelectorAll(`[data-tab-panel^="${tabs.dataset.tabs}-"]`).forEach((panel) => {
+              panel.classList.toggle("active", panel.getAttribute("data-tab-panel") === target);
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>프로젝트 상세 - 업무 폴더 패널 손잡이 토글 목업</title>
+    <style>
+      :root {
+        --background: #f6f8fb;
+        --surface: #fff;
+        --surface-muted: #f3f6fa;
+        --border: #d8e0ea;
+        --border-strong: #b7c4d4;
+        --text-primary: #1f2937;
+        --text-secondary: #475467;
+        --text-muted: #667085;
+        --accent: #2563eb;
+        --accent-muted: #eaf1ff;
+        --canvas-grid: #dde5ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 32px;
+      }
+
+      .mockup {
+        display: grid;
+        width: min(1080px, 100%);
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .variant-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .workspace-crop {
+        position: relative;
+        display: grid;
+        height: 360px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 40px rgb(31 41 55 / 10%);
+      }
+
+      .workspace-crop.expanded {
+        grid-template-columns: 292px 49px minmax(260px, 1fr);
+      }
+
+      .workspace-crop.collapsed {
+        grid-template-columns: 80px 49px minmax(260px, 1fr);
+      }
+
+      .variant-title {
+        margin: 0 0 8px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .folder-panel,
+      .folder-rail,
+      .tool-rail {
+        min-height: 0;
+        border-right: 1px solid var(--border);
+      }
+
+      .folder-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+      }
+
+      .panel-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 42px;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+      }
+
+      .primary-action,
+      .ghost-action,
+      .search {
+        min-width: 0;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .primary-action {
+        background: var(--text-primary);
+        color: #fff;
+      }
+
+      .panel-body {
+        display: grid;
+        gap: 10px;
+        overflow: hidden;
+        padding: 12px;
+      }
+
+      .search {
+        display: flex;
+        height: 34px;
+        align-items: center;
+        color: var(--text-muted);
+        padding-inline: 10px;
+      }
+
+      .folder-card {
+        display: grid;
+        gap: 5px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .folder-card.active {
+        border-color: #bfdbfe;
+        background: var(--accent-muted);
+      }
+
+      .folder-card strong,
+      .table-row strong {
+        overflow: hidden;
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .folder-card span,
+      .table-row span {
+        overflow: hidden;
+        color: var(--text-muted);
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .table-list {
+        display: grid;
+        gap: 6px;
+        padding-left: 12px;
+      }
+
+      .folder-card.extra,
+      .table-list.extra {
+        display: none;
+      }
+
+      .table-row {
+        display: grid;
+        gap: 3px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 9px;
+      }
+
+      .folder-rail {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        background: var(--surface-muted);
+        padding: 14px 8px;
+      }
+
+      .rail-folder {
+        display: grid;
+        width: 58px;
+        min-height: 48px;
+        place-items: center;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .rail-folder.active {
+        background: var(--accent-muted);
+        color: var(--accent);
+      }
+
+      .tool-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface-muted);
+        padding: 14px 8px;
+      }
+
+      .tool-button {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .tool-button.active {
+        border-color: var(--accent);
+        background: var(--accent-muted);
+        color: var(--accent);
+      }
+
+      .canvas-slice {
+        position: relative;
+        min-width: 0;
+        background:
+          linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px),
+          #fbfcff;
+        background-size: 28px 28px;
+      }
+
+      .table-node {
+        position: absolute;
+        top: 84px;
+        left: 58px;
+        width: 230px;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 12px 24px rgb(31 41 55 / 10%);
+      }
+
+      .node-head {
+        border-bottom: 1px solid var(--border);
+        background: #eef4ff;
+        padding: 9px 11px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .node-row {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #eef2f7;
+        padding: 8px 11px;
+        color: var(--text-secondary);
+        font-size: 12px;
+      }
+
+      .node-row:last-child {
+        border-bottom: 0;
+      }
+
+      .handle-toggle {
+        position: absolute;
+        top: 50%;
+        right: -14px;
+        z-index: 3;
+        display: inline-flex;
+        width: 28px;
+        height: 72px;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(-50%);
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        box-shadow: 0 8px 18px rgb(31 41 55 / 14%);
+      }
+
+      .handle-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .collapsed .handle-toggle {
+        right: -14px;
+      }
+
+      .handle-toggle::before {
+        color: currentColor;
+        font-size: 15px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .handle-pill {
+        width: 28px;
+        height: 68px;
+        border-radius: 999px;
+      }
+
+      .handle-pill::before {
+        content: "‹";
+      }
+
+      .collapsed .handle-pill::before {
+        content: "›";
+      }
+
+      .handle-notch {
+        right: -18px;
+        width: 36px;
+        height: 54px;
+        border-radius: 0 999px 999px 0;
+        border-left-color: var(--surface);
+        box-shadow: 8px 8px 18px rgb(31 41 55 / 10%);
+      }
+
+      .handle-notch::before {
+        content: "‹";
+      }
+
+      .collapsed .handle-notch::before {
+        content: "›";
+      }
+
+      .handle-flag {
+        right: -22px;
+        width: 34px;
+        height: 42px;
+        border-radius: 0 8px 8px 0;
+        border-left-color: var(--surface);
+      }
+
+      .handle-flag::before {
+        content: "‹";
+      }
+
+      .collapsed .handle-flag::before {
+        content: "›";
+      }
+
+      .handle-dot {
+        right: -13px;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+      }
+
+      .handle-dot::before {
+        content: "‹";
+        font-size: 14px;
+      }
+
+      .collapsed .handle-dot::before {
+        content: "›";
+      }
+
+      .handle-bookmark {
+        right: -19px;
+        width: 38px;
+        height: 76px;
+        border-radius: 0 14px 14px 0;
+        border-left-color: var(--surface);
+        background:
+          linear-gradient(135deg, transparent 0 13px, var(--surface) 13px),
+          var(--surface);
+      }
+
+      .handle-bookmark::before {
+        content: "‹";
+        transform: translateX(-2px);
+      }
+
+      .collapsed .handle-bookmark::before {
+        content: "›";
+      }
+
+      .handle-cutout {
+        right: -17px;
+        width: 34px;
+        height: 90px;
+        border-radius: 0 18px 18px 0;
+        border-left-color: transparent;
+        background:
+          radial-gradient(circle at 0 50%, transparent 0 18px, var(--surface) 19px),
+          var(--surface);
+        box-shadow: 8px 8px 18px rgb(31 41 55 / 10%);
+      }
+
+      .handle-cutout::before {
+        content: "‹";
+        transform: translateX(1px);
+      }
+
+      .collapsed .handle-cutout::before {
+        content: "›";
+      }
+
+      .handle-tabline {
+        right: -16px;
+        width: 32px;
+        height: 96px;
+        border-radius: 10px;
+        background: var(--surface-muted);
+        box-shadow: none;
+      }
+
+      .handle-tabline::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        transform: rotate(45deg);
+        border-bottom: 2px solid currentColor;
+        border-left: 2px solid currentColor;
+        opacity: 0.72;
+      }
+
+      .collapsed .handle-tabline::before {
+        transform: rotate(225deg);
+      }
+
+      .handle-ribbon {
+        right: -24px;
+        width: 40px;
+        height: 58px;
+        border-radius: 0 9px 9px 0;
+        border-left-color: var(--surface);
+      }
+
+      .handle-ribbon::after {
+        content: "";
+        position: absolute;
+        right: 7px;
+        bottom: -9px;
+        width: 18px;
+        height: 18px;
+        transform: rotate(45deg);
+        border-right: 1px solid var(--border-strong);
+        border-bottom: 1px solid var(--border-strong);
+        background: var(--surface);
+      }
+
+      .handle-ribbon::before {
+        content: "‹";
+        z-index: 1;
+        transform: translateX(-2px);
+      }
+
+      .collapsed .handle-ribbon::before {
+        content: "›";
+      }
+
+      .caption {
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 860px) {
+        .variant-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="mockup" aria-label="업무 폴더 패널 손잡이 토글 목업">
+        <div class="variant-grid">
+          <div>
+            <p class="variant-title">A. 접힌 종이 탭</p>
+            <div class="workspace-crop expanded">
+              <aside class="folder-panel" aria-label="펼친 업무 폴더 패널">
+                <button class="handle-toggle handle-bookmark" aria-label="업무 폴더 패널 접기" title="업무 폴더 패널 접기"></button>
+                <div class="panel-actions">
+                  <button class="primary-action" type="button">새 업무 폴더</button>
+                  <button class="ghost-action" type="button">DDL</button>
+                </div>
+                <div class="panel-body">
+                  <div class="search">테이블 검색</div>
+                  <div class="folder-card active">
+                    <strong>주문 도메인</strong>
+                    <span>테이블 8개 · 방금 수정</span>
+                  </div>
+                  <div class="table-list">
+                    <div class="table-row">
+                      <strong>주문</strong>
+                      <span>orders · 컬럼 12개</span>
+                    </div>
+                    <div class="table-row">
+                      <strong>주문 상품</strong>
+                      <span>order_items · 컬럼 9개</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <nav class="tool-rail" aria-label="캔버스 조작 툴바">
+                <button class="tool-button active" type="button">↖</button>
+                <button class="tool-button" type="button">✋</button>
+                <button class="tool-button" type="button">1:N</button>
+                <button class="tool-button" type="button">＋</button>
+                <button class="tool-button" type="button">－</button>
+              </nav>
+              <section class="canvas-slice" aria-label="캔버스 일부">
+                <div class="table-node">
+                  <div class="node-head">orders · 주문</div>
+                  <div class="node-row"><span>id</span><strong>PK</strong></div>
+                  <div class="node-row"><span>member_id</span><strong>FK</strong></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div>
+            <p class="variant-title">B. 오목한 도어 홈</p>
+            <div class="workspace-crop expanded">
+              <aside class="folder-panel" aria-label="펼친 업무 폴더 패널">
+                <button class="handle-toggle handle-cutout" aria-label="업무 폴더 패널 접기" title="업무 폴더 패널 접기"></button>
+                <div class="panel-actions">
+                  <button class="primary-action" type="button">새 업무 폴더</button>
+                  <button class="ghost-action" type="button">DDL</button>
+                </div>
+                <div class="panel-body">
+                  <div class="search">테이블 검색</div>
+                  <div class="folder-card active">
+                    <strong>주문 도메인</strong>
+                    <span>테이블 8개 · 방금 수정</span>
+                  </div>
+                  <div class="table-list">
+                    <div class="table-row">
+                      <strong>주문</strong>
+                      <span>orders · 컬럼 12개</span>
+                    </div>
+                    <div class="table-row">
+                      <strong>주문 상품</strong>
+                      <span>order_items · 컬럼 9개</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <nav class="tool-rail" aria-label="캔버스 조작 툴바">
+                <button class="tool-button active" type="button">↖</button>
+                <button class="tool-button" type="button">✋</button>
+                <button class="tool-button" type="button">1:N</button>
+                <button class="tool-button" type="button">＋</button>
+                <button class="tool-button" type="button">－</button>
+              </nav>
+              <section class="canvas-slice" aria-label="캔버스 일부">
+                <div class="table-node">
+                  <div class="node-head">orders · 주문</div>
+                  <div class="node-row"><span>id</span><strong>PK</strong></div>
+                  <div class="node-row"><span>member_id</span><strong>FK</strong></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div>
+            <p class="variant-title">C. 경계선 안쪽 슬림 탭</p>
+            <div class="workspace-crop expanded">
+              <aside class="folder-panel" aria-label="펼친 업무 폴더 패널">
+                <button class="handle-toggle handle-tabline" aria-label="업무 폴더 패널 접기" title="업무 폴더 패널 접기"></button>
+                <div class="panel-actions">
+                  <button class="primary-action" type="button">새 업무 폴더</button>
+                  <button class="ghost-action" type="button">DDL</button>
+                </div>
+                <div class="panel-body">
+                  <div class="search">테이블 검색</div>
+                  <div class="folder-card active">
+                    <strong>주문 도메인</strong>
+                    <span>테이블 8개 · 방금 수정</span>
+                  </div>
+                  <div class="table-list">
+                    <div class="table-row">
+                      <strong>주문</strong>
+                      <span>orders · 컬럼 12개</span>
+                    </div>
+                    <div class="table-row">
+                      <strong>주문 상품</strong>
+                      <span>order_items · 컬럼 9개</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <nav class="tool-rail" aria-label="캔버스 조작 툴바">
+                <button class="tool-button active" type="button">↖</button>
+                <button class="tool-button" type="button">✋</button>
+                <button class="tool-button" type="button">1:N</button>
+                <button class="tool-button" type="button">＋</button>
+                <button class="tool-button" type="button">－</button>
+              </nav>
+              <section class="canvas-slice" aria-label="캔버스 일부">
+                <div class="table-node">
+                  <div class="node-head">orders · 주문</div>
+                  <div class="node-row"><span>id</span><strong>PK</strong></div>
+                  <div class="node-row"><span>member_id</span><strong>FK</strong></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div>
+            <p class="variant-title">D. 리본형 접힘 표시</p>
+            <div class="workspace-crop expanded">
+              <aside class="folder-panel" aria-label="펼친 업무 폴더 패널">
+                <button class="handle-toggle handle-ribbon" aria-label="업무 폴더 패널 접기" title="업무 폴더 패널 접기"></button>
+                <div class="panel-actions">
+                  <button class="primary-action" type="button">새 업무 폴더</button>
+                  <button class="ghost-action" type="button">DDL</button>
+                </div>
+                <div class="panel-body">
+                  <div class="search">테이블 검색</div>
+                  <div class="folder-card active">
+                    <strong>주문 도메인</strong>
+                    <span>테이블 8개 · 방금 수정</span>
+                  </div>
+                  <div class="table-list">
+                    <div class="table-row">
+                      <strong>주문</strong>
+                      <span>orders · 컬럼 12개</span>
+                    </div>
+                    <div class="table-row">
+                      <strong>주문 상품</strong>
+                      <span>order_items · 컬럼 9개</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+              <nav class="tool-rail" aria-label="캔버스 조작 툴바">
+                <button class="tool-button active" type="button">↖</button>
+                <button class="tool-button" type="button">✋</button>
+                <button class="tool-button" type="button">1:N</button>
+                <button class="tool-button" type="button">＋</button>
+                <button class="tool-button" type="button">－</button>
+              </nav>
+              <section class="canvas-slice" aria-label="캔버스 일부">
+                <div class="table-node">
+                  <div class="node-head">orders · 주문</div>
+                  <div class="node-row"><span>id</span><strong>PK</strong></div>
+                  <div class="node-row"><span>member_id</span><strong>FK</strong></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <p class="caption">
+          버튼 독립감보다 패널 일부가 접히거나 열리는 물성에 가깝게 다시 잡았습니다. A와 D는 시각적 개성이 강하고, B와 C는 작업 도구 화면에 더 조용하게 붙습니다.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

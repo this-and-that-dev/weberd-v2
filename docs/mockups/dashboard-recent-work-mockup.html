@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>프로젝트 대시보드 최근 작업 목업</title>
+    <style>
+      :root {
+        --background: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --border: #cbd5e1;
+        --border-subtle: #e2e8f0;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent: #2563eb;
+        --accent-muted: #dbeafe;
+        --success: #16a34a;
+        --warning: #d97706;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .dashboard {
+        display: grid;
+        gap: 14px;
+        max-width: 1120px;
+        min-height: 640px;
+        margin: 0 auto;
+      }
+
+      .panel {
+        overflow: hidden;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 14px 16px;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      h2 {
+        font-size: 15px;
+        line-height: 1.35;
+      }
+
+      .subtext {
+        margin-top: 4px;
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        background: var(--accent);
+        color: #fff;
+        padding: 0 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .project-list {
+        display: grid;
+      }
+
+      .project-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 18px 20px;
+      }
+
+      .project-row.active {
+        border-left: 3px solid var(--accent);
+        background: var(--accent-muted);
+      }
+
+      .project-title {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 750;
+      }
+
+      .truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .badges,
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 9px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--text-secondary);
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .badge.blue {
+        border-color: #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .badge.green {
+        border-color: #bbf7d0;
+        background: #f0fdf4;
+        color: #15803d;
+      }
+
+      .badge.slate {
+        border-color: #cbd5e1;
+        background: #f8fafc;
+        color: #475569;
+      }
+
+      .description,
+      .meta {
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .description {
+        margin-top: 9px;
+      }
+
+      .row-actions {
+        display: grid;
+        align-content: end;
+        gap: 8px;
+      }
+
+      .small-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        width: 112px;
+        min-height: 32px;
+        border-radius: 6px;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: #fff;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .small-button.primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .recent-work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 16px;
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        background: #eff6ff;
+        padding: 16px;
+      }
+
+      .recent-shell {
+        display: grid;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+
+      .recent-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .recent-label strong {
+        font-size: 13px;
+      }
+
+      .recent-work-title {
+        margin-top: 7px;
+        font-size: 15px;
+        font-weight: 750;
+      }
+
+      .recent-work p {
+        margin-top: 4px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .continue-button {
+        display: inline-flex;
+        align-items: center;
+        justify-self: start;
+        gap: 8px;
+        min-height: 34px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .summary {
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .summary strong {
+        display: block;
+        font-size: 18px;
+      }
+
+      .summary span {
+        color: var(--text-muted);
+        font-size: 11px;
+      }
+
+      @media (max-width: 920px) {
+        main {
+          padding: 16px;
+        }
+
+        .dashboard,
+        .recent-work {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="dashboard" aria-label="프로젝트 대시보드 최근 작업 패널 목업">
+        <section class="panel">
+          <div class="header">
+            <div>
+              <h1>대시보드</h1>
+              <p class="subtext">내가 참여 중인 프로젝트</p>
+            </div>
+            <a class="button" href="#">＋ 새 프로젝트</a>
+          </div>
+        </section>
+
+        <section class="recent-shell" aria-label="최근 작업 영역">
+          <section class="recent-work" aria-label="최근 작업">
+            <div>
+              <div class="recent-label">
+                <strong>최근 작업</strong>
+                <span class="badge blue">오늘 14:20</span>
+              </div>
+              <div class="recent-work-title truncate">커머스 주문 플랫폼 · 주문 도메인 ERD</div>
+              <p>마지막으로 결제 테이블 컬럼을 수정했습니다. 바로 이어서 편집 화면으로 이동합니다.</p>
+            </div>
+            <button class="continue-button">↗ 작업 이어가기</button>
+          </section>
+        </section>
+
+        <section class="panel">
+          <div class="header">
+            <div>
+              <h2>프로젝트 목록</h2>
+              <p class="subtext">접근 가능한 프로젝트를 선택합니다</p>
+            </div>
+          </div>
+          <div class="project-list">
+            <article class="project-row active">
+              <div>
+                <div class="project-title">
+                  <span class="truncate">커머스 주문 플랫폼</span>
+                  <span class="badge slate">최근 이용</span>
+                </div>
+                <div class="badges">
+                  <span class="badge blue">PostgreSQL</span>
+                  <span class="badge green">소유자</span>
+                </div>
+                <div class="meta">👤 멤버 6명 · 📁 업무 8개 · 🕒 마지막 수정 · 오늘 14:20</div>
+                <p class="description">주문, 결제, 배송 도메인의 ERD를 관리합니다.</p>
+              </div>
+              <div class="row-actions">
+                <button class="small-button primary">✎ 프로젝트수정</button>
+                <button class="small-button">◎ 대시보드</button>
+              </div>
+            </article>
+
+            <article class="project-row">
+              <div>
+                <div class="project-title">
+                  <span class="truncate">정산 백오피스</span>
+                </div>
+                <div class="badges">
+                  <span class="badge blue">MySQL</span>
+                  <span class="badge">편집자</span>
+                </div>
+                <div class="meta">👤 멤버 4명 · 📁 업무 5개 · 🕒 마지막 수정 · 어제 18:05</div>
+                <p class="description">파트너 정산, 세금계산서, 매출 집계 모델을 관리합니다.</p>
+              </div>
+              <div class="row-actions">
+                <button class="small-button">◎ 대시보드</button>
+              </div>
+            </article>
+
+            <article class="project-row">
+              <div>
+                <div class="project-title">
+                  <span class="truncate">회원 인증 서비스</span>
+                </div>
+                <div class="badges">
+                  <span class="badge blue">MariaDB</span>
+                  <span class="badge">편집자</span>
+                </div>
+                <div class="meta">👤 멤버 3명 · 📁 업무 3개 · 🕒 마지막 수정 · 5월 15일</div>
+                <p class="description">계정, 세션, 권한 테이블의 기준 구조입니다.</p>
+              </div>
+              <div class="row-actions"></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

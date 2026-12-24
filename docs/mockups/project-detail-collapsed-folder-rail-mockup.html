@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>프로젝트 상세 - 현재 페이지 기준 접힌 업무 폴더 레일 목업</title>
+    <style>
+      :root {
+        --background: #f6f8fb;
+        --surface: #fff;
+        --surface-muted: #f3f6fa;
+        --border: #d8e0ea;
+        --border-strong: #b7c4d4;
+        --text-primary: #1f2937;
+        --text-secondary: #475467;
+        --text-muted: #667085;
+        --accent: #2563eb;
+        --accent-muted: #eaf1ff;
+        --canvas-grid: #dde5ef;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+      }
+
+      .app-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        height: 56px;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0 16px;
+      }
+
+      .project-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--text-primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .header-copy strong,
+      .truncate {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .header-copy strong { font-size: 14px; }
+      .header-copy span { color: var(--text-muted); font-size: 12px; }
+
+      main {
+        height: calc(100dvh - 56px);
+        margin-top: 56px;
+        overflow: auto;
+        padding: 8px 16px 16px;
+      }
+
+      .workspace {
+        display: grid;
+        min-width: 1040px;
+        height: 100%;
+        grid-template-columns: 80px minmax(0, 1fr);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .folder-rail {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        border-right: 1px solid var(--border);
+        background: var(--surface-muted);
+        padding: 10px 7px;
+      }
+
+      .rail-top {
+        display: grid;
+        width: 100%;
+        place-items: center;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+      }
+
+      .icon-button,
+      .folder-button,
+      .tool-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-secondary);
+      }
+
+      .icon-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        font-size: 18px;
+      }
+
+      .rail-list {
+        display: grid;
+        width: 100%;
+        gap: 5px;
+        overflow: auto;
+        padding: 3px 0 4px;
+      }
+
+      .folder-button {
+        position: relative;
+        min-height: 46px;
+        width: 100%;
+        flex-direction: column;
+        gap: 4px;
+        border-color: transparent;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        padding-inline: 2px;
+      }
+
+      .folder-button .folder-icon {
+        display: inline-flex;
+        width: 24px;
+        height: 24px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1;
+      }
+
+      .folder-button.active {
+        background: var(--accent-muted);
+      }
+
+      .folder-button.active .folder-icon {
+        background: var(--surface);
+        color: var(--accent);
+      }
+      .folder-button:hover {
+        background: var(--surface);
+      }
+      .folder-button.active:hover {
+        background: var(--accent-muted);
+      }
+
+      .folder-label {
+        max-width: 68px;
+        overflow: hidden;
+        color: var(--text-muted);
+        font-size: 8px;
+        font-weight: 500;
+        line-height: 1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .folder-button.active .folder-label {
+        color: var(--text-secondary);
+      }
+
+      .canvas-root {
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        background: var(--surface);
+      }
+
+      .canvas-tools {
+        display: flex;
+        min-height: 0;
+        width: 49px;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        border-right: 1px solid var(--border);
+        background: var(--surface-muted);
+        padding: 12px 8px;
+      }
+
+      .tool-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .tool-button.active {
+        border-color: var(--accent);
+        background: var(--accent-muted);
+        color: var(--accent);
+      }
+
+      .tool-divider {
+        height: 1px;
+        width: 100%;
+        background: var(--border);
+      }
+
+      .canvas-section {
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        background: var(--surface);
+      }
+
+      .canvas-viewport {
+        position: relative;
+        min-height: 0;
+        flex: 1;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px),
+          linear-gradient(180deg, var(--canvas-grid) 1px, transparent 1px),
+          #fbfdff;
+        background-size: 24px 24px;
+      }
+
+      .canvas-pad {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 24px;
+      }
+
+      .table-card {
+        position: absolute;
+        width: 210px;
+        overflow: hidden;
+        border: 1px solid #b7c7df;
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      }
+
+      .table-card.one { left: 110px; top: 84px; }
+      .table-card.two { left: 430px; top: 112px; }
+      .table-card.three { left: 304px; top: 338px; }
+
+      .table-head {
+        border-bottom: 1px solid var(--border);
+        background: #eef4ff;
+        padding: 10px 12px;
+      }
+
+      .table-head strong { font-size: 13px; }
+      .table-head span { color: var(--text-muted); font-size: 11px; }
+
+      .column-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        border-bottom: 1px solid #edf1f6;
+        padding: 8px 12px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .column-row:last-child { border-bottom: 0; }
+
+      .relationship-line {
+        position: absolute;
+        left: 320px;
+        top: 176px;
+        width: 118px;
+        border-top: 2px solid #64748b;
+      }
+
+      .mini-map {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        width: 236px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(255,255,255,0.96);
+        padding: 10px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      }
+
+      .mini-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .mini-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .mini-action {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .mini-canvas {
+        position: relative;
+        height: 110px;
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        background: #dbe7fb;
+      }
+
+      .mini-node {
+        position: absolute;
+        border: 1px solid #9eb6dc;
+        border-radius: 4px;
+        background: #bed2f3;
+      }
+
+      .mini-node.a { left: 12px; top: 12px; width: 72px; height: 42px; }
+      .mini-node.b { left: 106px; top: 18px; width: 72px; height: 52px; }
+      .mini-node.c { left: 44px; top: 72px; width: 100px; height: 28px; }
+
+      .management-drawer {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: grid;
+        width: min(700px, calc(100% - 96px));
+        max-width: 700px;
+        gap: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16);
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+      }
+
+      .drawer-head strong { font-size: 14px; }
+      .drawer-head span { display: block; margin-top: 3px; color: var(--text-muted); font-size: 12px; }
+
+      .drawer-tabs {
+        display: flex;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+        padding: 0 16px;
+      }
+
+      .drawer-tab {
+        padding: 11px 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .drawer-tab.active {
+        color: var(--accent);
+        box-shadow: inset 0 -2px 0 var(--accent);
+      }
+
+      .drawer-body {
+        display: grid;
+        gap: 12px;
+        padding: 14px 16px 16px;
+      }
+
+      .mock-field {
+        height: 36px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface-muted);
+      }
+
+      @media (max-width: 900px) {
+        main { padding-inline: 10px; }
+        .workspace { min-width: 900px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="project-mark">P</div>
+      <div class="header-copy">
+        <strong>프로젝트 상세</strong>
+        <span>현재 상세 페이지 구조 기준 목업</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <aside class="folder-rail" aria-label="업무 폴더 탐색 패널 - 접힘">
+          <div class="rail-top">
+            <button class="icon-button" title="업무 폴더 패널 펼치기" type="button">›</button>
+          </div>
+          <div class="rail-list">
+            <button class="folder-button active" title="주문 업무 폴더로 이동" type="button">
+              <span class="folder-icon">□</span>
+              <span class="folder-label">주문</span>
+            </button>
+            <button class="folder-button" title="결제 업무 폴더로 이동" type="button">
+              <span class="folder-icon">□</span>
+              <span class="folder-label">결제</span>
+            </button>
+            <button class="folder-button" title="회원 업무 폴더로 이동" type="button">
+              <span class="folder-icon">□</span>
+              <span class="folder-label">회원</span>
+            </button>
+            <button class="folder-button" title="정산 업무 폴더로 이동" type="button">
+              <span class="folder-icon">□</span>
+              <span class="folder-label">정산</span>
+            </button>
+            <button class="folder-button" title="로그 업무 폴더로 이동" type="button">
+              <span class="folder-icon">□</span>
+              <span class="folder-label">로그</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="canvas-root">
+          <nav class="canvas-tools" aria-label="캔버스 도구">
+            <button class="tool-button active" title="선택" type="button">↖</button>
+            <button class="tool-button" title="이동" type="button">손</button>
+            <button class="tool-button" title="관계 유형 선택: 1:N" type="button">1:N</button>
+            <div class="tool-divider"></div>
+            <button class="tool-button" title="확대" type="button">+</button>
+            <button class="tool-button" title="축소" type="button">−</button>
+            <button class="tool-button" title="전체 화면" type="button">⛶</button>
+            <div class="tool-divider"></div>
+            <button class="tool-button" title="자동 정렬" type="button">≋</button>
+          </nav>
+
+          <section class="canvas-section">
+            <div class="canvas-viewport">
+              <div class="canvas-pad">
+                <article class="table-card one">
+                  <div class="table-head">
+                    <strong class="truncate">orders</strong>
+                    <span>주문 테이블</span>
+                  </div>
+                  <div class="column-row"><span>id</span><span>bigint</span></div>
+                  <div class="column-row"><span>user_id</span><span>bigint</span></div>
+                  <div class="column-row"><span>status</span><span>varchar</span></div>
+                </article>
+
+                <div class="relationship-line"></div>
+
+                <article class="table-card two">
+                  <div class="table-head">
+                    <strong class="truncate">payments</strong>
+                    <span>결제 테이블</span>
+                  </div>
+                  <div class="column-row"><span>id</span><span>bigint</span></div>
+                  <div class="column-row"><span>order_id</span><span>bigint</span></div>
+                  <div class="column-row"><span>amount</span><span>decimal</span></div>
+                </article>
+
+                <article class="table-card three">
+                  <div class="table-head">
+                    <strong class="truncate">users</strong>
+                    <span>회원 테이블</span>
+                  </div>
+                  <div class="column-row"><span>id</span><span>bigint</span></div>
+                  <div class="column-row"><span>email</span><span>varchar</span></div>
+                  <div class="column-row"><span>created_at</span><span>datetime</span></div>
+                </article>
+
+                <aside class="mini-map" aria-label="미니맵">
+                  <div class="mini-head">
+                    <span>미니맵</span>
+                    <span class="mini-actions">
+                      <button class="mini-action" type="button">100%</button>
+                      <button class="mini-action" type="button">접기</button>
+                    </span>
+                  </div>
+                  <div class="mini-canvas">
+                    <span class="mini-node a"></span>
+                    <span class="mini-node b"></span>
+                    <span class="mini-node c"></span>
+                  </div>
+                </aside>
+
+                <aside class="management-drawer" aria-label="테이블 관리 레이어">
+                  <div class="drawer-head">
+                    <div>
+                      <strong>orders</strong>
+                      <span>테이블 관리 패널은 선택 시 현재 화면 위에 레이어로 표시</span>
+                    </div>
+                    <button class="icon-button" type="button">×</button>
+                  </div>
+                  <div class="drawer-tabs">
+                    <div class="drawer-tab active">테이블</div>
+                    <div class="drawer-tab">컬럼</div>
+                    <div class="drawer-tab">제약조건</div>
+                    <div class="drawer-tab">관계</div>
+                  </div>
+                  <div class="drawer-body">
+                    <div class="mock-field"></div>
+                    <div class="mock-field"></div>
+                    <div class="mock-field"></div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
