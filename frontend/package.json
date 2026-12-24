@@ -1,0 +1,52 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "prisma generate",
+    "dev": "TZ=Asia/Seoul next dev",
+    "prebuild": "prisma generate",
+    "build": "TZ=Asia/Seoul next build",
+    "start": "TZ=Asia/Seoul next start",
+    "test": "node --experimental-strip-types --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON 'src/features/**/*.test.mjs'",
+    "test:toolbar": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/features/projects/canvas-toolbar-consolidation.test.mjs",
+    "test:project-workspace": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/features/projects/project-detail-performance.test.mjs src/features/projects/canvas-toolbar-consolidation.test.mjs && npm run lint && npm run build",
+    "seed:search-fixture": "node scripts/seed-search-fixture.mjs",
+    "release-notes:generate": "node scripts/generate-release-notes.mjs",
+    "release-notes:commit": "node scripts/commit-release-notes.mjs",
+    "lint": "eslint",
+    "checklist:sync": "node scripts/sync-progress-checklist.mjs",
+    "qa-artifacts:cleanup": "node scripts/cleanup-expired-qa-artifacts.mjs",
+    "user-pii:backfill": "node scripts/backfill-user-pii.mjs",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.11.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "@xyflow/react": "^12.10.2",
+    "lucide-react": "^1.14.0",
+    "next": "16.2.4",
+    "next-auth": "^4.24.14",
+    "pg": "^8.20.0",
+    "prisma": "^7.8.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

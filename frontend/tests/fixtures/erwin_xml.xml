@@ -1,0 +1,1343 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ERWin xmlns="http://www.ca.com/erwin" xmlns:UDP="http://www.ca.com/erwin/metadata" xmlns:EMX="http://www.ca.com/erwin/data" FileVersion="7.2.2110" Format="ERwin">
+    <UDP:UDP_Definition_Groups xmlns="http://www.ca.com/erwin/metadata"/>
+    <EMX:Model id="{c7a18a16-db09-46d6-b37c-3295cd05e65d}+00000000" name="TEST" xmlns="http://www.ca.com/erwin/data">
+        <ModelEnvProps>
+            <Model_Type>3</Model_Type>
+            <Target_Server ReadOnly="Y" Derived="Y">1075858979</Target_Server>
+        </ModelEnvProps>
+        <ModelProps>
+            <Name>TEST</Name>
+            <Long_Id>{c7a18a16-db09-46d6-b37c-3295cd05e65d}+00000000</Long_Id>
+            <Type>3</Type>
+            <Target_Server ReadOnly="Y" Derived="Y">174</Target_Server>
+        </ModelProps>
+        <Entity_Groups>
+            <Entity id="{04ee9ff6-dd2f-4fc2-8d3a-b3ae7b619463}+00000000" name="전시요일">
+                <EntityProps>
+                    <Name>전시요일</Name>
+                    <Long_Id>{04ee9ff6-dd2f-4fc2-8d3a-b3ae7b619463}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>DS_PROMO_DAY</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{760e4e01-07d2-4953-a9a7-ffd9bc5cf918}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{77a9afdf-173d-4e79-97e6-e9727721fdaa}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{f3af044b-2631-4ee6-b18d-f48c520c6752}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{26b2159c-a0d1-449c-b8bf-c467b947532e}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{4d9c0459-130c-43d8-a3a5-5b42fd61c842}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{bc1a296e-5c81-45bb-a217-6552c86e6dfe}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{3fb561c6-5239-4f02-a92c-258d6efbdd49}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                    <Parent_Relations_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Parent_Relations_Ref index="0">{272ac86c-d748-407f-b487-18fb2398185b}+00000000</Parent_Relations_Ref>
+                    </Parent_Relations_Ref_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{77a9afdf-173d-4e79-97e6-e9727721fdaa}+00000000" name="전시번호">
+                        <AttributeProps>
+                            <Name>전시번호</Name>
+                            <Long_Id>{77a9afdf-173d-4e79-97e6-e9727721fdaa}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>DISP_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Parent_Relationship_Ref>{272ac86c-d748-407f-b487-18fb2398185b}+00000000</Parent_Relationship_Ref>
+                            <Parent_Attribute_Ref>{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Parent_Attribute_Ref>
+                            <Master_Attribute Tool="Y" ReadOnly="Y" Derived="Y">{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Master_Attribute>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{f3af044b-2631-4ee6-b18d-f48c520c6752}+00000000" name="요일">
+                        <AttributeProps>
+                            <Name>요일</Name>
+                            <Long_Id>{f3af044b-2631-4ee6-b18d-f48c520c6752}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>DAY</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(10)</Datatype>
+                            <Logical_Datatype>VARCHAR(10)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{26b2159c-a0d1-449c-b8bf-c467b947532e}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{26b2159c-a0d1-449c-b8bf-c467b947532e}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{4d9c0459-130c-43d8-a3a5-5b42fd61c842}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{4d9c0459-130c-43d8-a3a5-5b42fd61c842}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{bc1a296e-5c81-45bb-a217-6552c86e6dfe}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{bc1a296e-5c81-45bb-a217-6552c86e6dfe}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{3fb561c6-5239-4f02-a92c-258d6efbdd49}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{3fb561c6-5239-4f02-a92c-258d6efbdd49}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{9ea5802b-ba7e-46bc-8b15-a0c2af87c444}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_DS_PROMO_DAY</Physical_Name>
+                            <Long_Id>{9ea5802b-ba7e-46bc-8b15-a0c2af87c444}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{61a227f5-3e95-48ab-a3cb-f21c96fa31c6}+00000000</Key_Group_Member_Order_List>
+                                <Key_Group_Member_Order_List index="1">{37518bcc-5000-4141-8ebe-343e7360b940}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{61a227f5-3e95-48ab-a3cb-f21c96fa31c6}+00000000</Index_Member_Order_List>
+                                <Index_Member_Order_List index="1">{37518bcc-5000-4141-8ebe-343e7360b940}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{61a227f5-3e95-48ab-a3cb-f21c96fa31c6}+00000000" name="전시번호">
+                                <Key_Group_MemberProps>
+                                    <Name>전시번호</Name>
+                                    <Physical_Name>DISP_NO</Physical_Name>
+                                    <Long_Id>{61a227f5-3e95-48ab-a3cb-f21c96fa31c6}+00000000</Long_Id>
+                                    <Attribute_Ref>{77a9afdf-173d-4e79-97e6-e9727721fdaa}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                            <Key_Group_Member id="{37518bcc-5000-4141-8ebe-343e7360b940}+00000000" name="요일">
+                                <Key_Group_MemberProps>
+                                    <Name>요일</Name>
+                                    <Physical_Name>DAY</Physical_Name>
+                                    <Long_Id>{37518bcc-5000-4141-8ebe-343e7360b940}+00000000</Long_Id>
+                                    <Attribute_Ref>{f3af044b-2631-4ee6-b18d-f48c520c6752}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>2</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+            <Entity id="{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000" name="프로모션">
+                <EntityProps>
+                    <Name>프로모션</Name>
+                    <Long_Id>{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>PR_PROMO</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{1ae5b3e6-2368-4094-9b32-afdd2fe829f4}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{ce41e84f-d0f5-44bb-99c1-1dcc831a8c12}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{f8c0b41a-3d54-4f72-a4d3-7475afe0ab8d}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{abe88a54-d574-467e-b44b-3a1aeccb0bb5}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{8c547465-6253-4945-bac0-7579ea1937b3}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{64eeba09-c2d5-4bd1-b40f-ebfc344f5aad}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="6">{50e118e5-f1a6-4958-8d45-40ce7afabab8}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="7">{7a2826af-6239-4cf6-80f0-51194698489d}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000" name="프로모션번호">
+                        <AttributeProps>
+                            <Name>프로모션번호</Name>
+                            <Long_Id>{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>PROMO_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{ce41e84f-d0f5-44bb-99c1-1dcc831a8c12}+00000000" name="프로모션명">
+                        <AttributeProps>
+                            <Name>프로모션명</Name>
+                            <Long_Id>{ce41e84f-d0f5-44bb-99c1-1dcc831a8c12}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>PROMO_NM</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(200)</Datatype>
+                            <Logical_Datatype>VARCHAR(200)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{f8c0b41a-3d54-4f72-a4d3-7475afe0ab8d}+00000000" name="시작기간">
+                        <AttributeProps>
+                            <Name>시작기간</Name>
+                            <Long_Id>{f8c0b41a-3d54-4f72-a4d3-7475afe0ab8d}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>START_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{abe88a54-d574-467e-b44b-3a1aeccb0bb5}+00000000" name="종료기간">
+                        <AttributeProps>
+                            <Name>종료기간</Name>
+                            <Long_Id>{abe88a54-d574-467e-b44b-3a1aeccb0bb5}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>END_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{8c547465-6253-4945-bac0-7579ea1937b3}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{8c547465-6253-4945-bac0-7579ea1937b3}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{64eeba09-c2d5-4bd1-b40f-ebfc344f5aad}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{64eeba09-c2d5-4bd1-b40f-ebfc344f5aad}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{50e118e5-f1a6-4958-8d45-40ce7afabab8}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{50e118e5-f1a6-4958-8d45-40ce7afabab8}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">7</Attribute_Order>
+                            <Column_Order Derived="Y">7</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{7a2826af-6239-4cf6-80f0-51194698489d}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{7a2826af-6239-4cf6-80f0-51194698489d}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">8</Attribute_Order>
+                            <Column_Order Derived="Y">8</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{bdce22c5-e075-4ac2-8882-3d909acbc3f4}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_PR_PROMO</Physical_Name>
+                            <Long_Id>{bdce22c5-e075-4ac2-8882-3d909acbc3f4}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{aacc1649-29ba-4636-bc89-8e5f3ea19f82}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{aacc1649-29ba-4636-bc89-8e5f3ea19f82}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{aacc1649-29ba-4636-bc89-8e5f3ea19f82}+00000000" name="프로모션번호">
+                                <Key_Group_MemberProps>
+                                    <Name>프로모션번호</Name>
+                                    <Physical_Name>PROMO_NO</Physical_Name>
+                                    <Long_Id>{aacc1649-29ba-4636-bc89-8e5f3ea19f82}+00000000</Long_Id>
+                                    <Attribute_Ref>{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+            <Entity id="{25a52ec7-8083-4f07-988f-9b99dd3bff1c}+00000000" name="프로모션요일">
+                <EntityProps>
+                    <Name>프로모션요일</Name>
+                    <Long_Id>{25a52ec7-8083-4f07-988f-9b99dd3bff1c}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>PR_PROMO_DAY</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{60b50d82-9774-4e66-958a-ea83fbdc7d3b}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{915feb30-b6e8-4ec8-af5b-592075928858}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{140a51e3-1e17-47fa-a491-57cbf52f61df}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{e0a27271-7556-4cb7-a82a-97f89feaedce}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{35ece37d-e7de-4beb-a6a4-b3c605eb6b08}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{39e6fbda-581a-401c-a073-227501d9c9ca}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{0d61211f-562b-45b7-a0d5-7557a2c98290}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                    <Parent_Relations_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Parent_Relations_Ref index="0">{bbc6438d-080f-4621-b73f-ff61321bf352}+00000000</Parent_Relations_Ref>
+                    </Parent_Relations_Ref_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{915feb30-b6e8-4ec8-af5b-592075928858}+00000000" name="프로모션번호">
+                        <AttributeProps>
+                            <Name>프로모션번호</Name>
+                            <Long_Id>{915feb30-b6e8-4ec8-af5b-592075928858}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>PROMO_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Parent_Relationship_Ref>{bbc6438d-080f-4621-b73f-ff61321bf352}+00000000</Parent_Relationship_Ref>
+                            <Parent_Attribute_Ref>{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Parent_Attribute_Ref>
+                            <Master_Attribute Tool="Y" ReadOnly="Y" Derived="Y">{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Master_Attribute>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{140a51e3-1e17-47fa-a491-57cbf52f61df}+00000000" name="요일">
+                        <AttributeProps>
+                            <Name>요일</Name>
+                            <Long_Id>{140a51e3-1e17-47fa-a491-57cbf52f61df}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>DAY</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(10)</Datatype>
+                            <Logical_Datatype>VARCHAR(10)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{e0a27271-7556-4cb7-a82a-97f89feaedce}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{e0a27271-7556-4cb7-a82a-97f89feaedce}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{35ece37d-e7de-4beb-a6a4-b3c605eb6b08}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{35ece37d-e7de-4beb-a6a4-b3c605eb6b08}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{39e6fbda-581a-401c-a073-227501d9c9ca}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{39e6fbda-581a-401c-a073-227501d9c9ca}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{0d61211f-562b-45b7-a0d5-7557a2c98290}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{0d61211f-562b-45b7-a0d5-7557a2c98290}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{65834377-a73a-44dd-a480-73828fa31030}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_PR_PROMO_DAY</Physical_Name>
+                            <Long_Id>{65834377-a73a-44dd-a480-73828fa31030}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{a7e6373c-21e3-4e3f-8f38-e6512fb25c4c}+00000000</Key_Group_Member_Order_List>
+                                <Key_Group_Member_Order_List index="1">{97e8252e-522c-42a0-914f-4fc239df2c31}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{a7e6373c-21e3-4e3f-8f38-e6512fb25c4c}+00000000</Index_Member_Order_List>
+                                <Index_Member_Order_List index="1">{97e8252e-522c-42a0-914f-4fc239df2c31}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{a7e6373c-21e3-4e3f-8f38-e6512fb25c4c}+00000000" name="프로모션번호">
+                                <Key_Group_MemberProps>
+                                    <Name>프로모션번호</Name>
+                                    <Physical_Name>PROMO_NO</Physical_Name>
+                                    <Long_Id>{a7e6373c-21e3-4e3f-8f38-e6512fb25c4c}+00000000</Long_Id>
+                                    <Attribute_Ref>{915feb30-b6e8-4ec8-af5b-592075928858}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                            <Key_Group_Member id="{97e8252e-522c-42a0-914f-4fc239df2c31}+00000000" name="요일">
+                                <Key_Group_MemberProps>
+                                    <Name>요일</Name>
+                                    <Physical_Name>DAY</Physical_Name>
+                                    <Long_Id>{97e8252e-522c-42a0-914f-4fc239df2c31}+00000000</Long_Id>
+                                    <Attribute_Ref>{140a51e3-1e17-47fa-a491-57cbf52f61df}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>2</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+            <Entity id="{48bf4837-b2c1-4ba9-a118-89c542b11396}+00000000" name="프로모션혜택">
+                <EntityProps>
+                    <Name>프로모션혜택</Name>
+                    <Long_Id>{48bf4837-b2c1-4ba9-a118-89c542b11396}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>PR_PROMO_BENE</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{ea3f54c4-35cc-4748-93cc-d8f33d69d824}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{436a2ecc-c76c-4efb-b8f6-9caa87a58d74}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{22df99e3-ba3b-49c5-926a-076d6a529795}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{ec4f36c8-0b6f-446a-aba0-ce9d3c6ee311}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{e2772ba0-1f3a-4880-95d9-ff36dfbd5806}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{ceecc663-d404-474c-bda6-92b989710910}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{24dd2302-186e-476b-a0a3-d23b9d6558d5}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="6">{0b55065b-4db4-4f0e-9ddc-9bf58fcbbdee}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="7">{e8a0fa55-730b-432e-96d1-f36ce823d030}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                    <Parent_Relations_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Parent_Relations_Ref index="0">{6979573f-6f48-4552-9af9-96c1ec7123e1}+00000000</Parent_Relations_Ref>
+                    </Parent_Relations_Ref_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{436a2ecc-c76c-4efb-b8f6-9caa87a58d74}+00000000" name="순번">
+                        <AttributeProps>
+                            <Name>순번</Name>
+                            <Long_Id>{436a2ecc-c76c-4efb-b8f6-9caa87a58d74}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>SEQ</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>integer</Datatype>
+                            <Logical_Datatype>INTEGER</Logical_Datatype>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{22df99e3-ba3b-49c5-926a-076d6a529795}+00000000" name="혜택값">
+                        <AttributeProps>
+                            <Name>혜택값</Name>
+                            <Long_Id>{22df99e3-ba3b-49c5-926a-076d6a529795}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>BENE_VAL</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>integer</Datatype>
+                            <Logical_Datatype>INTEGER</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{ec4f36c8-0b6f-446a-aba0-ce9d3c6ee311}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{ec4f36c8-0b6f-446a-aba0-ce9d3c6ee311}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{e2772ba0-1f3a-4880-95d9-ff36dfbd5806}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{e2772ba0-1f3a-4880-95d9-ff36dfbd5806}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{ceecc663-d404-474c-bda6-92b989710910}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{ceecc663-d404-474c-bda6-92b989710910}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{24dd2302-186e-476b-a0a3-d23b9d6558d5}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{24dd2302-186e-476b-a0a3-d23b9d6558d5}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{0b55065b-4db4-4f0e-9ddc-9bf58fcbbdee}+00000000" name="혜택구분">
+                        <AttributeProps>
+                            <Name>혜택구분</Name>
+                            <Long_Id>{0b55065b-4db4-4f0e-9ddc-9bf58fcbbdee}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>BENE_DIVI_CD</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(10)</Datatype>
+                            <Logical_Datatype>VARCHAR(10)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">7</Attribute_Order>
+                            <Column_Order Derived="Y">7</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{e8a0fa55-730b-432e-96d1-f36ce823d030}+00000000" name="프로모션번호">
+                        <AttributeProps>
+                            <Name>프로모션번호</Name>
+                            <Long_Id>{e8a0fa55-730b-432e-96d1-f36ce823d030}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>PROMO_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Parent_Relationship_Ref>{6979573f-6f48-4552-9af9-96c1ec7123e1}+00000000</Parent_Relationship_Ref>
+                            <Parent_Attribute_Ref>{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Parent_Attribute_Ref>
+                            <Master_Attribute Tool="Y" ReadOnly="Y" Derived="Y">{abcddd6d-4b8f-45b0-8832-a0d2fb0eb409}+00000000</Master_Attribute>
+                            <Attribute_Order Derived="Y">8</Attribute_Order>
+                            <Column_Order Derived="Y">8</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{420e288c-fb3c-446d-beec-dc3e7bda1dcb}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_PR_PROMO_BENE</Physical_Name>
+                            <Long_Id>{420e288c-fb3c-446d-beec-dc3e7bda1dcb}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{0592c80d-09eb-4e74-9f06-4e6c06b949d9}+00000000</Key_Group_Member_Order_List>
+                                <Key_Group_Member_Order_List index="1">{1b3654f2-307d-441a-a2af-53f104451a37}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{0592c80d-09eb-4e74-9f06-4e6c06b949d9}+00000000</Index_Member_Order_List>
+                                <Index_Member_Order_List index="1">{1b3654f2-307d-441a-a2af-53f104451a37}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{0592c80d-09eb-4e74-9f06-4e6c06b949d9}+00000000" name="프로모션번호">
+                                <Key_Group_MemberProps>
+                                    <Name>프로모션번호</Name>
+                                    <Physical_Name>PROMO_NO</Physical_Name>
+                                    <Long_Id>{0592c80d-09eb-4e74-9f06-4e6c06b949d9}+00000000</Long_Id>
+                                    <Attribute_Ref>{e8a0fa55-730b-432e-96d1-f36ce823d030}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                            <Key_Group_Member id="{1b3654f2-307d-441a-a2af-53f104451a37}+00000000" name="순번">
+                                <Key_Group_MemberProps>
+                                    <Name>순번</Name>
+                                    <Physical_Name>SEQ</Physical_Name>
+                                    <Long_Id>{1b3654f2-307d-441a-a2af-53f104451a37}+00000000</Long_Id>
+                                    <Attribute_Ref>{436a2ecc-c76c-4efb-b8f6-9caa87a58d74}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>2</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+            <Entity id="{8ff31394-26c0-4a7f-b99d-ab06d4ea6a2a}+00000000" name="전시혜택">
+                <EntityProps>
+                    <Name>전시혜택</Name>
+                    <Long_Id>{8ff31394-26c0-4a7f-b99d-ab06d4ea6a2a}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>DS_PROMO_BENE</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{b26cc1fd-939e-496a-875c-39e3d6619faa}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{77adbfa6-9c32-45f8-8b9c-3c7a4d3d0ba1}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{3ace9bda-8a04-4396-98d3-caad2c1ba0b1}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{22481c62-c9af-4072-852e-25a17b359770}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{d36c074c-89f3-4054-a06a-7099987ae3c9}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{633a6746-df2f-49f8-8c14-5b36cfa359a5}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{c5a5f1a9-8f6d-4312-bcf6-74bcf486f427}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="6">{c3a87940-0d90-4ca9-86d1-328e423175d1}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="7">{c6e6370d-1a10-4392-ad5c-fd61d75e0820}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                    <Parent_Relations_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Parent_Relations_Ref index="0">{ea0563ce-7a0f-4ae5-a84a-8b718d945b41}+00000000</Parent_Relations_Ref>
+                    </Parent_Relations_Ref_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{77adbfa6-9c32-45f8-8b9c-3c7a4d3d0ba1}+00000000" name="순번">
+                        <AttributeProps>
+                            <Name>순번</Name>
+                            <Long_Id>{77adbfa6-9c32-45f8-8b9c-3c7a4d3d0ba1}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>SEQ</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>integer</Datatype>
+                            <Logical_Datatype>INTEGER</Logical_Datatype>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{3ace9bda-8a04-4396-98d3-caad2c1ba0b1}+00000000" name="혜택값">
+                        <AttributeProps>
+                            <Name>혜택값</Name>
+                            <Long_Id>{3ace9bda-8a04-4396-98d3-caad2c1ba0b1}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>BENE_VAL</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>integer</Datatype>
+                            <Logical_Datatype>INTEGER</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{22481c62-c9af-4072-852e-25a17b359770}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{22481c62-c9af-4072-852e-25a17b359770}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{d36c074c-89f3-4054-a06a-7099987ae3c9}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{d36c074c-89f3-4054-a06a-7099987ae3c9}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{633a6746-df2f-49f8-8c14-5b36cfa359a5}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{633a6746-df2f-49f8-8c14-5b36cfa359a5}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{c5a5f1a9-8f6d-4312-bcf6-74bcf486f427}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{c5a5f1a9-8f6d-4312-bcf6-74bcf486f427}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{c3a87940-0d90-4ca9-86d1-328e423175d1}+00000000" name="혜택구분">
+                        <AttributeProps>
+                            <Name>혜택구분</Name>
+                            <Long_Id>{c3a87940-0d90-4ca9-86d1-328e423175d1}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>BENE_DIVI_CD</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(10)</Datatype>
+                            <Logical_Datatype>VARCHAR(10)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">7</Attribute_Order>
+                            <Column_Order Derived="Y">7</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{c6e6370d-1a10-4392-ad5c-fd61d75e0820}+00000000" name="전시번호">
+                        <AttributeProps>
+                            <Name>전시번호</Name>
+                            <Long_Id>{c6e6370d-1a10-4392-ad5c-fd61d75e0820}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>DISP_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Parent_Relationship_Ref>{ea0563ce-7a0f-4ae5-a84a-8b718d945b41}+00000000</Parent_Relationship_Ref>
+                            <Parent_Attribute_Ref>{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Parent_Attribute_Ref>
+                            <Master_Attribute Tool="Y" ReadOnly="Y" Derived="Y">{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Master_Attribute>
+                            <Attribute_Order Derived="Y">8</Attribute_Order>
+                            <Column_Order Derived="Y">8</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{2a05db8a-558b-4386-9899-def620064ff9}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_DS_PROMO_BENE</Physical_Name>
+                            <Long_Id>{2a05db8a-558b-4386-9899-def620064ff9}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{7ca5c6b1-fb8e-46cb-9917-9b39ce0e7326}+00000000</Key_Group_Member_Order_List>
+                                <Key_Group_Member_Order_List index="1">{ec85c2bc-89f6-4ee6-a324-4753a707a82a}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{7ca5c6b1-fb8e-46cb-9917-9b39ce0e7326}+00000000</Index_Member_Order_List>
+                                <Index_Member_Order_List index="1">{ec85c2bc-89f6-4ee6-a324-4753a707a82a}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{7ca5c6b1-fb8e-46cb-9917-9b39ce0e7326}+00000000" name="전시번호">
+                                <Key_Group_MemberProps>
+                                    <Name>전시번호</Name>
+                                    <Physical_Name>DISP_NO</Physical_Name>
+                                    <Long_Id>{7ca5c6b1-fb8e-46cb-9917-9b39ce0e7326}+00000000</Long_Id>
+                                    <Attribute_Ref>{c6e6370d-1a10-4392-ad5c-fd61d75e0820}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                            <Key_Group_Member id="{ec85c2bc-89f6-4ee6-a324-4753a707a82a}+00000000" name="순번">
+                                <Key_Group_MemberProps>
+                                    <Name>순번</Name>
+                                    <Physical_Name>SEQ</Physical_Name>
+                                    <Long_Id>{ec85c2bc-89f6-4ee6-a324-4753a707a82a}+00000000</Long_Id>
+                                    <Attribute_Ref>{77adbfa6-9c32-45f8-8b9c-3c7a4d3d0ba1}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>2</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+            <Entity id="{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000" name="전시">
+                <EntityProps>
+                    <Name>전시</Name>
+                    <Long_Id>{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000</Long_Id>
+                    <Type Tool="Y" ReadOnly="Y">1</Type>
+                    <Definition></Definition>
+                    <Comment></Comment>
+                    <Note></Note>
+                    <Note_2></Note_2>
+                    <Note_3></Note_3>
+                    <Physical_Name>DS_PROMO</Physical_Name>
+                    <Drawing_Objects_Ref_Array Tool="Y" ReadOnly="Y">
+                        <Drawing_Objects_Ref index="0">{4ffdbdae-9775-463f-96b2-58a5f2561a55}+00000000</Drawing_Objects_Ref>
+                    </Drawing_Objects_Ref_Array>
+                    <Attribute_Order_List_Array>
+                        <Attribute_Order_List index="0">{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="1">{9f5ce52f-a88b-4109-952e-d0d9b119b28f}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="2">{6326b891-a83b-4dce-990b-f335322f95a5}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="3">{844d8185-f17b-42e8-9ca4-bdd95e724946}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="4">{96d4543a-5e37-4b2c-9775-6abc02cd606a}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="5">{aac8cae8-8eb0-407c-9676-7609e11c9738}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="6">{bd1ae5d2-b4c0-4ec3-811b-c0e38faf2f6e}+00000000</Attribute_Order_List>
+                        <Attribute_Order_List index="7">{04c6b971-27fc-4866-bc8e-409d6e5d118c}+00000000</Attribute_Order_List>
+                    </Attribute_Order_List_Array>
+                </EntityProps>
+                <Attribute_Groups>
+                    <Attribute id="{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000" name="전시번호">
+                        <AttributeProps>
+                            <Name>전시번호</Name>
+                            <Long_Id>{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Long_Id>
+                            <Type>0</Type>
+                            <Null_Option>1</Null_Option>
+                            <Physical_Name>DISP_NO</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(20)</Datatype>
+                            <Logical_Datatype>VARCHAR(20)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">1</Attribute_Order>
+                            <Column_Order Derived="Y">1</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{9f5ce52f-a88b-4109-952e-d0d9b119b28f}+00000000" name="전시명">
+                        <AttributeProps>
+                            <Name>전시명</Name>
+                            <Long_Id>{9f5ce52f-a88b-4109-952e-d0d9b119b28f}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>DISP_NM</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(200)</Datatype>
+                            <Logical_Datatype>VARCHAR(200)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">2</Attribute_Order>
+                            <Column_Order Derived="Y">2</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{6326b891-a83b-4dce-990b-f335322f95a5}+00000000" name="시작기간">
+                        <AttributeProps>
+                            <Name>시작기간</Name>
+                            <Long_Id>{6326b891-a83b-4dce-990b-f335322f95a5}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>START_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">3</Attribute_Order>
+                            <Column_Order Derived="Y">3</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{844d8185-f17b-42e8-9ca4-bdd95e724946}+00000000" name="종료기간">
+                        <AttributeProps>
+                            <Name>종료기간</Name>
+                            <Long_Id>{844d8185-f17b-42e8-9ca4-bdd95e724946}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>END_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">4</Attribute_Order>
+                            <Column_Order Derived="Y">4</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{96d4543a-5e37-4b2c-9775-6abc02cd606a}+00000000" name="등록일시">
+                        <AttributeProps>
+                            <Name>등록일시</Name>
+                            <Long_Id>{96d4543a-5e37-4b2c-9775-6abc02cd606a}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">5</Attribute_Order>
+                            <Column_Order Derived="Y">5</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{aac8cae8-8eb0-407c-9676-7609e11c9738}+00000000" name="등록자">
+                        <AttributeProps>
+                            <Name>등록자</Name>
+                            <Long_Id>{aac8cae8-8eb0-407c-9676-7609e11c9738}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>REG_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">6</Attribute_Order>
+                            <Column_Order Derived="Y">6</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{bd1ae5d2-b4c0-4ec3-811b-c0e38faf2f6e}+00000000" name="수정일시">
+                        <AttributeProps>
+                            <Name>수정일시</Name>
+                            <Long_Id>{bd1ae5d2-b4c0-4ec3-811b-c0e38faf2f6e}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_DTIME</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>timestamp</Datatype>
+                            <Logical_Datatype>TIMESTAMP</Logical_Datatype>
+                            <Attribute_Order Derived="Y">7</Attribute_Order>
+                            <Column_Order Derived="Y">7</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                    <Attribute id="{04c6b971-27fc-4866-bc8e-409d6e5d118c}+00000000" name="수정자">
+                        <AttributeProps>
+                            <Name>수정자</Name>
+                            <Long_Id>{04c6b971-27fc-4866-bc8e-409d6e5d118c}+00000000</Long_Id>
+                            <Type>100</Type>
+                            <Null_Option>0</Null_Option>
+                            <Physical_Name>UPT_ID</Physical_Name>
+                            <Definition></Definition>
+                            <Comment></Comment>
+                            <Datatype>character varying(50)</Datatype>
+                            <Logical_Datatype>VARCHAR(50)</Logical_Datatype>
+                            <Attribute_Order Derived="Y">8</Attribute_Order>
+                            <Column_Order Derived="Y">8</Column_Order>
+                        </AttributeProps>
+                    </Attribute>
+                </Attribute_Groups>
+                <Key_Group_Groups>
+                    <Key_Group id="{26a54507-5f62-4cc3-be04-61cec0bdedf9}+00000000" name="PK">
+                        <Key_GroupProps>
+                            <Name>PK</Name>
+                            <Physical_Name>PK_DS_PROMO</Physical_Name>
+                            <Long_Id>{26a54507-5f62-4cc3-be04-61cec0bdedf9}+00000000</Long_Id>
+                            <Key_Group_Type>PK</Key_Group_Type>
+                            <Key_Group_Member_Order_List_Array>
+                                <Key_Group_Member_Order_List index="0">{224b866e-3a60-40c6-a93a-ac1f34b6e2fc}+00000000</Key_Group_Member_Order_List>
+                            </Key_Group_Member_Order_List_Array>
+                            <Index_Member_Order_List_Array>
+                                <Index_Member_Order_List index="0">{224b866e-3a60-40c6-a93a-ac1f34b6e2fc}+00000000</Index_Member_Order_List>
+                            </Index_Member_Order_List_Array>
+                        </Key_GroupProps>
+                        <Key_Group_Member_Groups>
+                            <Key_Group_Member id="{224b866e-3a60-40c6-a93a-ac1f34b6e2fc}+00000000" name="전시번호">
+                                <Key_Group_MemberProps>
+                                    <Name>전시번호</Name>
+                                    <Physical_Name>DISP_NO</Physical_Name>
+                                    <Long_Id>{224b866e-3a60-40c6-a93a-ac1f34b6e2fc}+00000000</Long_Id>
+                                    <Attribute_Ref>{03a62065-8dc2-41d1-ab0d-f26ce9c8a099}+00000000</Attribute_Ref>
+                                    <Key_Group_Position>1</Key_Group_Position>
+                                </Key_Group_MemberProps>
+                            </Key_Group_Member>
+                        </Key_Group_Member_Groups>
+                    </Key_Group>
+                </Key_Group_Groups>
+            </Entity>
+        </Entity_Groups>
+        <Relationship_Groups>
+            <Relationship id="{272ac86c-d748-407f-b487-18fb2398185b}+00000000" name="">
+                <RelationshipProps>
+                    <Name></Name>
+                    <Physical_Name></Physical_Name>
+                    <Type>7</Type>
+                    <Cardinality>-3</Cardinality>
+                    <Relationship_No_Nulls>100</Relationship_No_Nulls>
+                    <Child_To_Parent_Phrase></Child_To_Parent_Phrase>
+                    <Parent_To_Child_Phrase></Parent_To_Child_Phrase>
+                    <Parent_Entity_Ref>{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000</Parent_Entity_Ref>
+                    <Child_Entity_Ref>{04ee9ff6-dd2f-4fc2-8d3a-b3ae7b619463}+00000000</Child_Entity_Ref>
+                    <Note></Note>
+                </RelationshipProps>
+            </Relationship>
+            <Relationship id="{6979573f-6f48-4552-9af9-96c1ec7123e1}+00000000" name="">
+                <RelationshipProps>
+                    <Name></Name>
+                    <Physical_Name></Physical_Name>
+                    <Type>2</Type>
+                    <Cardinality>-3</Cardinality>
+                    <Relationship_No_Nulls>101</Relationship_No_Nulls>
+                    <Child_To_Parent_Phrase></Child_To_Parent_Phrase>
+                    <Parent_To_Child_Phrase></Parent_To_Child_Phrase>
+                    <Parent_Entity_Ref>{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000</Parent_Entity_Ref>
+                    <Child_Entity_Ref>{48bf4837-b2c1-4ba9-a118-89c542b11396}+00000000</Child_Entity_Ref>
+                    <Note></Note>
+                </RelationshipProps>
+            </Relationship>
+            <Relationship id="{bbc6438d-080f-4621-b73f-ff61321bf352}+00000000" name="">
+                <RelationshipProps>
+                    <Name></Name>
+                    <Physical_Name></Physical_Name>
+                    <Type>7</Type>
+                    <Cardinality>-3</Cardinality>
+                    <Relationship_No_Nulls>100</Relationship_No_Nulls>
+                    <Child_To_Parent_Phrase></Child_To_Parent_Phrase>
+                    <Parent_To_Child_Phrase></Parent_To_Child_Phrase>
+                    <Parent_Entity_Ref>{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000</Parent_Entity_Ref>
+                    <Child_Entity_Ref>{25a52ec7-8083-4f07-988f-9b99dd3bff1c}+00000000</Child_Entity_Ref>
+                    <Note></Note>
+                </RelationshipProps>
+            </Relationship>
+            <Relationship id="{ea0563ce-7a0f-4ae5-a84a-8b718d945b41}+00000000" name="">
+                <RelationshipProps>
+                    <Name></Name>
+                    <Physical_Name></Physical_Name>
+                    <Type>2</Type>
+                    <Cardinality>-3</Cardinality>
+                    <Relationship_No_Nulls>101</Relationship_No_Nulls>
+                    <Child_To_Parent_Phrase></Child_To_Parent_Phrase>
+                    <Parent_To_Child_Phrase></Parent_To_Child_Phrase>
+                    <Parent_Entity_Ref>{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000</Parent_Entity_Ref>
+                    <Child_Entity_Ref>{8ff31394-26c0-4a7f-b99d-ab06d4ea6a2a}+00000000</Child_Entity_Ref>
+                    <Note></Note>
+                </RelationshipProps>
+            </Relationship>
+        </Relationship_Groups>
+        <Subject_Area_Groups>
+            <Subject_Area id="{e8376d5c-318a-4539-8440-14cb8e4d2764}+00000000" name="&lt;Main Subject Area&gt;">
+                <Subject_AreaProps>
+                    <Name>&lt;Main Subject Area&gt;</Name>
+                    <Long_Id>{e8376d5c-318a-4539-8440-14cb8e4d2764}+00000000</Long_Id>
+                    <Object_Order>0</Object_Order>
+                    <Built-in_Id>31</Built-in_Id>
+                    <Is_Main_Subject_Area>true</Is_Main_Subject_Area>
+                </Subject_AreaProps>
+                <Stored_Display_Groups>
+                    <Stored_Display id="{99b96f47-cdf4-4ddf-a93c-a5207d1638da}+00000000" name="Display0">
+                        <Stored_DisplayProps>
+                            <Name>Display0</Name>
+                            <Long_Id>{99b96f47-cdf4-4ddf-a93c-a5207d1638da}+00000000</Long_Id>
+                        </Stored_DisplayProps>
+                    </Stored_Display>
+                </Stored_Display_Groups>
+            </Subject_Area>
+            <Subject_Area id="{2cca28ef-94fb-4278-a1dc-c53cd7471278}+00000000" name="프로모션">
+                <Subject_AreaProps>
+                    <Name>프로모션</Name>
+                    <Long_Id>{2cca28ef-94fb-4278-a1dc-c53cd7471278}+00000000</Long_Id>
+                    <Object_Order>1</Object_Order>
+                    <Referenced_Entities_Array >
+                        <Referenced_Entities index="0">{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000</Referenced_Entities>
+                        <Referenced_Entities index="1">{25a52ec7-8083-4f07-988f-9b99dd3bff1c}+00000000</Referenced_Entities>
+                        <Referenced_Entities index="2">{48bf4837-b2c1-4ba9-a118-89c542b11396}+00000000</Referenced_Entities>
+                    </Referenced_Entities_Array >
+                    <Referenced_Relationships_Array Tool="Y" ReadOnly="Y">
+                        <Referenced_Relationships index="0">{6979573f-6f48-4552-9af9-96c1ec7123e1}+00000000</Referenced_Relationships>
+                        <Referenced_Relationships index="1">{bbc6438d-080f-4621-b73f-ff61321bf352}+00000000</Referenced_Relationships>
+                    </Referenced_Relationships_Array>
+                </Subject_AreaProps>
+                <Stored_Display_Groups>
+                    <Stored_Display id="{1084e4ea-4d42-43ff-ae63-80516c841677}+00000000" name="Display1">
+                        <Stored_DisplayProps>
+                            <Name>Display1</Name>
+                            <Long_Id>{1084e4ea-4d42-43ff-ae63-80516c841677}+00000000</Long_Id>
+                        </Stored_DisplayProps>
+                        <Drawing_Object_Entity_Groups>
+                            <Drawing_Object_Entity id="{1ae5b3e6-2368-4094-9b32-afdd2fe829f4}+00000000" name="PR_PROMO">
+                                <Drawing_Object_EntityProps>
+                                    <Name>PR_PROMO</Name>
+                                    <Physical_Name>PR_PROMO</Physical_Name>
+                                    <Long_Id>{1ae5b3e6-2368-4094-9b32-afdd2fe829f4}+00000000</Long_Id>
+                                    <Model_Object_Ref>{10feccd0-ebec-4296-975e-0f86acecb5cc}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>126 163</Fixed_Size_Point>
+                                    <Anchor_Point>191 176</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                            <Drawing_Object_Entity id="{60b50d82-9774-4e66-958a-ea83fbdc7d3b}+00000000" name="PR_PROMO_DAY">
+                                <Drawing_Object_EntityProps>
+                                    <Name>PR_PROMO_DAY</Name>
+                                    <Physical_Name>PR_PROMO_DAY</Physical_Name>
+                                    <Long_Id>{60b50d82-9774-4e66-958a-ea83fbdc7d3b}+00000000</Long_Id>
+                                    <Model_Object_Ref>{25a52ec7-8083-4f07-988f-9b99dd3bff1c}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>153 132</Fixed_Size_Point>
+                                    <Anchor_Point>201 349</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                            <Drawing_Object_Entity id="{ea3f54c4-35cc-4748-93cc-d8f33d69d824}+00000000" name="PR_PROMO_BENE">
+                                <Drawing_Object_EntityProps>
+                                    <Name>PR_PROMO_BENE</Name>
+                                    <Physical_Name>PR_PROMO_BENE</Physical_Name>
+                                    <Long_Id>{ea3f54c4-35cc-4748-93cc-d8f33d69d824}+00000000</Long_Id>
+                                    <Model_Object_Ref>{48bf4837-b2c1-4ba9-a118-89c542b11396}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>147 168</Fixed_Size_Point>
+                                    <Anchor_Point>400 179</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                        </Drawing_Object_Entity_Groups>
+                        <Drawing_Object_Relationship_Groups>
+                            <Drawing_Object_Relationship id="{6a4a0c83-e720-4979-8334-763b09fe21b9}+00000000" name="">
+                                <Drawing_Object_RelationshipProps>
+                                    <Name></Name>
+                                    <Physical_Name></Physical_Name>
+                                    <Long_Id>{6a4a0c83-e720-4979-8334-763b09fe21b9}+00000000</Long_Id>
+                                    <Model_Object_Ref>{6979573f-6f48-4552-9af9-96c1ec7123e1}+00000000</Model_Object_Ref>
+                                    <Parent_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{1ae5b3e6-2368-4094-9b32-afdd2fe829f4}+00000000</Parent_Drawing_Object_Ref>
+                                    <Child_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{ea3f54c4-35cc-4748-93cc-d8f33d69d824}+00000000</Child_Drawing_Object_Ref>
+                                    <Mid_Point_Of_Relationship>290 184</Mid_Point_Of_Relationship>
+                                    <Parent_Side_Connection>0</Parent_Side_Connection>
+                                    <Child_Side_Connection>1</Child_Side_Connection>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_RelationshipProps>
+                            </Drawing_Object_Relationship>
+                            <Drawing_Object_Relationship id="{c4264e25-c391-4c10-9676-1ac03bc168b0}+00000000" name="">
+                                <Drawing_Object_RelationshipProps>
+                                    <Name></Name>
+                                    <Physical_Name></Physical_Name>
+                                    <Long_Id>{c4264e25-c391-4c10-9676-1ac03bc168b0}+00000000</Long_Id>
+                                    <Model_Object_Ref>{bbc6438d-080f-4621-b73f-ff61321bf352}+00000000</Model_Object_Ref>
+                                    <Parent_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{1ae5b3e6-2368-4094-9b32-afdd2fe829f4}+00000000</Parent_Drawing_Object_Ref>
+                                    <Child_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{60b50d82-9774-4e66-958a-ea83fbdc7d3b}+00000000</Child_Drawing_Object_Ref>
+                                    <Mid_Point_Of_Relationship>201 271</Mid_Point_Of_Relationship>
+                                    <Parent_Side_Connection>0</Parent_Side_Connection>
+                                    <Child_Side_Connection>1</Child_Side_Connection>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_RelationshipProps>
+                            </Drawing_Object_Relationship>
+                        </Drawing_Object_Relationship_Groups>
+                    </Stored_Display>
+                </Stored_Display_Groups>
+            </Subject_Area>
+            <Subject_Area id="{edb6c14f-0047-4e44-88f5-ec393676b6d7}+00000000" name="전시">
+                <Subject_AreaProps>
+                    <Name>전시</Name>
+                    <Long_Id>{edb6c14f-0047-4e44-88f5-ec393676b6d7}+00000000</Long_Id>
+                    <Object_Order>2</Object_Order>
+                    <Referenced_Entities_Array >
+                        <Referenced_Entities index="0">{04ee9ff6-dd2f-4fc2-8d3a-b3ae7b619463}+00000000</Referenced_Entities>
+                        <Referenced_Entities index="1">{8ff31394-26c0-4a7f-b99d-ab06d4ea6a2a}+00000000</Referenced_Entities>
+                        <Referenced_Entities index="2">{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000</Referenced_Entities>
+                    </Referenced_Entities_Array >
+                    <Referenced_Relationships_Array Tool="Y" ReadOnly="Y">
+                        <Referenced_Relationships index="0">{272ac86c-d748-407f-b487-18fb2398185b}+00000000</Referenced_Relationships>
+                        <Referenced_Relationships index="1">{ea0563ce-7a0f-4ae5-a84a-8b718d945b41}+00000000</Referenced_Relationships>
+                    </Referenced_Relationships_Array>
+                </Subject_AreaProps>
+                <Stored_Display_Groups>
+                    <Stored_Display id="{6478c8b3-4fe3-4a31-91ef-b11dd8d930cb}+00000000" name="Display2">
+                        <Stored_DisplayProps>
+                            <Name>Display2</Name>
+                            <Long_Id>{6478c8b3-4fe3-4a31-91ef-b11dd8d930cb}+00000000</Long_Id>
+                        </Stored_DisplayProps>
+                        <Drawing_Object_Entity_Groups>
+                            <Drawing_Object_Entity id="{760e4e01-07d2-4953-a9a7-ffd9bc5cf918}+00000001" name="DS_PROMO_DAY">
+                                <Drawing_Object_EntityProps>
+                                    <Name>DS_PROMO_DAY</Name>
+                                    <Physical_Name>DS_PROMO_DAY</Physical_Name>
+                                    <Long_Id>{760e4e01-07d2-4953-a9a7-ffd9bc5cf918}+00000001</Long_Id>
+                                    <Model_Object_Ref>{04ee9ff6-dd2f-4fc2-8d3a-b3ae7b619463}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>127 132</Fixed_Size_Point>
+                                    <Anchor_Point>198 359</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                            <Drawing_Object_Entity id="{b26cc1fd-939e-496a-875c-39e3d6619faa}+00000001" name="DS_PROMO_BENE">
+                                <Drawing_Object_EntityProps>
+                                    <Name>DS_PROMO_BENE</Name>
+                                    <Physical_Name>DS_PROMO_BENE</Physical_Name>
+                                    <Long_Id>{b26cc1fd-939e-496a-875c-39e3d6619faa}+00000001</Long_Id>
+                                    <Model_Object_Ref>{8ff31394-26c0-4a7f-b99d-ab06d4ea6a2a}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>147 169</Fixed_Size_Point>
+                                    <Anchor_Point>410 188</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                            <Drawing_Object_Entity id="{4ffdbdae-9775-463f-96b2-58a5f2561a55}+00000001" name="DS_PROMO">
+                                <Drawing_Object_EntityProps>
+                                    <Name>DS_PROMO</Name>
+                                    <Physical_Name>DS_PROMO</Physical_Name>
+                                    <Long_Id>{4ffdbdae-9775-463f-96b2-58a5f2561a55}+00000001</Long_Id>
+                                    <Model_Object_Ref>{e5888b7a-d2a6-42c9-9bcf-0122be5cebaa}+00000000</Model_Object_Ref>
+                                    <Fixed_Size_Point>102 164</Fixed_Size_Point>
+                                    <Anchor_Point>188 186</Anchor_Point>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Fill_Color>16777215</Fill_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_EntityProps>
+                            </Drawing_Object_Entity>
+                        </Drawing_Object_Entity_Groups>
+                        <Drawing_Object_Relationship_Groups>
+                            <Drawing_Object_Relationship id="{0728cafe-f5a1-40bf-b992-b0cb0b3d9273}+00000001" name="">
+                                <Drawing_Object_RelationshipProps>
+                                    <Name></Name>
+                                    <Physical_Name></Physical_Name>
+                                    <Long_Id>{0728cafe-f5a1-40bf-b992-b0cb0b3d9273}+00000001</Long_Id>
+                                    <Model_Object_Ref>{272ac86c-d748-407f-b487-18fb2398185b}+00000000</Model_Object_Ref>
+                                    <Parent_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{4ffdbdae-9775-463f-96b2-58a5f2561a55}+00000001</Parent_Drawing_Object_Ref>
+                                    <Child_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{760e4e01-07d2-4953-a9a7-ffd9bc5cf918}+00000001</Child_Drawing_Object_Ref>
+                                    <Mid_Point_Of_Relationship>211 280</Mid_Point_Of_Relationship>
+                                    <Parent_Side_Connection>0</Parent_Side_Connection>
+                                    <Child_Side_Connection>1</Child_Side_Connection>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_RelationshipProps>
+                            </Drawing_Object_Relationship>
+                            <Drawing_Object_Relationship id="{de104c5b-6a72-4462-af1c-b0d49bce5d27}+00000001" name="">
+                                <Drawing_Object_RelationshipProps>
+                                    <Name></Name>
+                                    <Physical_Name></Physical_Name>
+                                    <Long_Id>{de104c5b-6a72-4462-af1c-b0d49bce5d27}+00000001</Long_Id>
+                                    <Model_Object_Ref>{ea0563ce-7a0f-4ae5-a84a-8b718d945b41}+00000000</Model_Object_Ref>
+                                    <Parent_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{4ffdbdae-9775-463f-96b2-58a5f2561a55}+00000001</Parent_Drawing_Object_Ref>
+                                    <Child_Drawing_Object_Ref Tool="Y" ReadOnly="Y">{b26cc1fd-939e-496a-875c-39e3d6619faa}+00000001</Child_Drawing_Object_Ref>
+                                    <Mid_Point_Of_Relationship>287 194</Mid_Point_Of_Relationship>
+                                    <Parent_Side_Connection>0</Parent_Side_Connection>
+                                    <Child_Side_Connection>1</Child_Side_Connection>
+                                    <DO_Font_Color>0</DO_Font_Color>
+                                    <Outline_Color>0</Outline_Color>
+                                </Drawing_Object_RelationshipProps>
+                            </Drawing_Object_Relationship>
+                        </Drawing_Object_Relationship_Groups>
+                    </Stored_Display>
+                </Stored_Display_Groups>
+            </Subject_Area>
+        </Subject_Area_Groups>
+    </EMX:Model>
+</ERWin>

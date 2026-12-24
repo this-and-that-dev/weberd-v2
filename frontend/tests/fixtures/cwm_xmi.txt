@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE XMI SYSTEM "cwm.dtd">
+<XMI xmi.version="1.1" timestamp="May 14 2026 11:01:16" xmlns:CWM="org.omg.CWM1.0" xmlns:CWMRDB="org.omg.CWM1.0/Relational" xmlns:CWMOLAP="Olap" xmlns:CWMTFM="Transformation">
+    <XMI.header>
+        <XMI.documentation>
+            <XMI.exporter>Dataware Modeler 5</XMI.exporter>
+            <XMI.exporterVersion>1.0</XMI.exporterVersion>
+        </XMI.documentation>
+        <XMI.metamodel xmi.name="CWM" xmi.version="1.0"/>
+    </XMI.header>
+    <XMI.content>
+        <CWMRDB:Catalog xmi.id="_1" name="Model" visibility="public">
+            <CWM:Namespace.ownedElement>
+                <CWMRDB:Schema xmi.id="_2" name="Physical" visibility="public" namespace="_1">
+                    <CWM:Namespace.ownedElement>
+                        <CWMRDB:Table xmi.id="_3" name="DS_PROMO_DAY" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_4" name="DISP_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_3"/>
+                                <CWMRDB:Column xmi.id="_6" name="DAY" isNullable="columnNoNulls" visibility="public" length="10" type="_7" owner="_3"/>
+                                <CWMRDB:Column xmi.id="_8" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_3"/>
+                                <CWMRDB:Column xmi.id="_10" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_3"/>
+                                <CWMRDB:Column xmi.id="_12" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_3"/>
+                                <CWMRDB:Column xmi.id="_13" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_3"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_80" name="_80" visibility="public" namespace="_3">
+                                    <CWM:UniqueKey.feature>
+                                        <CWM:StructuralFeature xmi.idref="_4"/>
+                                        <CWM:StructuralFeature xmi.idref="_6"/>
+                                    </CWM:UniqueKey.feature>
+                                </CWMRDB:PrimaryKey>
+                                <CWMRDB:ForeignKey xmi.id="_84" name="unnamed_84" visibility="public" namespace="_3" feature="_4" uniqueKey="_77"/>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:Table xmi.id="_14" name="PR_PROMO" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_15" name="PROMO_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_16" name="PROMO_NM" isNullable="columnNullable" visibility="public" length="200" type="_17" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_18" name="START_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_19" name="END_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_20" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_21" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_22" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_14"/>
+                                <CWMRDB:Column xmi.id="_23" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_14"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_76" name="_76" visibility="public" namespace="_14" feature="_15">
+                                    <CWM:UniqueKey.keyRelationship>
+                                        <CWM:KeyRelationship xmi.idref="_81"/>
+                                        <CWM:KeyRelationship xmi.idref="_83"/>
+                                    </CWM:UniqueKey.keyRelationship>
+                                </CWMRDB:PrimaryKey>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:Table xmi.id="_24" name="PR_PROMO_DAY" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_25" name="PROMO_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_24"/>
+                                <CWMRDB:Column xmi.id="_26" name="DAY" isNullable="columnNoNulls" visibility="public" length="10" type="_7" owner="_24"/>
+                                <CWMRDB:Column xmi.id="_27" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_24"/>
+                                <CWMRDB:Column xmi.id="_28" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_24"/>
+                                <CWMRDB:Column xmi.id="_29" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_24"/>
+                                <CWMRDB:Column xmi.id="_30" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_24"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_75" name="_75" visibility="public" namespace="_24">
+                                    <CWM:UniqueKey.feature>
+                                        <CWM:StructuralFeature xmi.idref="_25"/>
+                                        <CWM:StructuralFeature xmi.idref="_26"/>
+                                    </CWM:UniqueKey.feature>
+                                </CWMRDB:PrimaryKey>
+                                <CWMRDB:ForeignKey xmi.id="_81" name="unnamed_81" visibility="public" namespace="_24" feature="_25" uniqueKey="_76"/>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:Table xmi.id="_31" name="PR_PROMO_BENE" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_32" name="SEQ" isNullable="columnNoNulls" visibility="public" type="_33" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_34" name="BENE_VAL" isNullable="columnNoNulls" visibility="public" type="_33" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_35" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_36" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_37" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_38" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_39" name="BENE_DIVI_CD" isNullable="columnNullable" visibility="public" length="10" type="_7" owner="_31"/>
+                                <CWMRDB:Column xmi.id="_40" name="PROMO_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_31"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_79" name="_79" visibility="public" namespace="_31">
+                                    <CWM:UniqueKey.feature>
+                                        <CWM:StructuralFeature xmi.idref="_32"/>
+                                        <CWM:StructuralFeature xmi.idref="_40"/>
+                                    </CWM:UniqueKey.feature>
+                                </CWMRDB:PrimaryKey>
+                                <CWMRDB:ForeignKey xmi.id="_83" name="unnamed_83" visibility="public" namespace="_31" feature="_40" uniqueKey="_76"/>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:Table xmi.id="_41" name="DS_PROMO_BENE" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_42" name="SEQ" isNullable="columnNoNulls" visibility="public" type="_33" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_43" name="BENE_VAL" isNullable="columnNoNulls" visibility="public" type="_33" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_44" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_45" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_46" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_47" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_48" name="BENE_DIVI_CD" isNullable="columnNullable" visibility="public" length="10" type="_7" owner="_41"/>
+                                <CWMRDB:Column xmi.id="_49" name="DISP_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_41"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_78" name="_78" visibility="public" namespace="_41">
+                                    <CWM:UniqueKey.feature>
+                                        <CWM:StructuralFeature xmi.idref="_42"/>
+                                        <CWM:StructuralFeature xmi.idref="_49"/>
+                                    </CWM:UniqueKey.feature>
+                                </CWMRDB:PrimaryKey>
+                                <CWMRDB:ForeignKey xmi.id="_82" name="unnamed_82" visibility="public" namespace="_41" feature="_49" uniqueKey="_77"/>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:Table xmi.id="_50" name="DS_PROMO" isSystem="false" isTemporary="false" visibility="public" namespace="_2">
+                            <CWM:Classifier.feature>
+                                <CWMRDB:Column xmi.id="_51" name="DISP_NO" isNullable="columnNoNulls" visibility="public" length="20" type="_5" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_52" name="DISP_NM" isNullable="columnNullable" visibility="public" length="200" type="_17" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_53" name="START_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_54" name="END_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_55" name="REG_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_56" name="REG_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_57" name="UPT_DTIME" isNullable="columnNullable" visibility="public" type="_9" owner="_50"/>
+                                <CWMRDB:Column xmi.id="_58" name="UPT_ID" isNullable="columnNullable" visibility="public" length="50" type="_11" owner="_50"/>
+                            </CWM:Classifier.feature>
+                            <CWM:Namespace.ownedElement>
+                                <CWMRDB:PrimaryKey xmi.id="_77" name="_77" visibility="public" namespace="_50" feature="_51">
+                                    <CWM:UniqueKey.keyRelationship>
+                                        <CWM:KeyRelationship xmi.idref="_82"/>
+                                        <CWM:KeyRelationship xmi.idref="_84"/>
+                                    </CWM:UniqueKey.keyRelationship>
+                                </CWMRDB:PrimaryKey>
+                            </CWM:Namespace.ownedElement>
+                        </CWMRDB:Table>
+                        <CWMRDB:SQLIndex xmi.id="_59" name="unnamed_59" visibility="public" isUnique="true" namespace="_2" spannedClass="_3">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_60" visibility="public" feature="_4" index="_59"/>
+                                <CWMRDB:SQLIndexColumn xmi.id="_61" visibility="public" feature="_6" index="_59"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                        <CWMRDB:SQLIndex xmi.id="_62" name="unnamed_62" visibility="public" isUnique="true" namespace="_2" spannedClass="_14">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_63" visibility="public" feature="_15" index="_62"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                        <CWMRDB:SQLIndex xmi.id="_64" name="unnamed_64" visibility="public" isUnique="true" namespace="_2" spannedClass="_24">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_65" visibility="public" feature="_25" index="_64"/>
+                                <CWMRDB:SQLIndexColumn xmi.id="_66" visibility="public" feature="_26" index="_64"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                        <CWMRDB:SQLIndex xmi.id="_67" name="unnamed_67" visibility="public" isUnique="true" namespace="_2" spannedClass="_31">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_68" visibility="public" feature="_40" index="_67"/>
+                                <CWMRDB:SQLIndexColumn xmi.id="_69" visibility="public" feature="_32" index="_67"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                        <CWMRDB:SQLIndex xmi.id="_70" name="unnamed_70" visibility="public" isUnique="true" namespace="_2" spannedClass="_41">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_71" visibility="public" feature="_49" index="_70"/>
+                                <CWMRDB:SQLIndexColumn xmi.id="_72" visibility="public" feature="_42" index="_70"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                        <CWMRDB:SQLIndex xmi.id="_73" name="unnamed_73" visibility="public" isUnique="true" namespace="_2" spannedClass="_50">
+                            <CWM:Index.indexedFeature>
+                                <CWMRDB:SQLIndexColumn xmi.id="_74" visibility="public" feature="_51" index="_73"/>
+                            </CWM:Index.indexedFeature>
+                        </CWMRDB:SQLIndex>
+                    </CWM:Namespace.ownedElement>
+                </CWMRDB:Schema>
+            </CWM:Namespace.ownedElement>
+        </CWMRDB:Catalog>
+        <CWMRDB:SQLSimpleType xmi.id="_11" name="character varying" visibility="public" typeNumber="0003" characterMaximumLength="50"/>
+        <CWMRDB:SQLSimpleType xmi.id="_17" name="character varying" visibility="public" typeNumber="0003" characterMaximumLength="200"/>
+        <CWMRDB:SQLSimpleType xmi.id="_33" name="integer" visibility="public" typeNumber="0013"/>
+        <CWMRDB:SQLSimpleType xmi.id="_5" name="character varying" visibility="public" typeNumber="0003" characterMaximumLength="20"/>
+        <CWMRDB:SQLSimpleType xmi.id="_7" name="character varying" visibility="public" typeNumber="0003" characterMaximumLength="10"/>
+        <CWMRDB:SQLSimpleType xmi.id="_9" name="timestamp" visibility="public" typeNumber="0020"/>
+    </XMI.content>
+</XMI>

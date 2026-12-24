@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Weberd">
+  <rect x="56" y="56" width="400" height="400" rx="96" fill="#ffffff" stroke="#15283d" stroke-width="32" />
+  <path d="M138 184H374M138 272H374M138 360H374M200 120V392M328 120V392" stroke="#e2eaf2" stroke-width="22" stroke-linecap="round" />
+  <text x="256" y="238" text-anchor="middle" fill="#15283d" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="850">ERD</text>
+  <path d="M192 274V320M320 274V320" stroke="#d99b2b" stroke-width="16" stroke-linecap="round" />
+  <rect x="164" y="320" width="92" height="76" rx="22" fill="#2d84c7" />
+  <rect x="256" y="320" width="92" height="76" rx="22" fill="#22a77c" />
+  <path d="M256 358H320" stroke="#d99b2b" stroke-width="24" stroke-linecap="round" />
+  <circle cx="256" cy="358" r="24" fill="#d99b2b" />
+  <circle cx="320" cy="358" r="24" fill="#d99b2b" />
+</svg>

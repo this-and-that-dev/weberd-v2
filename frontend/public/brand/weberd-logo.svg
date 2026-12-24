@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-label="Web ERD">
+  <rect x="12" y="12" width="136" height="136" rx="30" fill="#ffffff" stroke="#15283d" stroke-width="9" />
+  <path d="M38 52H122M38 81H122M38 110H122M52 35V127M108 35V127" stroke="#e2eaf2" stroke-width="6" stroke-linecap="round" />
+  <text x="80" y="75" text-anchor="middle" fill="#15283d" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="850">ERD</text>
+  <path d="M47 89V104M113 89V104" stroke="#d99b2b" stroke-width="4" stroke-linecap="round" />
+  <rect x="32" y="104" width="32" height="27" rx="8" fill="#2d84c7" />
+  <rect x="96" y="104" width="32" height="27" rx="8" fill="#22a77c" />
+  <path d="M64 118H96" stroke="#d99b2b" stroke-width="6" stroke-linecap="round" />
+  <circle cx="64" cy="118" r="6.5" fill="#d99b2b" />
+  <circle cx="96" cy="118" r="6.5" fill="#d99b2b" />
+  <text x="180" y="77" fill="#16212f" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="850">Web <tspan fill="#2d84c7">ERD</tspan></text>
+  <text x="183" y="118" fill="#526173" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">웹 기반 ERD 설계와 프로젝트 협업 도구</text>
+</svg>

@@ -1,0 +1,814 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DbmsType {
+  ORACLE
+  POSTGRESQL
+  MYSQL
+  MARIADB
+  CLICKHOUSE
+}
+
+enum ProjectRole {
+  OWNER
+  EDITOR
+}
+
+enum TableConstraintType {
+  PRIMARY_KEY
+  UNIQUE
+  INDEX
+}
+
+enum ConstraintNameSource {
+  AUTO
+  MANUAL
+}
+
+enum RelationshipType {
+  MANY_TO_ONE
+  MANY_TO_MANY
+  ONE_TO_ONE
+}
+
+enum ColumnDbmsAttributeKind {
+  MATERIALIZED
+  ALIAS
+  EPHEMERAL
+  CODEC
+  TTL
+}
+
+enum ProjectChangeTargetType {
+  PROJECT
+  FOLDER
+  DIAGRAM
+  TABLE
+  COLUMN
+  RELATIONSHIP
+  CONSTRAINT
+}
+
+enum ProjectChangeActionType {
+  CREATE
+  UPDATE
+  DELETE
+  REORDER
+  MOVE
+  RESIZE
+}
+
+enum FeedbackType {
+  BUG
+  FEATURE_REQUEST
+  OTHER
+}
+
+enum FeedbackStatus {
+  NEW
+  REVIEWING
+  RESOLVED
+  ON_HOLD
+}
+
+enum FeedbackSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum FeedbackAttachmentKind {
+  IMAGE
+}
+
+enum FeedbackReviewStatus {
+  REQUESTED
+  NEEDS_SCOPE_DOCUMENT
+  RUNNING
+  REVIEWED
+  CODE_UPDATED
+  FAILED
+  BRANCH_DELETE_REQUIRED
+}
+
+enum FeedbackReviewApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum FeedbackReviewScopeDocumentSource {
+  USER
+  AUTO
+}
+
+model User {
+  id                   String          @id @default(cuid())
+  loginId              String          @unique
+  passwordHash         String
+  passwordChangedAt    DateTime?
+  name                 String
+  phoneNumberEncrypted String?
+  phoneNumberHash      String?
+  emailEncrypted       String?
+  emailHash            String?         @unique
+  emailVerified        DateTime?
+  image                String?
+  accounts             Account[]
+  sessions             Session[]
+  memberships          ProjectMember[]
+  projectPresences     ProjectPresence[]
+  createdFolders       ErdFolder[]     @relation("FolderCreatedBy")
+  updatedFolders       ErdFolder[]     @relation("FolderUpdatedBy")
+  createdDiagrams      Diagram[]       @relation("DiagramCreatedBy")
+  updatedDiagrams      Diagram[]       @relation("DiagramUpdatedBy")
+  deletedProjects      Project[]       @relation("ProjectDeletedBy")
+  projectChangeLogs ProjectChangeLog[] @relation("ProjectChangeLogActor")
+  projectDiagnosticLogs ProjectDiagnosticLog[]
+  feedbacks            Feedback[]      @relation("FeedbackAuthor")
+  createdFeedbackReviews FeedbackReview[] @relation("FeedbackReviewCreatedBy")
+  approvedFeedbackReviews FeedbackReview[] @relation("FeedbackReviewApprovedBy")
+  rejectedFeedbackReviews FeedbackReview[] @relation("FeedbackReviewRejectedBy")
+  feedbackReviewerPermission FeedbackReviewerPermission?
+  mcpApiKeys           McpApiKey[]
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  @@index([phoneNumberHash])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Project {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  dbmsType    DbmsType
+  isShareEnabled Boolean      @default(false)
+  shareToken  String          @unique
+  deletedAt   DateTime?
+  deletedById String?
+  deletedBy   User?           @relation("ProjectDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+  members     ProjectMember[]
+  folders     ErdFolder[]
+  constraintNamingRules ProjectConstraintNamingRule[]
+  changeLogs  ProjectChangeLog[]
+  presences    ProjectPresence[]
+  diagnosticLogs ProjectDiagnosticLog[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([deletedAt])
+  @@index([deletedById])
+}
+
+model ProjectPresence {
+  id                 String   @id @default(cuid())
+  projectId          String
+  userId             String?
+  anonymousViewerId  String?
+  anonymousLabel     String?
+  folderId           String?
+  diagramId          String?
+  route              String
+  viewLabel          String
+  editingTargetType  String?
+  editingTargetId    String?
+  editingTargetLabel String?
+  editLockToken      String?  @unique
+  editLockExpiresAt  DateTime?
+  lastSeenAt         DateTime @default(now())
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user               User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([projectId, userId])
+  @@unique([projectId, anonymousViewerId])
+  @@index([projectId, lastSeenAt])
+  @@index([projectId, folderId, lastSeenAt])
+  @@index([projectId, folderId, editLockExpiresAt])
+  @@index([projectId, diagramId, lastSeenAt])
+  @@index([userId])
+}
+
+model ProjectChangeLog {
+  id         String                  @id @default(cuid())
+  projectId  String
+  actorId    String?
+  targetType ProjectChangeTargetType
+  targetId   String?
+  targetName String
+  actionType ProjectChangeActionType
+  summary    String
+  before     Json?
+  after      Json?
+  project    Project                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  actor      User?                   @relation("ProjectChangeLogActor", fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt  DateTime                @default(now())
+
+  @@index([projectId, createdAt])
+  @@index([projectId, actorId])
+  @@index([projectId, targetType])
+  @@index([projectId, actionType])
+}
+
+model ProjectDiagnosticLog {
+  id          String   @id @default(cuid())
+  projectId   String
+  actorId     String?
+  folderId    String?
+  diagramId   String?
+  level       String
+  category    String
+  operation   String
+  targetType  String?
+  targetId    String?
+  errorCode   String?
+  message     String
+  urlPath     String?
+  userAgent   String?
+  repeatCount Int      @default(1)
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  actor       User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId, createdAt])
+  @@index([projectId, category, operation])
+  @@index([projectId, actorId])
+  @@index([projectId, folderId, createdAt])
+}
+
+model Feedback {
+  id                 String               @id @default(cuid())
+  type               FeedbackType
+  status             FeedbackStatus       @default(NEW)
+  severity           FeedbackSeverity
+  title              String
+  description        String
+  locationDescription String?
+  reproductionSteps  String?
+  expectedBehavior   String?
+  needsResponse      Boolean              @default(false)
+  currentUrl         String?
+  pageTitle          String?
+  routeLabel         String?
+  projectId          String?
+  folderId           String?
+  diagramId          String?
+  tableId            String?
+  authorId           String?
+  authorNameSnapshot String
+  userAgent          String?
+  reviewedAt         DateTime?
+  resolvedAt         DateTime?
+  author             User?                @relation("FeedbackAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  attachments        FeedbackAttachment[]
+  reviews            FeedbackReview[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([type, createdAt])
+  @@index([severity, createdAt])
+  @@index([authorId])
+  @@index([projectId])
+  @@index([tableId])
+}
+
+model FeedbackAttachment {
+  id               String                 @id @default(cuid())
+  feedbackId       String
+  originalFileName String
+  storedFileName   String
+  storagePath      String
+  mimeType         String
+  fileSize         Int
+  fileKind         FeedbackAttachmentKind @default(IMAGE)
+  deletedAt        DateTime?
+  deleteReason     String?
+  feedback         Feedback               @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  createdAt        DateTime               @default(now())
+
+  @@index([feedbackId])
+  @@index([deletedAt])
+}
+
+model FeedbackReview {
+  id                         String                             @id @default(cuid())
+  feedbackId                 String
+  round                      Int
+  status                     FeedbackReviewStatus               @default(REQUESTED)
+  scopeDocumentPath          String?
+  scopeDocumentCommitHash    String?
+  scopeDocumentContentHash   String?
+  scopeDocumentResolvedBy    FeedbackReviewScopeDocumentSource?
+  scopeDocumentCandidates    Json?
+  lockOwner                  String?
+  lockedAt                   DateTime?
+  lockExpiresAt              DateTime?
+  summary                    String?
+  requirementFindings        String?
+  proposedFix                String?
+  changedFiles               Json?
+  branchName                 String?
+  commitHash                 String?
+  squashMergeCommitHash      String?
+  testResult                 String?
+  finalSummary               String?
+  finalSummaryDraft          String?
+  progressCompletedAt        DateTime?
+  approvalStatus             FeedbackReviewApprovalStatus       @default(PENDING)
+  approvedByUserId           String?
+  approvedAt                 DateTime?
+  rejectedByUserId           String?
+  rejectedAt                 DateTime?
+  rejectedReason             String?
+  mergedAt                   DateTime?
+  deletedBranchAt            DateTime?
+  createdByUserId            String?
+  createdByKind              String                             @default("USER")
+  responseAuthorKind         String                             @default("AI")
+  responseAuthorProvider     String?
+  responseAuthorModel        String?
+  responseAuthorNameSnapshot String?
+  feedback                   Feedback                           @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  createdBy                  User?                              @relation("FeedbackReviewCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  approvedBy                 User?                              @relation("FeedbackReviewApprovedBy", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  rejectedBy                 User?                              @relation("FeedbackReviewRejectedBy", fields: [rejectedByUserId], references: [id], onDelete: SetNull)
+  entries                    FeedbackReviewEntry[]
+  createdAt                  DateTime                           @default(now())
+  updatedAt                  DateTime                           @updatedAt
+
+  @@unique([feedbackId, round])
+  @@index([feedbackId, createdAt])
+  @@index([status, createdAt])
+  @@index([approvalStatus, createdAt])
+  @@index([lockExpiresAt])
+}
+
+model FeedbackReviewEntry {
+  id                 String         @id @default(cuid())
+  reviewId           String
+  stage              String         @default("REVIEW")
+  type               String
+  authorId           String?
+  authorKind         String         @default("USER")
+  authorNameSnapshot String?
+  content            String
+  metadata           Json?
+  deletedAt          DateTime?
+  deletedByUserId    String?
+  deleteReason       String?
+  review             FeedbackReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([reviewId, createdAt])
+  @@index([reviewId, stage, createdAt])
+  @@index([reviewId, type, createdAt])
+  @@index([authorId])
+  @@index([deletedAt])
+}
+
+model FeedbackReviewerPermission {
+  id                     String   @id @default(cuid())
+  userId                 String   @unique
+  canViewReview          Boolean  @default(false)
+  canRequestReview       Boolean  @default(false)
+  canCommentReview       Boolean  @default(false)
+  canApproveReviewResult Boolean  @default(false)
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model ProjectMember {
+  id        String      @id @default(cuid())
+  projectId String
+  userId    String
+  role      ProjectRole
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([projectId, userId])
+  @@index([userId])
+}
+
+model ErdFolder {
+  id          String    @id @default(cuid())
+  projectId   String
+  name        String
+  nameKey     String
+  description String?
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  diagrams    Diagram[]
+  createdById String?
+  updatedById String?
+  createdBy   User?     @relation("FolderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy   User?     @relation("FolderUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([projectId])
+  @@index([projectId, updatedAt])
+  @@index([createdById])
+  @@index([updatedById])
+  @@unique([projectId, nameKey])
+}
+
+model Diagram {
+  id            String         @id @default(cuid())
+  projectId     String
+  folderId      String
+  name          String
+  description   String?
+  folder        ErdFolder      @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  tables        TableNode[]
+  relationships Relationship[]
+  textNotes     DiagramTextNote[]
+  createdById   String?
+  updatedById   String?
+  createdBy     User?          @relation("DiagramCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy     User?          @relation("DiagramUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([projectId])
+  @@index([folderId])
+  @@index([folderId, updatedAt])
+  @@index([createdById])
+  @@index([updatedById])
+}
+
+model DiagramTextNote {
+  id        String   @id @default(cuid())
+  projectId String
+  diagramId String
+  content   String
+  positionX Float    @default(0)
+  positionY Float    @default(0)
+  width     Float    @default(220)
+  height    Float    @default(96)
+  fontSize  Int      @default(16)
+  diagram   Diagram  @relation(fields: [diagramId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projectId])
+  @@index([diagramId])
+  @@index([diagramId, createdAt])
+}
+
+model TableNode {
+  id          String             @id @default(cuid())
+  projectId   String
+  diagramId   String
+  name        String
+  displayName String?
+  secondaryName String?
+  description String?
+  positionX   Float              @default(0)
+  positionY   Float              @default(0)
+  width       Float              @default(260)
+  height      Float              @default(180)
+  diagram     Diagram            @relation(fields: [diagramId], references: [id], onDelete: Cascade)
+  columns     ColumnDefinition[]
+  constraints TableConstraint[]
+  clickhouseOrderByKeys TableClickHouseOrderByKey[]
+  foreignKeys Relationship[]     @relation("ForeignKeyTable")
+  references  Relationship[]     @relation("ReferencedTable")
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([projectId])
+  @@index([diagramId])
+  @@index([diagramId, name])
+}
+
+model ColumnDefinition {
+  id                String         @id @default(cuid())
+  projectId         String
+  tableId           String
+  name              String
+  displayName       String?
+  type              String
+  length            Int?
+  precision         Int?
+  scale             Int?
+  notNull           Boolean        @default(false)
+  defaultValue      String?
+  description       String?
+  isPrimaryKey      Boolean        @default(false)
+  isUnique          Boolean        @default(false)
+  isIndexed         Boolean        @default(false)
+  sortOrder         Int
+  table             TableNode      @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  constraintColumns TableConstraintColumn[]
+  clickhouseOrderByKeys TableClickHouseOrderByKey[]
+  dbmsAttributes    ColumnDbmsAttribute[]
+  foreignKeyEdges   Relationship[] @relation("ForeignKeyColumn")
+  referencedByEdges Relationship[] @relation("ReferencedColumn")
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@index([projectId])
+  @@index([tableId])
+  @@index([tableId, sortOrder])
+  @@unique([tableId, id])
+}
+
+model ColumnDbmsAttribute {
+  id         String                  @id @default(cuid())
+  projectId  String
+  tableId    String
+  columnId   String
+  kind       ColumnDbmsAttributeKind
+  expression String
+  sortOrder  Int
+  column     ColumnDefinition        @relation(fields: [tableId, columnId], references: [tableId, id], onDelete: Cascade)
+  createdAt  DateTime                @default(now())
+  updatedAt  DateTime                @updatedAt
+
+  @@unique([columnId, kind])
+  @@unique([columnId, sortOrder])
+  @@index([projectId])
+  @@index([tableId])
+  @@index([columnId])
+}
+
+model TableClickHouseOrderByKey {
+  id        String           @id @default(cuid())
+  projectId String
+  tableId   String
+  columnId  String
+  sortOrder Int
+  table     TableNode        @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  column    ColumnDefinition @relation(fields: [tableId, columnId], references: [tableId, id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([tableId, columnId])
+  @@unique([tableId, sortOrder])
+  @@index([projectId])
+  @@index([tableId])
+  @@index([columnId])
+}
+
+model Relationship {
+  id                 String           @id @default(cuid())
+  projectId          String
+  diagramId          String
+  relationshipType   RelationshipType @default(MANY_TO_ONE)
+  manyToManyGroupId  String?
+  foreignKeyTableId  String
+  foreignKeyColumnId String
+  referencedTableId  String
+  referencedColumnId String
+  routeBendOffsetX   Float            @default(0)
+  routeBendOffsetY   Float            @default(0)
+  routeSourceOffsetY Float             @default(0)
+  routeTargetOffsetX Float             @default(0)
+  routeTargetOffsetY Float             @default(0)
+  routeTargetCornerOffsetY Float       @default(0)
+  routeWaypoints     Json?
+  diagram            Diagram          @relation(fields: [diagramId], references: [id], onDelete: Cascade)
+  foreignKeyTable    TableNode        @relation("ForeignKeyTable", fields: [foreignKeyTableId], references: [id], onDelete: Cascade)
+  foreignKeyColumn   ColumnDefinition @relation("ForeignKeyColumn", fields: [foreignKeyColumnId], references: [id], onDelete: Cascade)
+  referencedTable    TableNode        @relation("ReferencedTable", fields: [referencedTableId], references: [id], onDelete: Cascade)
+  referencedColumn   ColumnDefinition @relation("ReferencedColumn", fields: [referencedColumnId], references: [id], onDelete: Cascade)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([diagramId, foreignKeyColumnId, referencedColumnId])
+  @@index([projectId])
+  @@index([diagramId])
+  @@index([diagramId, createdAt])
+  @@index([diagramId, manyToManyGroupId])
+}
+
+model ProjectConstraintNamingRule {
+  id        String               @id @default(cuid())
+  projectId String
+  type      TableConstraintType
+  prefix    String
+  separator String               @default("_")
+  format    String?
+  nameSource ConstraintNameSource @default(AUTO)
+  project   Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  @@unique([projectId, type])
+  @@index([projectId])
+}
+
+model TableConstraint {
+  id        String                  @id @default(cuid())
+  projectId String
+  tableId   String
+  type      TableConstraintType
+  name      String
+  nameKey   String
+  nameSource ConstraintNameSource   @default(AUTO)
+  table     TableNode               @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  columns   TableConstraintColumn[]
+  createdAt DateTime                @default(now())
+  updatedAt DateTime                @updatedAt
+
+  @@unique([tableId, nameKey])
+  @@index([projectId])
+  @@index([tableId])
+  @@index([tableId, createdAt])
+}
+
+model TableConstraintColumn {
+  id           String           @id @default(cuid())
+  constraintId String
+  columnId     String
+  sortOrder    Int
+  constraint   TableConstraint  @relation(fields: [constraintId], references: [id], onDelete: Cascade)
+  column       ColumnDefinition @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  createdAt    DateTime         @default(now())
+
+  @@unique([constraintId, columnId])
+  @@index([columnId])
+  @@index([constraintId, sortOrder])
+}
+
+enum QaRunSource {
+  CODEX_COMMAND
+  QA_CLI
+  MANUAL_IMPORT
+}
+
+enum QaRunStatus {
+  RUNNING
+  COMPLETED
+  ERROR
+}
+
+enum QaFinalDecision {
+  PASS
+  CONDITIONAL_PASS
+  FAIL
+  NEEDS_SCOPE_DOCUMENT
+}
+
+enum QaIssueSeverity {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum QaArtifactType {
+  SCREENSHOT
+  TRACE
+  CONSOLE_LOG
+  NETWORK_LOG
+}
+
+enum QaArtifactCaptureScope {
+  PARTIAL
+  FULL
+  LOG_ONLY
+}
+
+model QaRun {
+  id                       String          @id @default(cuid())
+  target                   String
+  scopeDocumentPath        String?
+  scopeDocumentCommitHash  String?
+  scopeDocumentContentHash String?
+  source                   QaRunSource
+  sourceRef                String?
+  status                   QaRunStatus     @default(COMPLETED)
+  totalCount               Int
+  passedCount              Int
+  failedCount              Int
+  issueCount               Int
+  skippedCount             Int
+  finalDecision            QaFinalDecision
+  unitTestCandidates       Json?
+  summary                  String?
+  createdBy                String?
+  issues                   QaIssue[]
+  artifacts                QaArtifact[]
+  createdAt                DateTime        @default(now())
+  updatedAt                DateTime        @updatedAt
+
+  @@index([createdAt])
+  @@index([finalDecision, createdAt])
+  @@index([source, createdAt])
+}
+
+model QaIssue {
+  id                         String          @id @default(cuid())
+  qaRunId                    String
+  severity                   QaIssueSeverity
+  title                      String
+  testIdentifier             String?
+  targetArea                 String?
+  reproductionSteps          String?
+  expectedResult             String?
+  actualResult               String?
+  consoleErrorSummary        String?
+  networkErrorSummary        String?
+  needsUnitTest              Boolean         @default(false)
+  isIntegrationTestCandidate Boolean         @default(false)
+  isE2eTestCandidate         Boolean         @default(false)
+  qaRun                      QaRun           @relation(fields: [qaRunId], references: [id], onDelete: Cascade)
+  artifacts                  QaArtifact[]
+  createdAt                  DateTime        @default(now())
+  updatedAt                  DateTime        @updatedAt
+
+  @@index([qaRunId, severity, createdAt])
+}
+
+model QaArtifact {
+  id            String                 @id @default(cuid())
+  qaRunId       String
+  qaIssueId     String?
+  type          QaArtifactType
+  title         String
+  filePath      String
+  fileSizeBytes Int
+  mimeType      String
+  metadata      Json?
+  captureScope  QaArtifactCaptureScope @default(PARTIAL)
+  expiresAt     DateTime
+  deletedAt     DateTime?
+  deleteReason  String?
+  qaRun         QaRun                  @relation(fields: [qaRunId], references: [id], onDelete: Cascade)
+  qaIssue       QaIssue?               @relation(fields: [qaIssueId], references: [id], onDelete: Cascade)
+  createdAt     DateTime               @default(now())
+
+  @@index([qaRunId, createdAt])
+  @@index([qaIssueId, createdAt])
+  @@index([expiresAt, deletedAt])
+}
+
+enum McpApiKeyScope {
+  READ_ONLY
+  READ_WRITE
+}
+
+model McpApiKey {
+  id         String         @id @default(cuid())
+  userId     String
+  name       String
+  keyPrefix  String
+  keyHash    String         @unique
+  scope      McpApiKeyScope @default(READ_WRITE)
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}

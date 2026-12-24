@@ -1,0 +1,2 @@
+ALTER TYPE "ProjectChangeActionType" ADD VALUE IF NOT EXISTS 'MOVE';
+ALTER TYPE "ProjectChangeActionType" ADD VALUE IF NOT EXISTS 'RESIZE';

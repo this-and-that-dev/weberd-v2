@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Weberd">
+  <style>
+    .mark-bg { fill: #ffffff; stroke: #15283d; }
+    .grid { stroke: #e2eaf2; }
+    .label { fill: #15283d; }
+    @media (prefers-color-scheme: dark) {
+      .mark-bg { fill: #132a40; stroke: #b8c7d8; }
+      .grid { stroke: #37526d; }
+      .label { fill: #f8fbff; }
+    }
+  </style>
+  <rect class="mark-bg" x="8" y="8" width="48" height="48" rx="12" stroke-width="4" />
+  <path class="grid" d="M18 23H46M18 34H46M18 45H46M24 16V48M40 16V48" stroke-width="2.5" stroke-linecap="round" />
+  <text class="label" x="32" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="850">ERD</text>
+  <path d="M23 34V38M41 34V38" stroke="#d99b2b" stroke-width="1.8" stroke-linecap="round" />
+  <rect x="18" y="38" width="11" height="9" rx="3" fill="#2d84c7" />
+  <rect x="35" y="38" width="11" height="9" rx="3" fill="#22a77c" />
+  <path d="M29 42.5H35" stroke="#d99b2b" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="29" cy="42.5" r="2.3" fill="#d99b2b" />
+  <circle cx="35" cy="42.5" r="2.3" fill="#d99b2b" />
+</svg>
