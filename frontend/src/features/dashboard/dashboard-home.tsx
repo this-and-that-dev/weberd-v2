@@ -170,12 +170,12 @@ export function DashboardHome({
     <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-normal">대시보드</h1>
+          <h1 className="text-2xl font-bold tracking-[-0.025em]">대시보드</h1>
           <p className="mt-1 text-sm text-text-secondary">최근 작업, 내 프로젝트, 공유 링크 기록을 한곳에서 확인합니다.</p>
         </div>
         <Link
           href="/projects/new"
-          className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           <Sparkles size={16} aria-hidden />
           새 프로젝트
@@ -183,25 +183,25 @@ export function DashboardHome({
       </div>
 
       <section
-        className="grid overflow-hidden rounded-lg border border-border-subtle bg-surface sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-border-subtle"
+        className="grid overflow-hidden rounded-lg border border-border bg-surface shadow-[0_2px_10px_rgb(20_25_35/4%)] sm:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-border-subtle"
         aria-label="대시보드 요약"
       >
         {stats.map(({ icon: Icon, label, value }) => (
           <div
             key={label}
-            className="border-b border-border-subtle px-4 py-3 last:border-b-0 xl:border-r xl:border-b-0 xl:last:border-r-0"
+            className="border-b border-border-subtle px-5 py-4 last:border-b-0 xl:border-r xl:border-b-0 xl:last:border-r-0"
           >
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-text-secondary">{label}</p>
-              <Icon size={17} className="text-text-muted" aria-hidden />
+              <p className="text-xs font-semibold text-text-secondary">{label}</p>
+              <Icon size={16} className={label === "PK 누락" && value > 0 ? "text-warning" : "text-text-muted"} aria-hidden />
             </div>
-            <p className="mt-2 text-2xl font-bold tracking-normal">{value}</p>
+            <p className="mt-2 font-mono text-2xl font-bold tabular-nums tracking-[-0.02em] text-text-primary">{value}</p>
           </div>
         ))}
       </section>
 
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="rounded-lg border border-border-subtle bg-surface p-2 lg:self-start" aria-label="대시보드 메뉴">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[224px_minmax(0,1fr)]">
+        <aside className="rounded-lg border border-border bg-surface p-2 shadow-[0_2px_10px_rgb(20_25_35/4%)] lg:self-start" aria-label="대시보드 메뉴">
           <nav className="flex gap-1 overflow-x-auto lg:flex-col" role="tablist">
             {dashboardMenus.map(({ icon: Icon, label }) => (
               <button
@@ -210,10 +210,10 @@ export function DashboardHome({
                 role="tab"
                 aria-selected={activeDashboardMenu === label}
                 onClick={() => setActiveDashboardMenu(label)}
-                className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold ${
+                className={`inline-flex h-10 shrink-0 items-center gap-2.5 rounded-md border px-3 text-sm font-semibold transition-colors ${
                   activeDashboardMenu === label
-                    ? "bg-accent-muted text-accent"
-                    : "text-text-secondary hover:bg-surface-muted hover:text-text-primary"
+                    ? "border-accent/25 bg-accent-muted text-accent"
+                    : "border-transparent text-text-secondary hover:bg-surface-muted hover:text-text-primary"
                 }`}
               >
                 <Icon size={16} aria-hidden />
@@ -225,22 +225,22 @@ export function DashboardHome({
 
         <div className="min-w-0 space-y-4">
           {activeDashboardMenu === "최근 본 프로젝트" ? (
-          <section className="rounded-lg border border-border-subtle bg-surface">
+          <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_2px_10px_rgb(20_25_35/4%)]">
             <SectionHeader title="최근 본 프로젝트" description="최근 열어본 프로젝트와 공유 링크로 본 프로젝트입니다." />
             {recentWork ? (
-              <div className="border-b border-border-subtle px-4 py-3">
-                <div className="rounded-md border border-[var(--info-border)] bg-[var(--info-bg)] px-3 py-3">
+              <div className="border-b border-border-subtle bg-background/50 px-4 py-3.5">
+                <div className="rounded-md border border-[var(--info-border)] border-l-[3px] border-l-accent bg-[var(--info-bg)] px-4 py-3.5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[var(--info-text)]">바로 이어가기</p>
-                      <p className="mt-1 truncate text-base font-bold">
+                      <p className="text-xs font-bold text-[var(--info-text)]">바로 이어가기</p>
+                      <p className="mt-1 truncate text-base font-bold tracking-[-0.01em]">
                         {recentWork.projectName} · {recentWork.diagramName ?? recentWork.folderName ?? "프로젝트"}
                       </p>
-                      <p className="mt-1 text-xs text-text-secondary">마지막 작업 · {recentWork.updatedAt}</p>
+                      <p className="mt-1 font-mono text-xs text-text-secondary">마지막 작업 · {recentWork.updatedAt}</p>
                     </div>
                     <Link
                       href={recentWork.href}
-                      className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-2.5 text-xs font-semibold text-white hover:bg-blue-700"
+                      className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-3 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                     >
                       <ArrowUpRight size={15} aria-hidden />
                       열기

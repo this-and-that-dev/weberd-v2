@@ -41,7 +41,7 @@ export function PasswordField({
       <span className="relative mt-2 block">
         <input
           autoComplete={autoComplete}
-          className="h-10 w-full rounded-md border border-border-subtle bg-surface px-3 pr-10 text-sm outline-none focus:border-accent"
+          className="h-10 w-full rounded-md border border-border bg-background/50 px-3 pr-10 text-sm text-text-primary outline-none transition-colors focus:border-accent focus:bg-surface focus:ring-2 focus:ring-accent/15"
           name={name}
           onChange={(event) => onChange(event.target.value)}
           required
@@ -92,7 +92,7 @@ export function Field({
       <span className="text-sm font-semibold">{label}</span>
       <input
         autoComplete={autoComplete}
-        className="mt-2 h-10 w-full rounded-md border border-border-subtle bg-surface px-3 text-sm outline-none focus:border-accent"
+        className="mt-2 h-10 w-full rounded-md border border-border bg-background/50 px-3 text-sm text-text-primary outline-none transition-colors focus:border-accent focus:bg-surface focus:ring-2 focus:ring-accent/15"
         inputMode={inputMode}
         maxLength={maxLength}
         name={name}

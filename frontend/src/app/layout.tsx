@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Sans_KR, JetBrains_Mono } from "next/font/google";
 import { LoadingOverlayProvider } from "@/components/ui/loading-overlay-provider";
 import { ToastProvider } from "@/components/ui/toast-provider";
 import "./globals.css";
+
+// 설계 도구 특유의 또렷한 한글·영문 가독성과 코드/물리명 정렬을 위해 전용 폰트를 로드한다.
+const ibmPlexSansKr = IBM_Plex_Sans_KR({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans-kr",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -55,7 +71,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html
+      lang="ko"
+      className={`${ibmPlexSansKr.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

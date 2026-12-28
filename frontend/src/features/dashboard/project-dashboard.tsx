@@ -183,16 +183,16 @@ export function ProjectDashboard({
   };
 
   return (
-    <section className="mx-auto w-full max-w-3xl">
-      <section className="overflow-hidden rounded-lg border border-border-subtle bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
+    <section className="mx-auto w-full max-w-4xl">
+      <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_2px_10px_rgb(20_25_35/4%)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-surface px-5 py-4">
           <div>
-            <h1 className="text-xl font-bold tracking-normal">프로젝트 목록</h1>
+            <h1 className="text-xl font-bold tracking-[-0.02em]">프로젝트 목록</h1>
             <p className="mt-1 text-sm text-text-secondary">내가 참여 중인 프로젝트</p>
           </div>
           <Link
             href="/projects/new"
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
           >
             <Sparkles size={16} aria-hidden />
             새 프로젝트
@@ -200,16 +200,16 @@ export function ProjectDashboard({
         </div>
 
         {recentWork ? (
-          <div className="border-b border-border-subtle px-4 py-3" aria-label="최근 작업">
-            <div className="grid gap-4 rounded-md border border-[var(--info-border)] bg-[var(--info-bg)] px-3 py-3">
+          <div className="border-b border-border-subtle bg-background/60 px-5 py-4" aria-label="최근 작업">
+            <div className="grid gap-3.5 rounded-md border border-[var(--info-border)] border-l-[3px] border-l-accent bg-[var(--info-bg)] px-4 py-3.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[13px] font-semibold">최근 작업</h2>
-                  <span className="inline-flex h-6 items-center rounded-full border border-[var(--info-border)] bg-surface/65 px-2 text-xs font-medium text-[var(--info-text)]">
+                  <h2 className="text-[13px] font-bold text-text-primary">최근 작업</h2>
+                  <span className="inline-flex h-5 items-center rounded-[5px] border border-[var(--info-border)] bg-surface/80 px-2 font-mono text-[11px] font-medium text-[var(--info-text)]">
                     {recentWork.updatedAt}
                   </span>
                 </div>
-                <p className="mt-1.5 min-w-0 truncate text-[15px] font-semibold">
+                <p className="mt-1.5 min-w-0 truncate text-[15px] font-bold tracking-[-0.01em] text-text-primary">
                   {recentWork.projectName} · {recentWork.diagramName ?? recentWork.folderName ?? "프로젝트"}
                 </p>
                 <p className="mt-1 text-xs text-text-secondary">
@@ -223,7 +223,7 @@ export function ProjectDashboard({
               </div>
               <Link
                 href={recentWork.href}
-                className="inline-flex h-[34px] w-fit items-center gap-2 rounded-md bg-accent px-2.5 text-xs font-semibold text-white hover:bg-blue-700"
+                className="inline-flex h-[34px] w-fit items-center gap-2 rounded-md bg-accent px-3 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                 onClick={() => markRecentProject(recentWork.projectId)}
               >
                 <ArrowUpRight size={16} aria-hidden />
@@ -233,10 +233,10 @@ export function ProjectDashboard({
           </div>
         ) : null}
 
-        <div className="border-b border-border-subtle px-4 py-3">
+        <div className="border-b border-border-subtle bg-surface-muted/40 px-5 py-3">
           <div>
-            <h2 className="text-base font-bold tracking-normal">프로젝트 목록</h2>
-            <p className="mt-1 text-sm text-text-secondary">참여 중인 프로젝트를 확인하고 선택하세요.</p>
+            <h2 className="text-sm font-bold tracking-[-0.01em] text-text-primary">프로젝트 목록</h2>
+            <p className="mt-0.5 text-xs text-text-secondary">참여 중인 프로젝트를 확인하고 선택하세요.</p>
           </div>
         </div>
 
@@ -268,9 +268,9 @@ export function ProjectDashboard({
                 >
                   <span className="min-w-0 flex flex-col gap-2">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="min-w-0 truncate text-lg font-semibold">{project.name}</span>
+                      <span className="min-w-0 truncate text-lg font-bold tracking-[-0.015em]">{project.name}</span>
                       {project.id === lastRecentProjectId ? (
-                        <span className="inline-flex h-6 shrink-0 items-center rounded-full border border-border-subtle bg-surface px-2.5 text-[11px] font-semibold text-text-secondary">
+                        <span className="inline-flex h-6 shrink-0 items-center rounded-[5px] border border-[var(--draft-gold-border)] bg-[var(--draft-gold-bg)] px-2 text-[11px] font-semibold text-[var(--draft-gold-text)]">
                           최근 이용
                         </span>
                       ) : null}
@@ -294,7 +294,7 @@ export function ProjectDashboard({
                   <span className="flex w-full flex-row flex-wrap items-stretch gap-2 self-end sm:w-auto sm:flex-col sm:items-end">
                     {project.role === "OWNER" ? (
                       <Link
-                        className="inline-flex h-8 w-full min-w-8 flex-1 items-center justify-center gap-2 rounded-md bg-accent px-2.5 text-xs font-semibold whitespace-nowrap text-white hover:bg-blue-700 sm:w-28 sm:flex-none"
+                        className="inline-flex h-8 w-full min-w-8 flex-1 items-center justify-center gap-2 rounded-md bg-accent px-2.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent-hover sm:w-28 sm:flex-none"
                         href={`/projects/${project.id}/edit`}
                       >
                         <Pencil size={16} aria-hidden />
@@ -302,7 +302,7 @@ export function ProjectDashboard({
                       </Link>
                     ) : null}
                     <Link
-                      className="inline-flex h-8 w-full min-w-8 flex-1 items-center justify-center gap-2 rounded-md border border-accent px-2.5 text-xs font-semibold whitespace-nowrap text-text-primary hover:bg-accent-muted sm:w-28 sm:flex-none"
+                      className="inline-flex h-8 w-full min-w-8 flex-1 items-center justify-center gap-2 rounded-md border border-border bg-surface px-2.5 text-xs font-semibold whitespace-nowrap text-text-primary transition-colors hover:border-accent hover:bg-accent-muted sm:w-28 sm:flex-none"
                       href={`/projects/${project.id}`}
                       onClick={() => markProjectListOpen(project.id)}
                     >
@@ -320,7 +320,7 @@ export function ProjectDashboard({
               <p className="mt-1 text-sm text-text-secondary">새 프로젝트를 만들어 관리 해보세요.</p>
               <Link
                 href="/projects/new"
-                className="mt-4 inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-white hover:bg-blue-700"
+                className="mt-4 inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
                 <Sparkles size={16} aria-hidden />
                 새 프로젝트

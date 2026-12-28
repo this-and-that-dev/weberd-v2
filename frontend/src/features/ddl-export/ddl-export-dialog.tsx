@@ -787,17 +787,27 @@ function TreeNodeRow({
         </div>
       </li>
 
-      {hasChildren &&
-        expanded &&
-        node.children!.map((child) => (
-          <TreeNodeRow
-            key={child.key}
-            depth={depth + 1}
-            node={child}
-            options={options}
-            onToggle={onToggle}
-          />
-        ))}
+      {hasChildren ? (
+        <li aria-hidden={!expanded} className="list-none" inert={!expanded}>
+          <div
+            className={`grid transition-[grid-template-rows,opacity] duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              expanded ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <ul className="min-h-0 overflow-hidden">
+              {node.children!.map((child) => (
+                <TreeNodeRow
+                  key={child.key}
+                  depth={depth + 1}
+                  node={child}
+                  options={options}
+                  onToggle={onToggle}
+                />
+              ))}
+            </ul>
+          </div>
+        </li>
+      ) : null}
     </>
   );
 }

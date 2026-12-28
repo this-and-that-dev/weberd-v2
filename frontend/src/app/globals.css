@@ -1,206 +1,235 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
+/* 정밀한 설계 도면(Architectural Drafting) 테마 토큰: 웜 오프화이트/스톤 바탕 + 딥 잉크 + 코발트·드래프팅 골드 */
 :root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #cbd5e1;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #475569;
-  --accent: #2563eb;
-  --accent-muted: #eff6ff;
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --info-bg: #eff6ff;
-  --info-border: #bfdbfe;
-  --info-text: #1d4ed8;
-  --success-bg: #dcfce7;
-  --success-border: #86efac;
-  --success-text: #15803d;
-  --warning-bg: #fffbeb;
-  --warning-border: #fcd34d;
-  --warning-text: #b45309;
-  --danger-bg: #fee2e2;
-  --danger-border: #fca5a5;
-  --danger-text: #b91c1c;
-  --logo-tile-bg: #ffffff;
-  --badge-blue-bg: #dbeafe;
-  --badge-blue-border: #93c5fd;
-  --badge-blue-text: #1d4ed8;
-  --badge-green-bg: #dcfce7;
-  --badge-green-border: #86efac;
-  --badge-green-text: #15803d;
-  --badge-orange-bg: #ffedd5;
-  --badge-orange-border: #fdba74;
-  --badge-orange-text: #c2410c;
-  --badge-slate-bg: #f1f5f9;
-  --badge-slate-border: #cbd5e1;
-  --badge-slate-text: #334155;
-  --badge-red-bg: #fee2e2;
-  --badge-red-border: #fca5a5;
-  --badge-red-text: #b91c1c;
-  --canvas-grid: #e2e8f0;
-  --script-preview-bg: #ffffff;
-  --script-preview-header-bg: #f1f5f9;
-  --script-preview-header-border: #e2e8f0;
-  --script-preview-text: #0f172a;
-  --script-preview-muted: #64748b;
+  interpolate-size: allow-keywords;
+  --background: #f6f4ef;
+  --surface: #fcfbf8;
+  --surface-muted: #ece8df;
+  --border: #cfc8ba;
+  --border-subtle: #e2ddd2;
+  --text-primary: #141923;
+  --text-secondary: #464e5c;
+  --text-muted: #555e6d;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-muted: #e7eefa;
+  --draft-gold: #c58b22;
+  --draft-gold-bg: #fbf4e4;
+  --draft-gold-border: #e5c98b;
+  --draft-gold-text: #8c5e10;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --info-bg: #edf2fc;
+  --info-border: #c2d3f5;
+  --info-text: #1e3a8a;
+  --success-bg: #eaf6ee;
+  --success-border: #a7d7b7;
+  --success-text: #14532d;
+  --warning-bg: #fbf4e4;
+  --warning-border: #e5c98b;
+  --warning-text: #8c5e10;
+  --danger-bg: #fcecec;
+  --danger-border: #f2b6b6;
+  --danger-text: #991b1b;
+  --logo-tile-bg: #fcfbf8;
+  --badge-blue-bg: #e7eefa;
+  --badge-blue-border: #b8ccf2;
+  --badge-blue-text: #1e40af;
+  --badge-green-bg: #eaf6ee;
+  --badge-green-border: #a7d7b7;
+  --badge-green-text: #14532d;
+  --badge-orange-bg: #fbf4e4;
+  --badge-orange-border: #e5c98b;
+  --badge-orange-text: #8c5e10;
+  --badge-slate-bg: #ece8df;
+  --badge-slate-border: #cfc8ba;
+  --badge-slate-text: #333b48;
+  --badge-red-bg: #fcecec;
+  --badge-red-border: #f2b6b6;
+  --badge-red-text: #991b1b;
+  --canvas-grid: #ddd6c8;
+  --canvas-grid-major: #cbc2b1;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555e6d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --script-preview-bg: #fcfbf8;
+  --script-preview-header-bg: #ece8df;
+  --script-preview-header-border: #e2ddd2;
+  --script-preview-text: #141923;
+  --script-preview-muted: #555e6d;
 }
 
 .theme-light-only {
   color-scheme: light;
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #cbd5e1;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #475569;
-  --accent: #2563eb;
-  --accent-muted: #eff6ff;
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --info-bg: #eff6ff;
-  --info-border: #bfdbfe;
-  --info-text: #1d4ed8;
-  --success-bg: #dcfce7;
-  --success-border: #86efac;
-  --success-text: #15803d;
-  --warning-bg: #fffbeb;
-  --warning-border: #fcd34d;
-  --warning-text: #b45309;
-  --danger-bg: #fee2e2;
-  --danger-border: #fca5a5;
-  --danger-text: #b91c1c;
-  --logo-tile-bg: #ffffff;
-  --badge-blue-bg: #dbeafe;
-  --badge-blue-border: #93c5fd;
-  --badge-blue-text: #1d4ed8;
-  --badge-green-bg: #dcfce7;
-  --badge-green-border: #86efac;
-  --badge-green-text: #15803d;
-  --badge-orange-bg: #ffedd5;
-  --badge-orange-border: #fdba74;
-  --badge-orange-text: #c2410c;
-  --badge-slate-bg: #f1f5f9;
-  --badge-slate-border: #cbd5e1;
-  --badge-slate-text: #334155;
-  --badge-red-bg: #fee2e2;
-  --badge-red-border: #fca5a5;
-  --badge-red-text: #b91c1c;
-  --canvas-grid: #e2e8f0;
-  --script-preview-bg: #ffffff;
-  --script-preview-header-bg: #f1f5f9;
-  --script-preview-header-border: #e2e8f0;
-  --script-preview-text: #0f172a;
-  --script-preview-muted: #64748b;
+  --background: #f6f4ef;
+  --surface: #fcfbf8;
+  --surface-muted: #ece8df;
+  --border: #cfc8ba;
+  --border-subtle: #e2ddd2;
+  --text-primary: #141923;
+  --text-secondary: #464e5c;
+  --text-muted: #555e6d;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-muted: #e7eefa;
+  --draft-gold: #c58b22;
+  --draft-gold-bg: #fbf4e4;
+  --draft-gold-border: #e5c98b;
+  --draft-gold-text: #8c5e10;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --info-bg: #edf2fc;
+  --info-border: #c2d3f5;
+  --info-text: #1e3a8a;
+  --success-bg: #eaf6ee;
+  --success-border: #a7d7b7;
+  --success-text: #14532d;
+  --warning-bg: #fbf4e4;
+  --warning-border: #e5c98b;
+  --warning-text: #8c5e10;
+  --danger-bg: #fcecec;
+  --danger-border: #f2b6b6;
+  --danger-text: #991b1b;
+  --logo-tile-bg: #fcfbf8;
+  --badge-blue-bg: #e7eefa;
+  --badge-blue-border: #b8ccf2;
+  --badge-blue-text: #1e40af;
+  --badge-green-bg: #eaf6ee;
+  --badge-green-border: #a7d7b7;
+  --badge-green-text: #14532d;
+  --badge-orange-bg: #fbf4e4;
+  --badge-orange-border: #e5c98b;
+  --badge-orange-text: #8c5e10;
+  --badge-slate-bg: #ece8df;
+  --badge-slate-border: #cfc8ba;
+  --badge-slate-text: #333b48;
+  --badge-red-bg: #fcecec;
+  --badge-red-border: #f2b6b6;
+  --badge-red-text: #991b1b;
+  --canvas-grid: #ddd6c8;
+  --canvas-grid-major: #cbc2b1;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555e6d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --script-preview-bg: #fcfbf8;
+  --script-preview-header-bg: #ece8df;
+  --script-preview-header-border: #e2ddd2;
+  --script-preview-text: #141923;
+  --script-preview-muted: #555e6d;
 }
 
 :root[data-theme="dark"] {
-  --background: #0b1220;
-  --surface: #111827;
-  --surface-muted: #1f2937;
-  --border: #334155;
-  --border-subtle: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #cbd5e1;
+  --background: #0f131a;
+  --surface: #161b24;
+  --surface-muted: #1f2633;
+  --border: #323c4d;
+  --border-subtle: #242c3b;
+  --text-primary: #f3f1eb;
+  --text-secondary: #c6c9d1;
+  --text-muted: #b4bac6;
   --accent: #2563eb;
-  --accent-muted: #172554;
+  --accent-hover: #1d4ed8;
+  --accent-muted: #1a2b4b;
+  --draft-gold: #e2ac44;
+  --draft-gold-bg: #2b2212;
+  --draft-gold-border: #6b501d;
+  --draft-gold-text: #f5d68e;
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;
-  --info-bg: #172554;
-  --info-border: #1d4ed8;
-  --info-text: #bfdbfe;
-  --success-bg: #052e16;
-  --success-border: #15803d;
+  --info-bg: #172440;
+  --info-border: #28457a;
+  --info-text: #c7dcff;
+  --success-bg: #0c2918;
+  --success-border: #1d6338;
   --success-text: #bbf7d0;
-  --warning-bg: #451a03;
-  --warning-border: #b45309;
-  --warning-text: #fde68a;
-  --danger-bg: #450a0a;
-  --danger-border: #b91c1c;
+  --warning-bg: #2b2212;
+  --warning-border: #6b501d;
+  --warning-text: #f5d68e;
+  --danger-bg: #361316;
+  --danger-border: #7f2930;
   --danger-text: #fecaca;
-  --logo-tile-bg: #f8fafc;
-  --badge-blue-bg: #172554;
-  --badge-blue-border: #1d4ed8;
-  --badge-blue-text: #bfdbfe;
-  --badge-green-bg: #052e16;
-  --badge-green-border: #15803d;
+  --logo-tile-bg: #f3f1eb;
+  --badge-blue-bg: #172440;
+  --badge-blue-border: #28457a;
+  --badge-blue-text: #c7dcff;
+  --badge-green-bg: #0c2918;
+  --badge-green-border: #1d6338;
   --badge-green-text: #bbf7d0;
-  --badge-orange-bg: #431407;
-  --badge-orange-border: #c2410c;
-  --badge-orange-text: #fed7aa;
-  --badge-slate-bg: #1e293b;
-  --badge-slate-border: #475569;
-  --badge-slate-text: #e2e8f0;
-  --badge-red-bg: #450a0a;
-  --badge-red-border: #b91c1c;
+  --badge-orange-bg: #2b2212;
+  --badge-orange-border: #6b501d;
+  --badge-orange-text: #f5d68e;
+  --badge-slate-bg: #1f2633;
+  --badge-slate-border: #3a4559;
+  --badge-slate-text: #dde1e8;
+  --badge-red-bg: #361316;
+  --badge-red-border: #7f2930;
   --badge-red-text: #fecaca;
-  --canvas-grid: #1e293b;
+  --canvas-grid: #222a38;
+  --canvas-grid-major: #2d3749;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b4bac6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --script-preview-bg: #1e1e2e;
-  --script-preview-header-bg: #020617;
-  --script-preview-header-border: #1e293b;
+  --script-preview-header-bg: #0b0f17;
+  --script-preview-header-border: #242c3b;
   --script-preview-text: #cdd6f4;
-  --script-preview-muted: #6c7086;
+  --script-preview-muted: #7f849c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --background: #0b1220;
-    --surface: #111827;
-    --surface-muted: #1f2937;
-    --border: #334155;
-    --border-subtle: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #cbd5e1;
+    --background: #0f131a;
+    --surface: #161b24;
+    --surface-muted: #1f2633;
+    --border: #323c4d;
+    --border-subtle: #242c3b;
+    --text-primary: #f3f1eb;
+    --text-secondary: #c6c9d1;
+    --text-muted: #b4bac6;
     --accent: #2563eb;
-    --accent-muted: #172554;
+    --accent-hover: #1d4ed8;
+    --accent-muted: #1a2b4b;
+    --draft-gold: #e2ac44;
+    --draft-gold-bg: #2b2212;
+    --draft-gold-border: #6b501d;
+    --draft-gold-text: #f5d68e;
     --success: #22c55e;
     --warning: #f59e0b;
     --danger: #ef4444;
-    --info-bg: #172554;
-    --info-border: #1d4ed8;
-    --info-text: #bfdbfe;
-    --success-bg: #052e16;
-    --success-border: #15803d;
+    --info-bg: #172440;
+    --info-border: #28457a;
+    --info-text: #c7dcff;
+    --success-bg: #0c2918;
+    --success-border: #1d6338;
     --success-text: #bbf7d0;
-    --warning-bg: #451a03;
-    --warning-border: #b45309;
-    --warning-text: #fde68a;
-    --danger-bg: #450a0a;
-    --danger-border: #b91c1c;
+    --warning-bg: #2b2212;
+    --warning-border: #6b501d;
+    --warning-text: #f5d68e;
+    --danger-bg: #361316;
+    --danger-border: #7f2930;
     --danger-text: #fecaca;
-    --logo-tile-bg: #f8fafc;
-    --badge-blue-bg: #172554;
-    --badge-blue-border: #1d4ed8;
-    --badge-blue-text: #bfdbfe;
-    --badge-green-bg: #052e16;
-    --badge-green-border: #15803d;
+    --logo-tile-bg: #f3f1eb;
+    --badge-blue-bg: #172440;
+    --badge-blue-border: #28457a;
+    --badge-blue-text: #c7dcff;
+    --badge-green-bg: #0c2918;
+    --badge-green-border: #1d6338;
     --badge-green-text: #bbf7d0;
-    --badge-orange-bg: #431407;
-    --badge-orange-border: #c2410c;
-    --badge-orange-text: #fed7aa;
-    --badge-slate-bg: #1e293b;
-    --badge-slate-border: #475569;
-    --badge-slate-text: #e2e8f0;
-    --badge-red-bg: #450a0a;
-    --badge-red-border: #b91c1c;
+    --badge-orange-bg: #2b2212;
+    --badge-orange-border: #6b501d;
+    --badge-orange-text: #f5d68e;
+    --badge-slate-bg: #1f2633;
+    --badge-slate-border: #3a4559;
+    --badge-slate-text: #dde1e8;
+    --badge-red-bg: #361316;
+    --badge-red-border: #7f2930;
     --badge-red-text: #fecaca;
-    --canvas-grid: #1e293b;
+    --canvas-grid: #222a38;
+    --canvas-grid-major: #2d3749;
     --script-preview-bg: #1e1e2e;
-    --script-preview-header-bg: #020617;
-    --script-preview-header-border: #1e293b;
+    --script-preview-header-bg: #0b0f17;
+    --script-preview-header-border: #242c3b;
     --script-preview-text: #cdd6f4;
-    --script-preview-muted: #6c7086;
+    --script-preview-muted: #7f849c;
   }
 }
 
@@ -240,12 +269,14 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-muted: var(--accent-muted);
+  --color-draft-gold: var(--draft-gold);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: var(--font-ibm-plex-sans-kr), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 * {
@@ -261,7 +292,24 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ibm-plex-sans-kr), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+/* 설계 도면 소격자·대격자 모눈 패턴 */
+.drafting-grid-bg {
+  background-image:
+    linear-gradient(90deg, var(--canvas-grid-major) 1px, transparent 1px),
+    linear-gradient(180deg, var(--canvas-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
 }
 
 button,
@@ -269,6 +317,17 @@ input,
 textarea,
 select {
   font-family: inherit;
+}
+
+/* 브라우저마다 제각각이고 우측 테두리에 붙는 기본 select 화살표를 정돈된 커스텀 쉐브론으로 통일한다 */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.125rem;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 15px 15px;
 }
 
 .column-grid-number-input {
@@ -378,5 +437,47 @@ select {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes weberd-sidebar-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes weberd-minimap-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 프로젝트 전역 <details> 아코디언(변경 이력, 릴리즈 노트, 피드백 상세 등)에 일관된 스무스 접기/펼치기 적용 */
+details:not(.relative)::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out,
+    content-visibility 220ms allow-discrete;
+}
+
+details:not(.relative)[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details:not(.relative)::details-content {
+    transition: none;
   }
 }

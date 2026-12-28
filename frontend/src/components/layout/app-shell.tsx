@@ -92,6 +92,9 @@ export function AppShell({
   });
   const userMenuRef = useRef<HTMLDivElement>(null);
   const changeHistoryMenuRef = useRef<HTMLDivElement>(null);
+  // 변경 이력 패널은 header의 backdrop-filter 영향을 피하기 위해 header 밖에 렌더링하므로
+  // 외부 클릭 판별 시 패널 내부 클릭을 제외할 별도 ref를 유지한다.
+  const changeHistoryPanelRef = useRef<HTMLDivElement>(null);
   const displayedUserName = user?.name ?? "사용자";
   const displayedEmail = user?.email ?? "";
   const hasProjectContext = Boolean(project?.name);
@@ -244,7 +247,8 @@ export function AppShell({
       }
       if (
         (userMenuRef.current && userMenuRef.current.contains(target)) ||
-        (changeHistoryMenuRef.current && changeHistoryMenuRef.current.contains(target))
+        (changeHistoryMenuRef.current && changeHistoryMenuRef.current.contains(target)) ||
+        (changeHistoryPanelRef.current && changeHistoryPanelRef.current.contains(target))
       ) {
         return;
       }
@@ -273,35 +277,37 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-text-primary">
-      <header className="fixed inset-x-0 top-0 z-30 h-14 shrink-0 border-b border-border-subtle bg-surface">
+      <header className="fixed inset-x-0 top-0 z-30 h-14 shrink-0 border-b border-border-subtle bg-surface shadow-[0_1px_0_0_var(--border-subtle)]">
         <div className={headerClassName}>
           {projectHeader ? (
             <div className="min-w-0 flex-1">{projectHeader}</div>
           ) : (
-            <LoadingLink className="flex min-w-0 items-center gap-2" href="/" loadingDescription="대시보드를 준비하고 있습니다.">
+            <LoadingLink className="group flex min-w-0 items-center gap-2.5" href="/" loadingDescription="대시보드를 준비하고 있습니다.">
               <div
-                className={`flex size-10 items-center justify-center overflow-hidden rounded-md shadow-sm ${
-                  hasProjectContext ? "bg-accent text-white" : "bg-transparent"
+                className={`flex size-9 items-center justify-center overflow-hidden rounded-[7px] border transition-colors ${
+                  hasProjectContext
+                    ? "border-accent bg-accent text-white"
+                    : "border-border-subtle bg-surface shadow-[0_1px_2px_rgb(20_25_35/6%)] group-hover:border-border"
                 }`}
               >
                 {hasProjectContext ? (
-                  <span aria-hidden className="text-xs font-semibold">
+                  <span aria-hidden className="font-mono text-xs font-semibold">
                     {projectInitial}
                   </span>
                 ) : (
-                  <BrandLogo imageClassName="size-[38px]" showWordmark={false} variant="header" />
+                  <BrandLogo imageClassName="size-[34px]" showWordmark={false} variant="header" />
                 )}
               </div>
               <div className="min-w-0">
                 {hasProjectContext && currentProject ? (
                   <>
-                    <p className="truncate text-sm font-semibold">{currentProject.name}</p>
+                    <p className="truncate text-sm font-semibold tracking-[-0.01em] text-text-primary">{currentProject.name}</p>
                     <p className="truncate text-xs text-text-muted">{currentProject.description || "설명이 없습니다."}</p>
                   </>
                 ) : (
                   <>
-                    <p className="truncate text-sm font-semibold">Web ERD</p>
-                    <p className="truncate text-xs text-text-muted">ERD 설계 작업공간</p>
+                    <p className="truncate text-sm font-bold tracking-[-0.02em] text-text-primary">Web ERD</p>
+                    <p className="truncate text-[11px] text-text-muted">ERD 설계 작업공간</p>
                   </>
                 )}
               </div>
@@ -329,16 +335,6 @@ export function AppShell({
                 >
                   <History size={17} aria-hidden />
                 </button>
-                {isChangeHistoryOpen ? (
-                  <ProjectChangeHistoryPanel
-                    errorMessage={currentChangeHistoryState.error}
-                    isLoading={currentChangeHistoryState.isLoading}
-                    items={currentChangeHistoryState.items}
-                    onClose={() => setIsChangeHistoryOpen(false)}
-                    onNavigate={() => setIsChangeHistoryOpen(false)}
-                    projectId={changeHistory.projectId}
-                  />
-                ) : null}
               </div>
             ) : null}
 
@@ -382,7 +378,7 @@ export function AppShell({
               {isUserMenuOpen && (
                 <div
                   ref={userMenuRef}
-                  className="absolute right-0 top-10 z-40 w-56 rounded-md border border-border-subtle bg-surface p-2 text-sm shadow-sm"
+                  className="absolute right-0 top-11 z-40 w-60 rounded-lg border border-border bg-surface p-2 text-sm shadow-[0_12px_28px_rgb(20_25_35/12%)]"
                   role="menu"
                 >
                   <div className="px-2 py-2 text-text-primary">
@@ -471,6 +467,19 @@ export function AppShell({
           </div>
         </div>
       </header>
+      {/* backdrop-filter가 적용된 header 안에 fixed 패널을 두면 containing block이 56px 헤더로 제한되므로 header 밖에서 렌더링한다. */}
+      {changeHistory && isChangeHistoryOpen ? (
+        <div ref={changeHistoryPanelRef}>
+          <ProjectChangeHistoryPanel
+            errorMessage={currentChangeHistoryState.error}
+            isLoading={currentChangeHistoryState.isLoading}
+            items={currentChangeHistoryState.items}
+            onClose={() => setIsChangeHistoryOpen(false)}
+            onNavigate={() => setIsChangeHistoryOpen(false)}
+            projectId={changeHistory.projectId}
+          />
+        </div>
+      ) : null}
       <FeedbackPanel context={currentFeedbackContext} isOpen={isFeedbackOpen} onClose={() => setIsFeedbackOpen(false)} />
       <main className="pt-14">
         <div className={contentClassName}>{children}</div>
