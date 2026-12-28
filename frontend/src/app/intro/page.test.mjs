@@ -86,10 +86,8 @@ test("intro page main banner stays focused on product positioning", () => {
   assert.equal(introPageSource.includes('{ label: "관계선", value: "132"'), false);
 });
 
-test("intro page main banner uses a brighter visual treatment", () => {
-  assert.equal(introPageSource.includes("bg-[#f8fbff]"), true);
-  assert.equal(introPageSource.includes("bg-[rgba(255,255,255,0.58)]"), true);
-  assert.equal(introPageSource.includes("shadow-blue-100/60"), true);
+test("intro page main banner uses a warm drafting blueprint treatment", () => {
+  assert.equal(introPageSource.includes("drafting-grid-bg"), true);
   assert.equal(introPageSource.includes("웹 ERD 작업 공간"), true);
   assert.equal(introPageSource.includes('<span className="text-accent">프로젝트 협업 도구</span>'), true);
   assert.equal(introPageSource.includes("bg-surface pt-14"), false);
@@ -101,10 +99,13 @@ test("intro page stays in light theme regardless of system or saved theme", () =
   assert.equal(globalsCssSource.includes("color-scheme: light"), true);
 });
 
-test("intro page primary project CTA styling is consistent between header and hero", () => {
+test("intro page primary CTA switches by authentication state", () => {
+  assert.equal(introPageSource.includes("getCurrentSession"), true);
+  assert.equal(introPageSource.includes("isAuthenticated ? ("), true);
   assert.equal(mainBannerSource.includes('href="/projects"'), true);
-  assert.equal(mainBannerSource.includes("프로젝트 진입\n                <ArrowRight"), true);
-  assert.equal(mainBannerSource.includes("로그인\n                <ArrowRight"), false);
+  assert.equal(mainBannerSource.includes('href="/login"'), true);
+  assert.equal(mainBannerSource.includes("프로젝트 진입\n                  <ArrowRight"), true);
+  assert.equal(mainBannerSource.includes("로그인\n                  <ArrowRight"), false);
 });
 
 test("intro page follows the referenced product-story layout without a bottom login form", () => {
