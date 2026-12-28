@@ -104,7 +104,7 @@ test("canvas column double click opens the column details with a shareable URL s
   assert.equal(workspaceSource.includes('params.set("columnId", selection.columnId);'), true);
 });
 
-test("sidebar and search table selection opens table details locally", () => {
+test("sidebar and search table selection selects the table on the canvas without opening details", () => {
   const openTableDetailsSource = workspaceSource.slice(
     workspaceSource.indexOf("function openProjectTableDetailsFromList"),
     workspaceSource.indexOf("async function handleCreateFolderAction"),
@@ -112,8 +112,8 @@ test("sidebar and search table selection opens table details locally", () => {
 
   assert.equal(openTableDetailsSource.includes("folderId"), true);
   assert.equal(openTableDetailsSource.includes("tableId"), true);
-  assert.equal(openTableDetailsSource.includes("isTableDetailsOpen: true"), true);
-  assert.equal(openTableDetailsSource.includes('updateSelection({ folderId, isTableDetailsOpen: true, tableId }, "none")'), true);
+  assert.equal(openTableDetailsSource.includes("isTableDetailsOpen: false"), true);
+  assert.equal(openTableDetailsSource.includes('updateSelection({ folderId, isTableDetailsOpen: false, tableId }, "none")'), true);
   assert.equal(workspaceSource.includes("onSelectTable={openProjectTableDetailsFromList}"), true);
 });
 

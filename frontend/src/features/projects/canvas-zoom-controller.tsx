@@ -43,6 +43,7 @@ import {
 } from "@/features/projects/relationship-cardinality.mjs";
 import { CanvasLoadingOverlay, CanvasSkeleton } from "@/features/projects/project-loading-states";
 import { CurrentFolderPresencePanel, type ProjectPresenceParticipant } from "@/features/projects/project-presence";
+import { ProjectSidebarToggleButton } from "@/features/projects/project-sidebar-toggle-button";
 import { toggleProjectWorkspaceFullscreen } from "@/features/projects/project-sidebar-collapse.mjs";
 import { TableManagementLayer } from "@/features/projects/table-management-layer";
 import type {
@@ -65,10 +66,11 @@ const relationshipOptionDescriptions: Record<RelationshipType, string> = {
   MANY_TO_ONE: "부모 테이블 한 행에 자식 테이블 여러 행을 연결합니다.",
   ONE_TO_ONE: "양쪽 테이블이 한 행씩 연결되는 관계를 생성합니다.",
 };
+// 클릭 후 버튼에 남은 포커스로 툴팁이 고정되지 않도록 마우스 오버 시에만 노출한다.
 const canvasToolTooltipClass =
-  "pointer-events-none fixed left-2 right-2 top-[6.75rem] z-50 rounded-md border border-border-subtle bg-surface px-3 py-2 text-left opacity-0 shadow-sm transition group-hover:opacity-100 group-focus-within:opacity-100 lg:absolute lg:left-full lg:right-auto lg:top-1/2 lg:ml-2 lg:w-64 lg:-translate-y-1/2";
+  "pointer-events-none fixed left-2 right-2 top-[6.75rem] z-50 rounded-md border border-border-subtle bg-surface px-3 py-2 text-left opacity-0 shadow-sm transition group-hover:opacity-100 lg:absolute lg:left-full lg:right-auto lg:top-1/2 lg:ml-2 lg:w-64 lg:-translate-y-1/2";
 const canvasToolOptionTooltipClass =
-  "pointer-events-none fixed left-2 right-2 top-[6.75rem] z-50 rounded-md border border-border-subtle bg-surface px-3 py-2 text-left opacity-0 shadow-sm transition peer-hover:opacity-100 peer-focus:opacity-100 lg:absolute lg:left-full lg:right-auto lg:top-1/2 lg:ml-2 lg:w-56 lg:-translate-y-1/2";
+  "pointer-events-none fixed left-2 right-2 top-[6.75rem] z-50 rounded-md border border-border-subtle bg-surface px-3 py-2 text-left opacity-0 shadow-sm transition peer-hover:opacity-100 lg:absolute lg:left-full lg:right-auto lg:top-1/2 lg:ml-2 lg:w-56 lg:-translate-y-1/2";
 const canvasToolMenuClass =
   "fixed left-2 top-[6.75rem] z-50 flex gap-1 lg:absolute lg:left-full lg:ml-2 lg:mt-0 lg:flex-col";
 const canvasToolMenuTopClass = `${canvasToolMenuClass} origin-left motion-safe:animate-[weberd-canvas-tool-menu-side_180ms_cubic-bezier(0.2,0.8,0.2,1)] lg:top-0 lg:bottom-auto`;
@@ -193,6 +195,7 @@ type CanvasZoomControllerProps = {
   onReloadDiagram?: () => void | Promise<void>;
   onReleaseFolderEditLock?: () => void;
   onSelectedTableIdsChange?: (tableIds: string[]) => void;
+  tableSelectionRevision?: number;
   onTableColumnsChange?: (
     tableId: string,
     columns: TableManagementColumnData[],
@@ -259,6 +262,7 @@ export function CanvasZoomController({
   onReloadDiagram,
   onReleaseFolderEditLock,
   onSelectedTableIdsChange,
+  tableSelectionRevision = 0,
   onTableColumnsChange,
   onTableConstraintsChange,
   onTableDetailsChange,
@@ -911,6 +915,8 @@ export function CanvasZoomController({
         className="flex gap-2 overflow-x-auto border-b border-border-subtle bg-surface-muted px-2 py-2 lg:min-h-0 lg:flex-col lg:items-center lg:overflow-visible lg:border-b-0 lg:border-r lg:py-3"
         ref={toolbarRef}
       >
+        <ProjectSidebarToggleButton className="hidden size-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:inline-flex" />
+        <div className="hidden h-px w-full shrink-0 bg-border-subtle lg:block" />
         <ToolButton
           active={activeTool === "select"}
           description="테이블을 선택하거나 드래그해서 위치를 변경합니다."
@@ -1064,6 +1070,7 @@ export function CanvasZoomController({
                 onSelectRelationship={onSelectRelationship}
                 onSelectTable={onSelectTable}
                 onSelectedTableIdsChange={onSelectedTableIdsChange}
+                tableSelectionRevision={tableSelectionRevision}
                 onCanvasViewportScroll={syncScrollMetrics}
                 onLayoutChange={recordLayoutHistory}
                 onStageTableLayoutChanges={onStageTableLayoutChanges}
@@ -1164,7 +1171,7 @@ export function CanvasZoomController({
               {isMiniMapCollapsed ? (
                 <button
                   aria-label="미니맵 펼치기"
-                  className="inline-flex size-8 items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary shadow-sm hover:bg-surface-muted hover:text-text-primary"
+                  className="inline-flex size-8 origin-bottom-right items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary shadow-sm transition-colors hover:bg-surface-muted hover:text-text-primary [animation:weberd-minimap-enter_180ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
                   title="미니맵 펼치기"
                   type="button"
                   onClick={() => setIsMiniMapCollapsed(false)}
@@ -1173,19 +1180,21 @@ export function CanvasZoomController({
                   <ChevronUp size={12} aria-hidden />
                 </button>
               ) : (
-                <DiagramMiniMap
-                  canvasScale={scale}
-                  miniMapSize={miniMapSize}
-                  selectedTableId={selectedTableId}
-                  scrollMetrics={scrollMetrics}
-                  tablePositions={tablePositions}
-                  tables={diagram.tables}
-                  zoomPercentText={zoomPercentText}
-                  onMoveViewport={moveMiniMapViewport}
-                  onResize={setMiniMapSize}
-                  onSelectZoomPreset={setCanvasZoomPreset}
-                  onToggleCollapse={() => setIsMiniMapCollapsed(true)}
-                />
+                <div className="origin-bottom-right [animation:weberd-minimap-enter_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+                  <DiagramMiniMap
+                    canvasScale={scale}
+                    miniMapSize={miniMapSize}
+                    selectedTableId={selectedTableId}
+                    scrollMetrics={scrollMetrics}
+                    tablePositions={tablePositions}
+                    tables={diagram.tables}
+                    zoomPercentText={zoomPercentText}
+                    onMoveViewport={moveMiniMapViewport}
+                    onResize={setMiniMapSize}
+                    onSelectZoomPreset={setCanvasZoomPreset}
+                    onToggleCollapse={() => setIsMiniMapCollapsed(true)}
+                  />
+                </div>
               )}
             </div>
           ) : null}

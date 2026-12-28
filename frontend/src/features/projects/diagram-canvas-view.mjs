@@ -22,10 +22,10 @@ export {
 export const minCanvasZoom = 0.25;
 export const maxCanvasZoom = 2;
 export const canvasZoomStep = 0.2;
-export const tableNodeWidth = 260;
-export const tableNodeHeight = 92;
-export const minTableNodeWidth = 220;
-export const minTableNodeHeight = 120;
+export const tableNodeWidth = 228;
+export const tableNodeHeight = 76;
+export const minTableNodeWidth = 196;
+export const minTableNodeHeight = 96;
 export const maxTableNodeWidth = 520;
 export const maxTableNodeHeight = 520;
 export const miniMapPadding = 20;
@@ -39,9 +39,9 @@ export const relationshipMarkerGap = 14;
 export const relationshipLabelOffset = 18;
 export const relationshipLabelOffsetThreshold = 120;
 export const relationshipLabelCompactThreshold = 80;
-export const tableHeaderHeight = 54;
-export const tableColumnRowHeight = 29.5;
-export const tableFooterRowHeight = 28;
+export const tableHeaderHeight = 34;
+export const tableColumnRowHeight = 25;
+export const tableFooterRowHeight = 24;
 export const minimumVisibleTableColumnCount = 3;
 
 export function getNextCanvasZoom(currentZoom, delta) {

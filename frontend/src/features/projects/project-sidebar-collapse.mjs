@@ -6,7 +6,8 @@ let projectWorkspaceFullscreen = false;
 
 export function getProjectWorkspaceGridColumns(isSidebarCollapsed) {
   if (!isSidebarCollapsed) {
-    return "minmax(220px, 260px) minmax(0, 1fr)";
+    // CSS grid-template-columns 트랜지션이 모든 브라우저에서 부드럽게 보간되도록 고정 픽셀 폭을 사용한다.
+    return "260px minmax(0, 1fr)";
   }
 
   return "88px minmax(0, 1fr)";

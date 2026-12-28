@@ -499,6 +499,8 @@ export function ProjectWorkspaceClient({
   const [fetchedSearchResultCount, setFetchedSearchResultCount] = useState(0);
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [selectedCanvasTableIds, setSelectedCanvasTableIds] = useState<string[]>([]);
+  // 좌측 메뉴·검색에서 테이블을 선택할 때마다 증가시켜 캔버스의 기존 다중 선택을 초기화한다.
+  const [tableSelectionRevision, setTableSelectionRevision] = useState(0);
   const [searchKeyword, setSearchKeyword] = useState(initialQuerySearch?.trim() ?? "");
   const canvasLoadingStartedAtRef = useRef<number | null>(null);
   const canvasLoadingTimeoutRef = useRef<number | null>(null);
@@ -1630,17 +1632,58 @@ export function ProjectWorkspaceClient({
     commitSelectionUpdate(nextSelection, historyMode);
   }
 
+  // 좌측 업무 폴더 목록·검색 결과에서 테이블을 단일 클릭하면 상세 모달을 열지 않고 캔버스에서 해당 테이블 1개만 선택한다.
   function openProjectTableDetailsFromList(folderId: string, tableId: string) {
+    logProjectTableDetailDebug("workspace.listSelectTable", {
+      folderId,
+      tableId,
+    });
+    setTableSelectionRevision((current) => current + 1);
+    updateSelection({ folderId, isTableDetailsOpen: false, tableId }, "none");
+  }
+
+  // 좌측 업무 폴더 목록·검색 결과에서 테이블을 더블클릭하면 해당 테이블의 상세 모달을 연다.
+  function openProjectTableDetailsModalFromList(folderId: string, tableId: string) {
     if (isTempTableId(tableId)) {
       showToast("상단 저장 버튼을 눌러 테이블을 먼저 저장한 뒤 상세 정보를 편집할 수 있습니다.", { variant: "info" });
       return;
     }
 
-    logProjectTableDetailDebug("workspace.listSelectTable", {
+    logProjectTableDetailDebug("workspace.listOpenTableDetails", {
       folderId,
       tableId,
     });
+    setTableSelectionRevision((current) => current + 1);
     updateSelection({ folderId, isTableDetailsOpen: true, tableId }, "none");
+  }
+
+  // 엔티티 상세 모달을 닫을 때 URL에 남아 있는 tableId 및 상세 탭 쿼리 파라미터를 제거한다.
+  function closeProjectTableManagementModal() {
+    updateSelection(closeProjectTableSelection(selection), "none");
+
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const currentUrl = new URL(window.location.href);
+    const hasDetailParams =
+      currentUrl.searchParams.has("tableId") ||
+      currentUrl.searchParams.has("tab") ||
+      currentUrl.searchParams.has("columnId") ||
+      currentUrl.searchParams.has("relationshipId");
+
+    if (!hasDetailParams) {
+      return;
+    }
+
+    currentUrl.searchParams.delete("tableId");
+    currentUrl.searchParams.delete("tab");
+    currentUrl.searchParams.delete("columnId");
+    currentUrl.searchParams.delete("relationshipId");
+
+    const cleanedSearch = currentUrl.searchParams.toString();
+    const cleanedUrl = `${currentUrl.pathname}${cleanedSearch ? `?${cleanedSearch}` : ""}${currentUrl.hash}`;
+    window.history.replaceState(null, "", cleanedUrl);
   }
 
   async function handleCreateFolderAction(formData: FormData) {
@@ -2059,7 +2102,7 @@ export function ProjectWorkspaceClient({
         sidebarHeader={
           <div>
             {shouldShowSidebarActions ? (
-              <div className="relative mr-6">
+              <div className="relative">
                 <div className={`grid min-w-0 flex-1 gap-2 ${effectiveCanEdit ? "grid-cols-2" : "grid-cols-1"}`}>
                   {effectiveCanEdit ? (
                     <button
@@ -2068,7 +2111,7 @@ export function ProjectWorkspaceClient({
                       className={`inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition ${
                         isCreateFolderPanelOpen
                           ? "bg-accent-muted text-accent"
-                          : "bg-accent text-white hover:bg-blue-700"
+                          : "bg-accent text-white hover:bg-accent-hover"
                       }`}
                       title="새 업무 폴더"
                       type="button"
@@ -2139,7 +2182,7 @@ export function ProjectWorkspaceClient({
                 ) : null}
               </div>
             ) : null}
-            <label className={`${shouldShowSidebarActions ? "mt-2" : ""} mr-6 flex h-8 w-auto min-w-0 items-center rounded-md border border-border-subtle bg-surface px-2 text-xs text-text-muted focus-within:border-accent`}>
+            <label className={`${shouldShowSidebarActions ? "mt-2" : ""} flex h-8 w-auto min-w-0 items-center rounded-md border border-border-subtle bg-surface px-2 text-xs text-text-muted focus-within:border-accent`}>
               <Search size={14} aria-hidden className="shrink-0" />
               <span className="sr-only">테이블 또는 컬럼 검색</span>
               <input
@@ -2169,6 +2212,7 @@ export function ProjectWorkspaceClient({
             <SearchResults
               groups={searchResultGroups}
               isLoading={isSearchResultLoading}
+              onOpenTableDetails={openProjectTableDetailsModalFromList}
               onSelectFolder={(folderId) => updateSelection({ folderId }, "none")}
               onSelectTable={openProjectTableDetailsFromList}
               searchKeyword={searchKeyword}
@@ -2180,6 +2224,7 @@ export function ProjectWorkspaceClient({
               createTableAction={stageCreateTable}
               deleteFolderAction={withCurrentEditLockTokenVoidFormAction(deleteFolderAction)}
               folders={folderTreeItems}
+              onOpenTableDetails={openProjectTableDetailsModalFromList}
               onSelectFolder={(folderId) => updateSelection({ folderId }, "none")}
               onSelectTable={openProjectTableDetailsFromList}
               projectId={projectId}
@@ -2208,6 +2253,7 @@ export function ProjectWorkspaceClient({
           selectedRelationshipId={selectedRelationship?.id}
           selectedTableId={selectedTable?.id}
           onSelectedTableIdsChange={setSelectedCanvasTableIds}
+          tableSelectionRevision={tableSelectionRevision}
           onStageCreateRelationship={stageCreateRelationship}
           onStageCreateTable={stageCreateTable}
           onStageCreateTextNote={stageCreateTextNote}
@@ -2223,7 +2269,7 @@ export function ProjectWorkspaceClient({
           tableManagementInitialColumnId={selection.columnId}
           tableManagementInitialTab={tableManagementInitialTab}
           tableManagementReturnToBasePath={tableManagementReturnToBasePath}
-          onCloseTableManagement={() => updateSelection(closeProjectTableSelection(selection), "none")}
+          onCloseTableManagement={closeProjectTableManagementModal}
           onCreateFolderClick={() => setIsCreateFolderPanelOpen(true)}
           onSelectCanvas={selectedFolder ? () => updateSelection({ folderId: selectedFolder.id }, "none") : undefined}
           onSelectRelationship={
@@ -2708,6 +2754,7 @@ function CreateFolderPanel({
 function SearchResults({
   groups,
   isLoading,
+  onOpenTableDetails,
   onSelectFolder,
   onSelectTable,
   searchKeyword,
@@ -2715,6 +2762,7 @@ function SearchResults({
 }: {
   groups: Array<{ folderName: string; folderId: string; matches: Array<SearchMatch> }>;
   isLoading: boolean;
+  onOpenTableDetails: (folderId: string, tableId: string) => void;
   onSelectFolder: (folderId: string) => void;
   onSelectTable: (folderId: string, tableId: string) => void;
   searchKeyword: string;
@@ -2746,6 +2794,7 @@ function SearchResults({
                     className="mb-2 block w-full rounded-md border border-border-subtle bg-surface-muted px-2 py-2 text-left last:mb-0 hover:bg-surface"
                     type="button"
                     onClick={() => onSelectTable(match.folderId, match.tableId)}
+                    onDoubleClick={() => onOpenTableDetails(match.folderId, match.tableId)}
                     key={`${match.tableId}-${match.kind}-${match.columnId ?? "table"}`}
                   >
                     <span className="text-xs font-semibold text-text-secondary">{match.folderName}</span>

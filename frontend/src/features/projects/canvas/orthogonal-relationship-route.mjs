@@ -7,8 +7,8 @@
  * 중간 꺾임 축 좌표 배열(bends)을 직접 기하학 연산으로 다룬다.
  */
 
-export const defaultRelationshipTableWidth = 260;
-export const defaultRelationshipTableHeight = 92;
+export const defaultRelationshipTableWidth = 228;
+export const defaultRelationshipTableHeight = 76;
 
 /**
  * 까마귀발/단일선 마커가 테이블 꼭짓점 밖으로 삐져나오지 않고

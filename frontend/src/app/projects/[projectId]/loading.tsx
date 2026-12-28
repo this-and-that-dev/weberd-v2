@@ -1,4 +1,4 @@
-import { ChevronDown, CircleUserRound, FileCode2, FolderClosed, FolderPlus, FolderTree, History, House, MessageSquare, MoreHorizontal, Search, Table2 } from "lucide-react";
+import { ChevronDown, CircleUserRound, FileCode2, FolderClosed, FolderPlus, FolderTree, History, House, MessageSquare, MoreHorizontal, PanelLeftClose, Search, Table2 } from "lucide-react";
 import Link from "next/link";
 
 export default function ProjectDetailLoading() {
@@ -58,22 +58,15 @@ export default function ProjectDetailLoading() {
       </header>
       <main className="min-h-0 overflow-auto p-2" style={{ height: "calc(100dvh - 3.5rem)" }}>
         <section
-          className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface lg:grid lg:min-w-[1040px]"
-          style={{ gridTemplateColumns: "minmax(220px, 260px) minmax(0, 1fr)" }}
+          className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface lg:grid lg:min-w-[1008px]"
+          style={{ gridTemplateColumns: "260px minmax(0, 1fr)" }}
         >
           <aside
             aria-label="업무 폴더 탐색 패널"
             className="relative min-h-0 min-w-0 flex-col border-border-subtle hidden lg:flex lg:max-h-none lg:border-r"
           >
-            <button
-              aria-label="업무 폴더 패널 접기"
-              className="absolute right-[-4px] top-6 z-20 inline-flex h-12 w-6 items-center justify-center rounded-r-lg rounded-l-sm border border-l-0 border-border-subtle bg-surface/45 text-text-secondary shadow-[inset_0_1px_0_rgb(255_255_255_/_0.45),0_1px_2px_rgb(15_23_42_/_0.16)] backdrop-blur-sm before:text-[15px] before:font-black before:content-['‹']"
-              disabled
-              title="업무 폴더 패널 접기"
-              type="button"
-            />
             <div className="border-b border-border-subtle p-3">
-              <div className="mr-6 grid min-w-0 flex-1 grid-cols-2 gap-2">
+              <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
                 <button
                   aria-label="새 업무 폴더"
                   className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-md bg-accent px-2 text-xs font-semibold text-white"
@@ -95,7 +88,7 @@ export default function ProjectDetailLoading() {
                   DDL
                 </button>
               </div>
-              <div className="mt-2 mr-6 flex h-8 w-auto min-w-0 items-center rounded-md border border-border-subtle bg-surface px-2 text-xs text-text-muted">
+              <div className="mt-2 flex h-8 w-auto min-w-0 items-center rounded-md border border-border-subtle bg-surface px-2 text-xs text-text-muted">
                 <Search size={14} aria-hidden className="shrink-0" />
                 <div className="ml-2 h-3 w-24 rounded bg-surface-muted" />
               </div>
@@ -124,6 +117,16 @@ export default function ProjectDetailLoading() {
           <section className="flex min-h-0 flex-1 flex-col lg:flex-row">
             <div className="overflow-x-auto border-b border-border-subtle bg-surface-muted px-2 py-2 lg:w-12 lg:border-b-0 lg:border-r lg:py-3">
               <div className="flex gap-2 lg:h-full lg:flex-col lg:items-center">
+                <button
+                  aria-label="업무 폴더 패널 접기"
+                  className="hidden size-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary lg:inline-flex"
+                  disabled
+                  title="업무 폴더 패널 접기"
+                  type="button"
+                >
+                  <PanelLeftClose size={16} aria-hidden />
+                </button>
+                <div className="hidden h-px w-full shrink-0 bg-border-subtle lg:block" />
                 {Array.from({ length: 3 }).map((_, index) => (
                   <div className="h-8 w-8 shrink-0 rounded-md border border-border-subtle bg-surface" key={`mode-${index}`} />
                 ))}

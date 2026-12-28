@@ -2,7 +2,7 @@
 
 import { Asterisk, ChevronDown, KeyRound, Map as MapIcon, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/ui/toast-provider";
 import {
   formatDiagramColumnType,
@@ -117,6 +117,7 @@ type DiagramCanvasProps = {
     details?: { columnId?: string; relationshipId?: string; tab?: "table" | "columns" | "relationships" },
   ) => void;
   onSelectedTableIdsChange?: (tableIds: string[]) => void;
+  tableSelectionRevision?: number;
   onCanvasViewportScroll?: () => void;
   onLayoutChange?: (before: DiagramLayoutSnapshot, after: DiagramLayoutSnapshot) => void;
   onStageTableLayoutChanges?: (updates: Array<{ tableId: string } & PendingTableLayoutChange>) => void;
@@ -270,6 +271,7 @@ export function DiagramCanvas({
   onSelectRelationship,
   onSelectTable,
   onSelectedTableIdsChange,
+  tableSelectionRevision = 0,
   onCanvasViewportScroll,
   onLayoutChange,
   onStageTableLayoutChanges,
@@ -307,7 +309,27 @@ export function DiagramCanvas({
   const [textNotePositions, setTextNotePositions] = useState<Record<string, { x: number; y: number }>>({});
   const [textNoteSizes, setTextNoteSizes] = useState<Record<string, { width: number; height: number }>>({});
   const [sizes, setSizes] = useState<Record<string, { width: number; height: number }>>({});
-  const [focusedTableIds, setFocusedTableIds] = useState<Set<string>>(() => new Set());
+  const [focusedTableSelection, setFocusedTableSelection] = useState<{
+    ids: Set<string>;
+    revision: number;
+  }>(() => ({ ids: new Set(), revision: 0 }));
+  const tableSelectionRevisionRef = useRef(tableSelectionRevision);
+  useEffect(() => {
+    tableSelectionRevisionRef.current = tableSelectionRevision;
+  }, [tableSelectionRevision]);
+  // 좌측 메뉴·검색에서 tableSelectionRevision이 증가하면 이전 캔버스 다중 선택을 즉시 무효화한다.
+  const focusedTableIds = useMemo(
+    () => (focusedTableSelection.revision === tableSelectionRevision ? focusedTableSelection.ids : new Set<string>()),
+    [focusedTableSelection, tableSelectionRevision],
+  );
+  const setFocusedTableIds = useCallback((next: Set<string> | ((previous: Set<string>) => Set<string>)) => {
+    const activeRevision = tableSelectionRevisionRef.current;
+    setFocusedTableSelection((current) => {
+      const baseIds = current.revision === activeRevision ? current.ids : new Set<string>();
+      const nextIds = typeof next === "function" ? next(baseIds) : next;
+      return { ids: nextIds, revision: activeRevision };
+    });
+  }, []);
   const [selectedTextNoteId, setSelectedTextNoteId] = useState<string | null>(null);
   const [editingTextNote, setEditingTextNote] = useState<DiagramTextNote | null>(null);
   const [selectionBox, setSelectionBox] = useState<CanvasRect | null>(null);
@@ -556,7 +578,7 @@ export function DiagramCanvas({
     return () => {
       window.removeEventListener("keydown", handleTableClipboardShortcut);
     };
-  }, [canEdit, diagram, folderId, onStageDuplicateTable, selectedCanvasTableId, showToast]);
+  }, [canEdit, diagram, folderId, onStageDuplicateTable, selectedCanvasTableId, setFocusedTableIds, showToast]);
   useEffect(() => {
     function handleSelectedTableDeleteShortcut(event: KeyboardEvent) {
       if (!canEdit || !visibleDiagram || !folderId || relationshipToolActive) {
@@ -600,6 +622,7 @@ export function DiagramCanvas({
     onStageDeleteTables,
     relationshipToolActive,
     selectedTableId,
+    setFocusedTableIds,
     visibleDiagram,
   ]);
 
@@ -2286,8 +2309,13 @@ export function DiagramCanvas({
                   </style>
                 ) : null}
                 <div
-                  className="border-b border-border-subtle bg-surface-muted px-3 py-2"
+                  className="flex items-baseline gap-1.5 border-b border-border-subtle bg-surface-muted px-2.5 py-1.5"
                   data-canvas-table-header
+                  title={
+                    tableNameParts.secondary
+                      ? `${tableNameParts.primary} (${tableNameParts.secondary})`
+                      : tableNameParts.primary
+                  }
                   onDoubleClick={(event) => openTableTabFromDoubleClick(table.id, event)}
                   onPointerDown={(event) => {
                     if (event.detail > 1) {
@@ -2295,9 +2323,9 @@ export function DiagramCanvas({
                     }
                   }}
                 >
-                  <p className="truncate text-sm font-semibold">{tableNameParts.primary}</p>
+                  <p className="min-w-0 truncate text-[13px] font-bold leading-5 text-text-primary">{tableNameParts.primary}</p>
                   {tableNameParts.secondary ? (
-                    <p className="truncate font-mono text-[11px] text-text-muted">{tableNameParts.secondary}</p>
+                    <p className="min-w-0 shrink truncate text-[11px] font-medium leading-4 text-text-muted">{tableNameParts.secondary}</p>
                   ) : null}
                 </div>
                 <div className="divide-y divide-border-subtle">
@@ -2307,7 +2335,7 @@ export function DiagramCanvas({
 
                     return (
                       <div
-                        className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 py-1.5"
+                        className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 px-2.5 py-1"
                         data-canvas-column-row
                         data-column-id={column.id}
                         key={column.id}
@@ -2322,7 +2350,7 @@ export function DiagramCanvas({
                           {columnConstraintLabel ? (
                             <button
                               aria-label={`${column.name} 제약조건 관계 보기`}
-                              className="inline-flex size-4 items-center justify-center rounded text-accent hover:bg-accent-muted"
+                              className="inline-flex size-4 items-center justify-center rounded text-draft-gold hover:bg-[var(--draft-gold-bg)]"
                               data-canvas-constraint-trigger
                               onDoubleClick={(event) => openRelationshipsTabFromDoubleClick(table.id, event)}
                               onPointerDown={(event) => event.stopPropagation()}
@@ -2349,7 +2377,7 @@ export function DiagramCanvas({
                         <span className="min-w-0" title={columnNameParts.title}>
                           <span className="block truncate font-mono text-[11px] font-medium">{columnNameParts.primary}</span>
                         </span>
-                        <span className="truncate text-[11px] text-text-muted">{formatDiagramColumnType(column)}</span>
+                        <span className="truncate font-mono text-[11px] text-text-muted">{formatDiagramColumnType(column)}</span>
                       </div>
                     );
                   })}

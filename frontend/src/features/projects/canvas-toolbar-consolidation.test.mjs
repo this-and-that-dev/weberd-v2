@@ -386,7 +386,7 @@ test("canvas tool mode guidance appears in hover tooltips instead of a persisten
   assert.equal(controllerSource.includes("테이블 또는 컬럼 핸들을 선택해 관계를 생성합니다."), true);
   assert.equal(controllerSource.includes("description="), true);
   assert.equal(controllerSource.includes("group-hover:opacity-100"), true);
-  assert.equal(controllerSource.includes("group-focus-within:opacity-100"), true);
+  assert.equal(controllerSource.includes("group-focus-within:opacity-100"), false);
   assert.equal(controllerSource.includes("!isOpen && description ?"), true);
   assert.equal(controllerSource.includes("fixed left-2 right-2 top-[6.75rem]"), true);
   assert.equal(controllerSource.includes("lg:left-full lg:right-auto lg:top-1/2"), true);
@@ -947,7 +947,9 @@ test("canvas tool explanations appear below the mobile toolbar and beside the de
   assert.equal(controllerSource.includes("activeCanvasToolMenuButtonClass"), true);
   assert.equal(controllerSource.includes("CanvasToolOptionTooltip"), true);
   assert.equal(controllerSource.includes("canvasToolOptionTooltipClass"), true);
-  assert.equal(controllerSource.includes("peer-hover:opacity-100 peer-focus:opacity-100"), true);
+  assert.equal(controllerSource.includes("peer-hover:opacity-100"), true);
+  assert.equal(controllerSource.includes("group-focus-within:opacity-100"), false);
+  assert.equal(controllerSource.includes("peer-focus:opacity-100"), false);
   assert.equal(controllerSource.includes("className={`peer ${isSelected ? activeCanvasToolMenuButtonClass : canvasToolMenuButtonClass}`"), true);
   assert.equal(controllerSource.includes("relationshipOptionDescriptions"), true);
   assert.equal(controllerSource.includes("relationshipOptionDescriptions[option]"), true);

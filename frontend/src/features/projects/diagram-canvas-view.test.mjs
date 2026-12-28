@@ -131,11 +131,11 @@ test("computes minimap bounds with node size padding", () => {
 
   assert.deepEqual(bounds, {
     height: 300 + tableNodeHeight + 20 - 60,
-    maxX: 740,
+    maxX: 460 + tableNodeWidth + 20,
     maxY: 300 + tableNodeHeight + 20,
     minX: 80,
     minY: 60,
-    width: 660,
+    width: 460 + tableNodeWidth + 20 - 80,
   });
 });
 
@@ -180,7 +180,7 @@ test("resizes table nodes within supported bounds", () => {
     }),
     {
       height: 170,
-      width: 220,
+      width: 196,
     },
   );
 
@@ -200,9 +200,9 @@ test("resizes table nodes within supported bounds", () => {
 });
 
 test("keeps at least three table columns visible when shrinking", () => {
-  assert.equal(getMinimumTableNodeHeight({ columnCount: 0 }), 120);
-  assert.equal(getMinimumTableNodeHeight({ columnCount: 2 }), 120);
-  assert.equal(getMinimumTableNodeHeight({ columnCount: 9 }), 171);
+  assert.equal(getMinimumTableNodeHeight({ columnCount: 0 }), 96);
+  assert.equal(getMinimumTableNodeHeight({ columnCount: 2 }), 96);
+  assert.equal(getMinimumTableNodeHeight({ columnCount: 9 }), 133);
 
   assert.deepEqual(
     getNextTableNodeSize({
@@ -213,7 +213,7 @@ test("keeps at least three table columns visible when shrinking", () => {
       startWidth: 260,
     }),
     {
-      height: 171,
+      height: 133,
       width: 260,
     },
   );
@@ -231,7 +231,7 @@ test("reveals hidden table columns as node height grows", () => {
   assert.equal(
     getVisibleTableColumnCount({
       columnCount: 9,
-      nodeHeight: 318,
+      nodeHeight: 258,
     }),
     8,
   );
@@ -239,7 +239,7 @@ test("reveals hidden table columns as node height grows", () => {
   assert.equal(
     getVisibleTableColumnCount({
       columnCount: 9,
-      nodeHeight: 350,
+      nodeHeight: 300,
     }),
     9,
   );
@@ -249,7 +249,7 @@ test("reveals hidden table columns as node height grows", () => {
       columnCount: 16,
       nodeHeight: 520,
     }),
-    14,
+    16,
   );
 });
 
@@ -402,12 +402,12 @@ test("places relationship line endpoints on table edges", () => {
       target: { x: 460, y: 80 },
     }),
     {
-      sourceX: 360,
-      sourceY: 126,
+      sourceX: 328,
+      sourceY: 118,
       targetX: 460,
-      targetY: 126,
-      labelX: 410,
-      labelY: 144,
+      targetY: 118,
+      labelX: 394,
+      labelY: 118,
       labelHeight: 22,
       labelRadius: 11,
       labelWidth: 42,
@@ -425,12 +425,12 @@ test("offsets only the many-side marker away from table edges", () => {
       target: { x: 460, y: 80 },
     }),
     {
-      sourceX: 374,
-      sourceY: 126,
+      sourceX: 342,
+      sourceY: 118,
       targetX: 460,
-      targetY: 126,
-      labelX: 417,
-      labelY: 144,
+      targetY: 118,
+      labelX: 401,
+      labelY: 136,
       labelHeight: 22,
       labelRadius: 11,
       labelWidth: 42,
@@ -447,12 +447,12 @@ test("places relationship line endpoints on dynamic table heights", () => {
       target: { x: 460, y: 80, height: 292 },
     }),
     {
-      sourceX: 360,
+      sourceX: 328,
       sourceY: 226,
       targetX: 460,
       targetY: 226,
-      labelX: 410,
-      labelY: 244,
+      labelX: 394,
+      labelY: 226,
       labelHeight: 22,
       labelRadius: 11,
       labelWidth: 42,
@@ -469,12 +469,12 @@ test("keeps relationship labels centered on long lines", () => {
       target: { x: 760, y: 80 },
     }),
     {
-      sourceX: 360,
-      sourceY: 126,
+      sourceX: 328,
+      sourceY: 118,
       targetX: 760,
-      targetY: 126,
-      labelX: 560,
-      labelY: 126,
+      targetY: 118,
+      labelX: 544,
+      labelY: 118,
       labelHeight: 22,
       labelRadius: 11,
       labelWidth: 42,

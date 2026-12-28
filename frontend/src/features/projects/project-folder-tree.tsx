@@ -39,6 +39,7 @@ type ProjectFolderTreeProps = {
   createTableAction: CreateTableAction;
   deleteFolderAction: FormAction;
   folders: ProjectFolderTreeItem[];
+  onOpenTableDetails?: (folderId: string, tableId: string) => void;
   onSelectFolder?: (folderId: string) => void;
   onSelectTable?: (folderId: string, tableId: string) => void;
   projectId: string;
@@ -52,6 +53,7 @@ export function ProjectFolderTree({
   createTableAction,
   deleteFolderAction,
   folders,
+  onOpenTableDetails,
   onSelectFolder,
   onSelectTable,
   projectId,
@@ -68,6 +70,11 @@ export function ProjectFolderTree({
   function selectTable(folderId: string, tableId: string) {
     setExpandedFolderId(folderId);
     onSelectTable?.(folderId, tableId);
+  }
+
+  function openTableDetails(folderId: string, tableId: string) {
+    setExpandedFolderId(folderId);
+    onOpenTableDetails?.(folderId, tableId);
   }
 
   function toggleTablePanel(folderId: string) {
@@ -94,6 +101,7 @@ export function ProjectFolderTree({
         const isSelected = folder.id === selectedFolderId;
         const isExpanded = expandedFolderId === folder.id;
         const folderClassName = [
+          "transition-[padding,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           isSelected ? "bg-accent-muted" : "",
           isExpanded ? "pb-3" : "",
         ].filter(Boolean).join(" ");
@@ -156,72 +164,82 @@ export function ProjectFolderTree({
               </div>
             </div>
 
-            {isExpanded ? (
-              <div id={tableListId} className="mx-3 rounded-md border border-border-subtle bg-surface">
-                <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-3 py-2">
-                  <p
-                    aria-label={`${folder.name} 업무 테이블`}
-                    className="grid min-w-0 gap-0.5"
-                    title={`${folder.name} 업무 테이블`}
-                  >
-                    <span className="text-xs font-semibold text-text-secondary">테이블</span>
-                    <span className="text-[11px] text-text-muted">테이블 {folder.tables.length}개</span>
-                  </p>
-                  {canEdit ? (
-                    <CreateTableMenu
-                      createTableAction={createTableAction}
-                      folderId={folder.id}
-                      projectId={projectId}
-                      variant="inline"
-                    />
-                  ) : null}
-                </div>
-                {folder.tables.length > 0 ? (
-                  <div className="space-y-1 p-2 pb-4">
-                    {folder.tables.map((table) => (
-                      <FolderSelectionControl
-                        className={`grid w-full rounded-md px-2 py-2 text-left hover:bg-surface-muted ${
-                          selectedTableId === table.id ? "bg-surface" : ""
-                        }`}
-                        href={`/projects/${projectId}?folderId=${folder.id}&tableId=${table.id}`}
-                        key={table.id}
-                        loadingDescription="선택한 테이블 정보를 준비하고 있습니다."
-                        onSelect={onSelectTable ? () => selectTable(folder.id, table.id) : undefined}
-                      >
-                        <span className="grid min-w-0 gap-0.5">
-                          <span className="truncate text-xs font-semibold" title={table.displayName || table.name}>
-                            {table.displayName || table.name}
-                          </span>
-                          {table.displayName ? (
-                            <span className="truncate font-mono text-[11px] text-text-muted" title={table.name}>
-                              {table.name}
-                            </span>
-                          ) : null}
-                        </span>
-                        <span className="text-xs text-text-muted">컬럼 {table.columnCount}개</span>
-                      </FolderSelectionControl>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="m-2 mb-4 rounded-md border border-dashed border-border px-3 py-4">
-                    <p className="text-xs font-semibold text-text-secondary">아직 테이블이 없습니다.</p>
-                    <p className="mt-1 text-xs text-text-muted">
-                      {canEdit ? "첫 테이블을 만들어 ERD 작업을 시작하세요." : "조회 가능한 테이블이 아직 없습니다."}
+            <div
+              aria-hidden={!isExpanded}
+              className={`grid transition-[grid-template-rows,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                isExpanded ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
+              }`}
+              id={tableListId}
+              inert={!isExpanded}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className="mx-3 rounded-md border border-border-subtle bg-surface">
+                  <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-3 py-2">
+                    <p
+                      aria-label={`${folder.name} 업무 테이블`}
+                      className="grid min-w-0 gap-0.5"
+                      title={`${folder.name} 업무 테이블`}
+                    >
+                      <span className="text-xs font-semibold text-text-secondary">테이블</span>
+                      <span className="text-[11px] text-text-muted">테이블 {folder.tables.length}개</span>
                     </p>
                     {canEdit ? (
-                      <div className="mt-3">
-                        <CreateTableMenu
-                          createTableAction={createTableAction}
-                          folderId={folder.id}
-                          projectId={projectId}
-                          variant="primary"
-                        />
-                      </div>
+                      <CreateTableMenu
+                        createTableAction={createTableAction}
+                        folderId={folder.id}
+                        projectId={projectId}
+                        variant="inline"
+                      />
                     ) : null}
                   </div>
-                )}
+                  {folder.tables.length > 0 ? (
+                    <div className="space-y-1 p-2 pb-4">
+                      {folder.tables.map((table) => (
+                        <FolderSelectionControl
+                          className={`grid w-full rounded-md px-2 py-2 text-left hover:bg-surface-muted ${
+                            selectedTableId === table.id ? "bg-accent-muted text-accent" : ""
+                          }`}
+                          href={`/projects/${projectId}?folderId=${folder.id}&tableId=${table.id}`}
+                          key={table.id}
+                          loadingDescription="선택한 테이블 정보를 준비하고 있습니다."
+                          onDoubleClick={onOpenTableDetails ? () => openTableDetails(folder.id, table.id) : undefined}
+                          onSelect={onSelectTable ? () => selectTable(folder.id, table.id) : undefined}
+                        >
+                          <span className="grid min-w-0 gap-0.5">
+                            <span className="truncate text-xs font-semibold" title={table.displayName || table.name}>
+                              {table.displayName || table.name}
+                            </span>
+                            {table.displayName ? (
+                              <span className="truncate font-mono text-[11px] text-text-muted" title={table.name}>
+                                {table.name}
+                              </span>
+                            ) : null}
+                          </span>
+                          <span className="text-xs text-text-muted">컬럼 {table.columnCount}개</span>
+                        </FolderSelectionControl>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="m-2 mb-4 rounded-md border border-dashed border-border px-3 py-4">
+                      <p className="text-xs font-semibold text-text-secondary">아직 테이블이 없습니다.</p>
+                      <p className="mt-1 text-xs text-text-muted">
+                        {canEdit ? "첫 테이블을 만들어 ERD 작업을 시작하세요." : "조회 가능한 테이블이 아직 없습니다."}
+                      </p>
+                      {canEdit ? (
+                        <div className="mt-3">
+                          <CreateTableMenu
+                            createTableAction={createTableAction}
+                            folderId={folder.id}
+                            projectId={projectId}
+                            variant="primary"
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
               </div>
-            ) : null}
+            </div>
           </div>
         );
       })}
@@ -234,17 +252,19 @@ function FolderSelectionControl({
   className,
   href,
   loadingDescription,
+  onDoubleClick,
   onSelect,
 }: {
   children: ReactNode;
   className: string;
   href: string;
   loadingDescription: string;
+  onDoubleClick?: () => void;
   onSelect?: () => void;
 }) {
   if (onSelect) {
     return (
-      <button className={className} type="button" onClick={onSelect}>
+      <button className={className} type="button" onClick={onSelect} onDoubleClick={onDoubleClick}>
         {children}
       </button>
     );
@@ -269,11 +289,13 @@ function FolderActionMenu({
   updateFolderAction: FormAction;
 }) {
   const [isFolderActionPanelOpen, setIsFolderActionPanelOpen] = useState(false);
+  const [isDeleteConfirmed, setIsDeleteConfirmed] = useState(false);
   const { panelAnchor, triggerRef, updatePanelAnchor } = useFlyoutPanelAnchor(isFolderActionPanelOpen);
 
   function toggleFolderActionPanel() {
     const nextIsOpen = !isFolderActionPanelOpen;
     setIsFolderActionPanelOpen(nextIsOpen);
+    setIsDeleteConfirmed(false);
     if (nextIsOpen) {
       updatePanelAnchor();
     }
@@ -281,6 +303,7 @@ function FolderActionMenu({
 
   function closeFolderActionPanel() {
     setIsFolderActionPanelOpen(false);
+    setIsDeleteConfirmed(false);
   }
 
   return (
@@ -349,7 +372,7 @@ function FolderActionMenu({
               >
                 취소
               </button>
-              <button className="h-9 rounded-md bg-accent px-3 text-sm font-semibold text-white hover:bg-blue-700" type="submit">
+              <button className="h-9 rounded-md bg-accent px-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover" type="submit">
                 저장
               </button>
             </div>
@@ -357,11 +380,25 @@ function FolderActionMenu({
           <form action={deleteFolderAction} className="mt-3 grid gap-2 border-t border-border-subtle pt-3">
             <input name="projectId" type="hidden" value={projectId} />
             <input name="folderId" type="hidden" value={folder.id} />
-            <label className="flex items-start gap-2 text-xs leading-5 text-text-muted">
-              <input className="mt-1" name="confirmed" type="checkbox" />
+            <label className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-text-muted">
+              <input
+                checked={isDeleteConfirmed}
+                className="mt-1 cursor-pointer"
+                name="confirmed"
+                onChange={(event) => setIsDeleteConfirmed(event.currentTarget.checked)}
+                type="checkbox"
+              />
               테이블 {folder.tableCount}개, 관계 {folder.relationshipCount}개 삭제를 확인합니다.
             </label>
-            <button className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[var(--danger-border)] px-3 text-sm font-medium text-[var(--danger-text)] hover:bg-[var(--danger-bg)]" type="submit">
+            <button
+              className={
+                isDeleteConfirmed
+                  ? "inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[var(--danger-border)] bg-surface px-3 text-sm font-medium text-[var(--danger-text)] transition-colors hover:bg-[var(--danger-bg)]"
+                  : "inline-flex h-9 cursor-not-allowed items-center justify-center gap-2 rounded-md border border-border-subtle bg-surface-muted px-3 text-sm font-medium text-text-muted opacity-60"
+              }
+              disabled={!isDeleteConfirmed}
+              type="submit"
+            >
               <Trash2 size={14} aria-hidden />
               삭제
             </button>

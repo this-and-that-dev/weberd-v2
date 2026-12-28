@@ -13,6 +13,7 @@ const workspaceClientSource = readFileSync(new URL("./project-workspace-client.t
 const projectHeaderSource = readFileSync(new URL("./project-header.tsx", import.meta.url), "utf8");
 const sidebarCollapseSource = readFileSync(new URL("./project-sidebar-collapse.mjs", import.meta.url), "utf8");
 const sidebarToggleSource = readFileSync(new URL("./project-sidebar-toggle-button.tsx", import.meta.url), "utf8");
+const canvasZoomControllerSource = readFileSync(new URL("./canvas-zoom-controller.tsx", import.meta.url), "utf8");
 
 function getFunctionBody(source, functionName) {
   const start = source.indexOf(`function ${functionName}`);
@@ -25,7 +26,8 @@ function getFunctionBody(source, functionName) {
 }
 
 test("uses the full folder panel width when the project sidebar is expanded", () => {
-  assert.equal(getProjectWorkspaceGridColumns(false), "minmax(220px, 260px) minmax(0, 1fr)");
+  assert.equal(getProjectWorkspaceGridColumns(false), "260px minmax(0, 1fr)");
+  assert.equal(workspaceSource.includes("transition-[grid-template-columns]"), true);
 });
 
 test("uses a folder quick-jump rail when the project sidebar is collapsed", () => {
@@ -36,7 +38,7 @@ test("keeps the same collapsed rail width when there are no folder quick jumps",
   assert.equal(getProjectWorkspaceGridColumns(true), "88px minmax(0, 1fr)");
   assert.equal(workspaceSource.includes("const hasCollapsedFolderItems = collapsedFolderItems.length > 0;"), true);
   assert.equal(workspaceSource.includes("getProjectWorkspaceGridColumns(shouldShowCollapsedSidebar)"), true);
-  assert.equal(workspaceSource.includes("const collapsedFolderItemBaseClassName = `group ${collapsedFolderItemOffsetClass} flex min-h-[46px]"), true);
+  assert.equal(workspaceSource.includes('const collapsedFolderItemBaseClassName = "group mx-1.5 flex min-h-[46px]'), true);
   assert.equal(workspaceSource.includes("className={`${collapsedFolderItemBaseClassName} ${"), true);
   assert.equal(workspaceSource.includes("className={`${collapsedFolderItemBaseClassName} cursor-default border-transparent bg-transparent opacity-70`"), true);
   assert.equal(workspaceSource.includes("폴더 없음"), true);
@@ -58,7 +60,7 @@ test("collapsed project sidebar keeps visible folder jump buttons", () => {
   assert.equal(workspaceSource.includes("FolderOpen"), true);
   assert.equal(workspaceSource.includes('aria-label={`${item.name} 업무 폴더로 이동`}'), true);
   assert.equal(workspaceSource.includes("selectedFolderId === item.id"), true);
-  assert.equal(workspaceSource.includes("mr-6 ml-0"), true);
+  assert.equal(workspaceSource.includes("mx-1.5"), true);
   assert.equal(workspaceSource.includes("rounded-lg border px-0.5"), true);
   assert.equal(workspaceSource.includes("border-border-subtle bg-surface"), true);
   assert.equal(workspaceSource.includes("shadow-[inset_3px_0_0_var(--accent)]"), false);
@@ -80,7 +82,7 @@ test("collapsed project sidebar keeps visible folder jump buttons", () => {
 
 test("project workspace switches to a one-column layout below desktop width", () => {
   assert.equal(workspaceSource.includes("flex h-full min-h-0 min-w-0 flex-col overflow-hidden"), true);
-  assert.equal(workspaceSource.includes("lg:grid lg:min-w-[1040px]"), true);
+  assert.equal(workspaceSource.includes("lg:grid lg:min-w-[1008px]"), true);
   assert.equal(workspaceSource.includes("hidden lg:flex lg:max-h-none lg:border-r"), true);
   assert.equal(workspaceSource.includes("max-h-[42dvh]"), false);
   assert.equal(workspaceSource.includes("lg:max-h-none"), true);
@@ -106,7 +108,7 @@ test("expanded project sidebar uses a floating create-folder panel", () => {
   assert.equal(workspaceClientSource.includes('aria-label="새 업무 폴더 패널 닫기"'), true);
   assert.equal(workspaceClientSource.includes('absolute left-[calc(100%+0.75rem)] top-0 z-30'), true);
   assert.equal(workspaceClientSource.includes('w-72 rounded-md border border-border-subtle bg-surface p-3 shadow-lg'), true);
-  assert.equal(workspaceClientSource.includes('className="relative mr-6"'), true);
+  assert.equal(workspaceClientSource.includes('className="relative"'), true);
   assert.equal(workspaceClientSource.includes("CreateFolderPanel"), true);
   assert.equal(workspaceClientSource.includes("<textarea"), true);
   assert.equal(workspaceClientSource.includes("min-h-20"), true);
@@ -126,7 +128,7 @@ test("expanded project sidebar has actions above the table search field", () => 
   assert.equal(workspaceClientSource.includes('aria-label="새 업무 폴더"'), true);
   assert.equal(workspaceClientSource.includes('aria-label="현재 업무 DDL 생성"'), true);
   assert.equal(workspaceClientSource.indexOf('aria-label="현재 업무 DDL 생성"') < workspaceClientSource.indexOf('aria-label="테이블 또는 컬럼 검색"'), true);
-  assert.equal(workspaceClientSource.includes('className={`${shouldShowSidebarActions ? "mt-2" : ""} mr-6 flex h-8 w-auto'), true);
+  assert.equal(workspaceClientSource.includes('className={`${shouldShowSidebarActions ? "mt-2" : ""} flex h-8 w-auto'), true);
   assert.equal(workspaceClientSource.includes('aria-label="테이블 또는 컬럼 검색"'), true);
   assert.equal(workspaceClientSource.includes('placeholder="테이블 검색"'), true);
   assert.equal(workspaceClientSource.includes("Search size={14}"), true);
@@ -189,35 +191,27 @@ test("mobile project header exposes folder table actions outside the canvas area
   assert.equal(workspaceClientSource.includes('className="fixed inset-x-2 top-16 z-50 rounded-md border border-border-subtle bg-surface p-3 shadow-lg lg:hidden"'), false);
 });
 
-test("project sidebar toggle is exposed as a folded paper handle on the panel edge", () => {
+test("project sidebar toggle is exposed at the top of the canvas toolbar above select mode", () => {
   assert.equal(projectHeaderSource.includes("ProjectSidebarToggleButton"), false);
   assert.equal(workspaceClientSource.includes("ProjectSidebarToggleButton"), false);
-  assert.equal(workspaceSource.includes("ProjectSidebarToggleButton"), true);
-  assert.equal(workspaceSource.includes("absolute right-[-4px] top-6 z-20"), true);
-  assert.equal(workspaceSource.includes("h-12 w-6"), true);
-  assert.equal(workspaceSource.includes("rounded-r-lg rounded-l-sm"), true);
-  assert.equal(workspaceSource.includes("border-l-0"), true);
-  assert.equal(workspaceSource.includes("bg-surface/45"), true);
-  assert.equal(workspaceSource.includes("backdrop-blur-sm"), true);
-  assert.equal(workspaceSource.includes("shadow-[inset_0_1px_0_rgb(255_255_255_/_0.45),0_1px_2px_rgb(15_23_42_/_0.16)]"), true);
-  assert.equal(workspaceSource.includes("shadow-[inset_1px_1px_0_rgb(255_255_255_/_0.45),0_1px_2px_rgb(15_23_42_/_0.16)]"), false);
-  assert.equal(workspaceSource.includes("showIcon={false}"), true);
-  assert.equal(workspaceSource.includes("before:text-[15px]"), true);
-  assert.equal(workspaceSource.includes("before:content-['‹']"), true);
-  assert.equal(workspaceSource.includes("data-[collapsed=true]:before:content-['›']"), true);
+  assert.equal(workspaceSource.includes("ProjectSidebarToggleButton"), false);
+  assert.equal(canvasZoomControllerSource.includes("ProjectSidebarToggleButton"), true);
+  assert.equal(
+    canvasZoomControllerSource.indexOf("<ProjectSidebarToggleButton") <
+      canvasZoomControllerSource.indexOf('title="선택/편집 모드"'),
+    true,
+  );
   assert.equal(sidebarToggleSource.includes("showIcon = true"), true);
   assert.equal(sidebarToggleSource.includes("showIcon ? ("), true);
-  assert.equal(workspaceClientSource.includes('className="relative mr-6"'), true);
-  assert.equal(workspaceClientSource.includes('className={`${shouldShowSidebarActions ? "mt-2" : ""} mr-6 flex h-8 w-auto'), true);
+  assert.equal(workspaceClientSource.includes('className="relative"'), true);
+  assert.equal(workspaceClientSource.includes('className={`${shouldShowSidebarActions ? "mt-2" : ""} flex h-8 w-auto'), true);
   assert.equal(workspaceClientSource.includes('className={`grid min-w-0 flex-1 gap-2'), true);
   assert.equal(workspaceSource.includes("border-b border-border-subtle pb-2"), false);
 });
 
-test("project sidebar toggle is hidden while workspace fullscreen is active", () => {
-  assert.equal(workspaceSource.includes("{!isWorkspaceFullscreen ? ("), true);
-  assert.equal(workspaceSource.includes("<ProjectSidebarToggleButton"), true);
-  assert.equal(workspaceSource.includes('const collapsedFolderItemOffsetClass = isWorkspaceFullscreen ? "mx-0" : "mr-6 ml-0"'), true);
-  assert.equal(workspaceSource.includes("group ${collapsedFolderItemOffsetClass} flex"), true);
+test("project sidebar stays collapsed while workspace fullscreen is active", () => {
+  assert.equal(workspaceSource.includes("const shouldShowCollapsedSidebar = isWorkspaceFullscreen || isSidebarCollapsed;"), true);
+  assert.equal(workspaceSource.includes("collapsedFolderItemBaseClassName"), true);
 });
 
 test("project sidebar exposes DDL generation for the selected folder diagram", () => {

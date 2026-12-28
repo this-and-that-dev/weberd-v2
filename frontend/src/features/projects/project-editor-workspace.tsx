@@ -10,7 +10,6 @@ import {
   readProjectSidebarCollapsed,
   readProjectWorkspaceFullscreen,
 } from "@/features/projects/project-sidebar-collapse.mjs";
-import { ProjectSidebarToggleButton } from "@/features/projects/project-sidebar-toggle-button";
 
 type CollapsedFolderItem = {
   id: string;
@@ -39,10 +38,10 @@ export function ProjectEditorWorkspace({
   const shouldShowCollapsedSidebar = isWorkspaceFullscreen || isSidebarCollapsed;
   const hasCollapsedFolderItems = collapsedFolderItems.length > 0;
   const workspaceClassName = isWorkspaceFullscreen
-    ? "fixed inset-0 z-50 grid min-h-0 min-w-0 overflow-hidden bg-surface"
-    : "flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface lg:grid lg:min-w-[1040px]";
-  const collapsedFolderItemOffsetClass = isWorkspaceFullscreen ? "mx-0" : "mr-6 ml-0";
-  const collapsedFolderItemBaseClassName = `group ${collapsedFolderItemOffsetClass} flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-lg border px-0.5 transition`;
+    ? "fixed inset-0 z-50 grid min-h-0 min-w-0 overflow-hidden bg-surface transition-[grid-template-columns] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+    // 1024px(lg) 뷰포트에서 바깥 p-2(좌우 16px)를 제외한 1008px에 맞춰 우측 배지·미니맵 잘림을 방지한다.
+    : "flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface transition-[grid-template-columns] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:grid lg:min-w-[1008px]";
+  const collapsedFolderItemBaseClassName = "group mx-1.5 flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-lg border px-0.5 transition";
 
   return (
     <section
@@ -56,14 +55,8 @@ export function ProjectEditorWorkspace({
         }`}
         data-collapsed={shouldShowCollapsedSidebar}
       >
-        {!isWorkspaceFullscreen ? (
-          <ProjectSidebarToggleButton
-            className="absolute right-[-4px] top-6 z-20 inline-flex h-12 w-6 items-center justify-center rounded-r-lg rounded-l-sm border border-l-0 border-border-subtle bg-surface/45 text-text-secondary shadow-[inset_0_1px_0_rgb(255_255_255_/_0.45),0_1px_2px_rgb(15_23_42_/_0.16)] backdrop-blur-sm transition before:text-[15px] before:font-black before:content-['‹'] data-[collapsed=true]:before:content-['›'] hover:border-accent hover:bg-surface/65 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary"
-            showIcon={false}
-          />
-        ) : null}
         {shouldShowCollapsedSidebar ? (
-          <div className="flex h-full flex-col items-center gap-2 bg-surface-muted px-0 py-2">
+          <div className="flex h-full w-full flex-col items-center gap-2 overflow-hidden bg-surface-muted px-0 py-2 [animation:weberd-sidebar-fade_180ms_ease-out] motion-reduce:animate-none">
             {hasCollapsedFolderItems ? (
               <div className="grid w-full gap-1.5 overflow-y-auto pb-1 [scrollbar-gutter:stable]">
                 {collapsedFolderItems.map((item) => {
@@ -112,12 +105,13 @@ export function ProjectEditorWorkspace({
             )}
           </div>
         ) : (
-          <>
+          /* 새 업무 폴더 플로팅 패널이 패널 바깥으로 열릴 수 있도록 aside는 overflow-hidden을 쓰지 않는다. */
+          <div className="flex h-full min-h-0 w-full min-w-0 flex-col [animation:weberd-sidebar-fade_180ms_ease-out] motion-reduce:animate-none">
             <div className="border-b border-border-subtle p-3">
               {sidebarHeader}
             </div>
             <div className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">{sidebarBody}</div>
-          </>
+          </div>
         )}
       </aside>
 
