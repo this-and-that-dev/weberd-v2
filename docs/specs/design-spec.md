@@ -74,41 +74,44 @@ Acme Commerce / 주문 / 주문 도메인 ERD
 
 ### 5.1 톤
 
-제품 톤은 조용하고 정밀한 개발 도구에 가깝게 한다. 배경은 밝은 중립색을 기본으로 하고, 핵심 액션과 선택 상태에만 브랜드 색을 사용한다.
+제품 톤은 정밀한 설계 도면(Architectural Drafting)과 개발자 워크벤치에 가깝게 한다. 라이트 테마에서는 눈의 피로를 줄이는 웜 오프화이트/스톤 용지 톤을 기본으로 하고, 딥 네이비 잉크 텍스트, 코발트 블루 핵심 액션, 브랜드 심볼과 호응하는 드래프팅 골드 포인트를 절제해 사용한다. 다크 테마에서는 딥 아키텍처 잉크 배경 위에 따뜻한 오프화이트 텍스트와 선명한 구분선을 사용한다.
 
 ### 5.2 색상 토큰
 
-Tailwind CSS와 shadcn/ui 토큰을 기준으로 아래 의미 토큰을 정의한다.
+Tailwind CSS와 의미 토큰을 기준으로 아래 값을 정의한다. 모든 주요 액션과 선택 상태 텍스트는 WCAG AA(4.5:1 이상) 명도 대비를 유지한다.
 
-| 토큰 | 용도 | 권장값 |
-| --- | --- | --- |
-| `background` | 앱 전체 배경 | `#F8FAFC` |
-| `surface` | 패널, 표, 노드 배경 | `#FFFFFF` |
-| `surface-muted` | 비활성 또는 보조 영역 | `#F1F5F9` |
-| `border` | 구분선 | `#CBD5E1` |
-| `border-subtle` | 약한 구분선 | `#E2E8F0` |
-| `text-primary` | 주요 텍스트 | `#0F172A` |
-| `text-secondary` | 보조 텍스트 | `#475569` |
-| `text-muted` | 메타 정보 | `#64748B` |
-| `accent` | 선택, primary 액션 | `#2563EB` |
-| `accent-muted` | 선택 배경 | `#DBEAFE` |
-| `success` | 저장 완료 | `#16A34A` |
-| `warning` | 저장 지연, 주의 | `#D97706` |
-| `danger` | 삭제, 실패 | `#DC2626` |
-| `canvas-grid` | 캔버스 격자 | `#E2E8F0` |
+| 토큰 | 용도 | 라이트 권장값 | 다크 권장값 |
+| --- | --- | --- | --- |
+| `background` | 앱 전체 배경 (설계 용지/도면 바탕) | `#F6F4EF` | `#0F131A` |
+| `surface` | 패널, 표, 노드 배경 | `#FCFBF8` | `#161B24` |
+| `surface-muted` | 비활성 또는 보조 영역 | `#ECE8DF` | `#1F2633` |
+| `border` | 주요 구분선 | `#CFC8BA` | `#323C4D` |
+| `border-subtle` | 약한 구분선 | `#E2DDD2` | `#242C3B` |
+| `text-primary` | 주요 텍스트 (딥 잉크) | `#141923` | `#F3F1EB` |
+| `text-secondary` | 보조 텍스트 | `#464E5C` | `#C6C9D1` |
+| `text-muted` | 메타 정보 | `#555E6D` | `#B4BAC6` |
+| `accent` | 선택, primary 액션 (코발트 잉크) | `#1D4ED8` | `#2563EB` |
+| `accent-hover` | primary 액션 hover | `#1E40AF` | `#1D4ED8` |
+| `accent-muted` | 선택 배경 | `#E7EEFA` | `#1A2B4B` |
+| `draft-gold` | 브랜드 관계선, PK/도면 강조 포인트 | `#C58B22` | `#E2AC44` |
+| `success` | 저장 완료 | `#15803D` | `#22C55E` |
+| `warning` | 저장 지연, 주의 | `#B45309` | `#F59E0B` |
+| `danger` | 삭제, 실패 | `#B91C1C` | `#EF4444` |
+| `canvas-grid` | 캔버스 모눈 격자 | `#DDD6C8` | `#222A38` |
 
-색상은 단일 계열로 치우치지 않게 중립색을 기본으로 하고, DBMS 배지와 상태 표시에 제한적으로 보조 색상을 사용한다.
+색상은 단일 계열로 치우치지 않게 웜 중립색과 딥 잉크를 기본으로 하고, DBMS 배지와 상태 표시에 제한적으로 보조 색상을 사용한다.
 
 ### 5.3 다크 모드
 
-MVP에서는 다크 모드를 필수 범위로 두지 않는다. 단, 색상은 의미 토큰으로만 사용해 후속 다크 모드 도입이 가능하게 한다.
+라이트, 다크, 시스템 테마를 모두 지원하며, 모든 UI 색상은 의미 토큰을 통해 테마 전환 시 일관된 대비를 유지한다. 단, 비로그인 소개 페이지(`/intro`)는 라이트 테마로 고정한다.
 
 ## 6. 타이포그래피
 
-기본 폰트는 시스템 UI 폰트를 사용한다.
+기본 UI 폰트는 한국어와 기술 인터페이스 가독성이 높은 `IBM Plex Sans KR`(시스템 UI 폰트 폴백 포함)을 사용하고, 테이블 물리명·컬럼 타입·버전·수치 메타 정보에는 `JetBrains Mono`를 사용한다.
 
 ```css
-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-family: var(--font-sans), "IBM Plex Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-family: var(--font-mono), "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 ```
 
 타입 스케일:
