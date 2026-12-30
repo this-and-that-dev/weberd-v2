@@ -23,7 +23,12 @@ const cwmBusinessNameByPrefix: Record<string, string> = {
 function parseCwmXmiDocument(content: string): ErdExchangeDocument {
   const schemaMatch = content.match(/<CWMRDB:Schema\b([^>]*)>/);
   const schemaName = schemaMatch ? readXmlAttrs(schemaMatch[1]).name : "가져온 CWM XMI";
-  const simpleTypes = new Map<string, { name: string; length: number | null }>();
+  const simpleTypes = new Map<string, {
+    name: string;
+    length: number | null;
+    precision: number | null;
+    scale: number | null;
+  }>();
 
   for (const match of content.matchAll(/<CWMRDB:SQLSimpleType\b([^/>]*)\/>/g)) {
     const attrs = readXmlAttrs(match[1]);
@@ -32,6 +37,8 @@ function parseCwmXmiDocument(content: string): ErdExchangeDocument {
       simpleTypes.set(id, {
         name: normalizeCwmTypeName(attrs.name, id),
         length: numberOrNull(attrs.characterMaximumLength),
+        precision: numberOrNull(attrs.numericPrecision),
+        scale: numberOrNull(attrs.numericScale),
       });
     }
   }
@@ -63,15 +70,16 @@ function parseCwmXmiDocument(content: string): ErdExchangeDocument {
       const attrs = readXmlAttrs(match[1]);
       const key = attrs["xmi.id"] ?? `${tableKey}_c${columnIndex + 1}`;
       const typeInfo = attrs.type ? simpleTypes.get(attrs.type) : null;
-      const length = numberOrNull(attrs.length) ?? typeInfo?.length ?? null;
+      const typeName = typeInfo?.name ?? attrs.type ?? "unknown";
+      const { length, precision, scale } = resolveCwmColumnDimensions(typeName, attrs, typeInfo);
       const column = {
         key,
         name: attrs.name ?? key,
         displayName: null,
-        type: typeInfo?.name ?? attrs.type ?? "unknown",
+        type: typeName,
         length,
-        precision: null,
-        scale: null,
+        precision,
+        scale,
         nullable: attrs.isNullable !== "columnNoNulls",
         defaultValue: null,
         description: columnDescriptionByKey.get(key) ?? null,
@@ -194,24 +202,7 @@ function parseCwmXmiDocument(content: string): ErdExchangeDocument {
 
   tables.forEach(applyIdentifierColumnOrder);
 
-  const relationships = foreignKeys.flatMap((foreignKey) => {
-    const referencedColumnKeys = primaryKeyColumnsByKey.get(foreignKey.uniqueKey) ?? [];
-    return foreignKey.columnKeys.flatMap((foreignKeyColumnKey, index) => {
-      const referencedColumnKey = referencedColumnKeys[index] ?? referencedColumnKeys[0];
-      const referencedColumn = referencedColumnKey ? columnByKey.get(referencedColumnKey) : null;
-      if (!referencedColumn) {
-        return [];
-      }
-
-      return [{
-        key: foreignKey.key,
-        foreignKeyTableKey: foreignKey.tableKey,
-        foreignKeyColumnKey,
-        referencedTableKey: referencedColumn.tableKey,
-        referencedColumnKey,
-      }];
-    });
-  });
+  const relationships = resolveCwmForeignKeyRelationships(foreignKeys, primaryKeyColumnsByKey, columnByKey);
 
   return erdExchangeSchema.parse({
     version: 1,
@@ -233,6 +224,130 @@ function parseCwmXmiDocument(content: string): ErdExchangeDocument {
 function normalizeCwmTypeName(name: string | undefined, fallback: string) {
   const normalized = name?.trim();
   return normalized && normalized.length > 0 ? normalized : fallback;
+}
+
+function isNumericPrecisionType(typeName: string) {
+  const normalized = typeName.trim().toLocaleLowerCase("en-US");
+  return normalized === "numeric" || normalized === "decimal" || normalized === "number";
+}
+
+// Dataware Modeler 5는 numeric 자릿수를 characterMaximumLength/length에 기록하므로
+// 숫자형 또는 precision/scale 속성이 존재하는 컬럼은 length 대신 precision/scale로 정규화한다.
+function resolveCwmColumnDimensions(
+  typeName: string,
+  attrs: Record<string, string>,
+  typeInfo: { length: number | null; precision: number | null; scale: number | null } | null | undefined,
+) {
+  const rawLength = numberOrNull(attrs.length) ?? typeInfo?.length ?? null;
+  const rawPrecision = numberOrNull(attrs.precision) ?? typeInfo?.precision ?? null;
+  const rawScale = numberOrNull(attrs.scale) ?? typeInfo?.scale ?? null;
+
+  if (isNumericPrecisionType(typeName) || rawPrecision !== null || rawScale !== null) {
+    return {
+      length: null,
+      precision: rawPrecision ?? rawLength,
+      scale: rawScale,
+    };
+  }
+
+  return {
+    length: rawLength,
+    precision: null,
+    scale: null,
+  };
+}
+
+// Dataware Modeler 5는 복합 PK를 참조할 때 컬럼마다 개별 ForeignKey 태그를 생성해 같은 uniqueKey를 가리킨다.
+// (자식 테이블, uniqueKey) 단위로 묶은 뒤 컬럼명 일치 항목을 우선 1:1 매칭하고,
+// 이름이 다른 남은 컬럼은 아직 매칭되지 않은 부모 PK 컬럼에 순서대로 연결해 첫 컬럼 쏠림을 방지한다.
+function resolveCwmForeignKeyRelationships(
+  foreignKeys: { key: string; tableKey: string; columnKeys: string[]; uniqueKey: string }[],
+  primaryKeyColumnsByKey: Map<string, string[]>,
+  columnByKey: Map<string, { tableKey: string; column: ErdExchangeDocument["tables"][number]["columns"][number] }>,
+): ErdExchangeDocument["relationships"] {
+  const groupedForeignKeys = new Map<string, {
+    tableKey: string;
+    uniqueKey: string;
+    entries: { key: string; foreignKeyColumnKey: string }[];
+  }>();
+
+  for (const foreignKey of foreignKeys) {
+    const groupKey = `${foreignKey.tableKey}::${foreignKey.uniqueKey}`;
+    const existingGroup = groupedForeignKeys.get(groupKey);
+    const entries = foreignKey.columnKeys.map((foreignKeyColumnKey) => ({
+      key: foreignKey.key,
+      foreignKeyColumnKey,
+    }));
+
+    if (existingGroup) {
+      existingGroup.entries.push(...entries);
+    } else {
+      groupedForeignKeys.set(groupKey, {
+        tableKey: foreignKey.tableKey,
+        uniqueKey: foreignKey.uniqueKey,
+        entries,
+      });
+    }
+  }
+
+  const relationships: ErdExchangeDocument["relationships"] = [];
+
+  for (const group of groupedForeignKeys.values()) {
+    const referencedColumnKeys = primaryKeyColumnsByKey.get(group.uniqueKey) ?? [];
+    if (referencedColumnKeys.length === 0) {
+      continue;
+    }
+
+    const usedReferencedColumnKeys = new Set<string>();
+    const matchedReferencedByEntryIndex = new Map<number, string>();
+
+    // 1단계: 자식 컬럼명과 부모 PK 컬럼명이 대소문자 무시 기준으로 일치하는 항목을 우선 매칭한다.
+    group.entries.forEach((entry, entryIndex) => {
+      const childColumnName = columnByKey.get(entry.foreignKeyColumnKey)?.column.name.trim().toLocaleLowerCase("en-US");
+      if (!childColumnName) {
+        return;
+      }
+
+      const matchedParentKey = referencedColumnKeys.find((referencedColumnKey) => {
+        if (usedReferencedColumnKeys.has(referencedColumnKey)) {
+          return false;
+        }
+        const parentColumnName = columnByKey.get(referencedColumnKey)?.column.name.trim().toLocaleLowerCase("en-US");
+        return parentColumnName === childColumnName;
+      });
+
+      if (matchedParentKey) {
+        usedReferencedColumnKeys.add(matchedParentKey);
+        matchedReferencedByEntryIndex.set(entryIndex, matchedParentKey);
+      }
+    });
+
+    // 2단계: 이름이 다른 남은 FK 컬럼은 미매칭 부모 PK 컬럼에 순서대로 연결하고, 모두 소진된 경우에만 첫 PK 컬럼으로 폴백한다.
+    const remainingReferencedColumnKeys = referencedColumnKeys.filter(
+      (referencedColumnKey) => !usedReferencedColumnKeys.has(referencedColumnKey),
+    );
+    let remainingIndex = 0;
+
+    group.entries.forEach((entry, entryIndex) => {
+      const referencedColumnKey = matchedReferencedByEntryIndex.get(entryIndex)
+        ?? remainingReferencedColumnKeys[remainingIndex++]
+        ?? referencedColumnKeys[0];
+      const referencedColumn = referencedColumnKey ? columnByKey.get(referencedColumnKey) : null;
+      if (!referencedColumn) {
+        return;
+      }
+
+      relationships.push({
+        key: entry.key,
+        foreignKeyTableKey: group.tableKey,
+        foreignKeyColumnKey: entry.foreignKeyColumnKey,
+        referencedTableKey: referencedColumn.tableKey,
+        referencedColumnKey,
+      });
+    });
+  }
+
+  return relationships;
 }
 
 function applyIdentifierColumnOrder(table: ErdExchangeDocument["tables"][number]) {
@@ -320,7 +435,13 @@ export function parseCwmXmiDocuments(content: string): ErdExchangeDocument[] {
 
 export function serializeCwmXmiDocument(document: ErdExchangeDocument) {
   const typeIds = new Map<string, string>();
-  const typeEntries: { id: string; name: string; length: number | null }[] = [];
+  const typeEntries: {
+    id: string;
+    name: string;
+    length: number | null;
+    precision: number | null;
+    scale: number | null;
+  }[] = [];
   const primaryKeyByTableKey = new Map<string, string>();
   let nextId = 1;
 
@@ -331,10 +452,13 @@ export function serializeCwmXmiDocument(document: ErdExchangeDocument) {
   const tableIdByKey = new Map(document.tables.map((table) => [table.key, normalizeXmlId(table.key, allocateId)]));
   const columnIdByKey = new Map<string, string>();
 
+  const getTypeSignature = (column: ErdExchangeDocument["tables"][number]["columns"][number]) =>
+    `${column.type}:${column.length ?? ""}:${column.precision ?? ""}:${column.scale ?? ""}`;
+
   document.tables.forEach((table) => {
     table.columns.forEach((column) => {
       columnIdByKey.set(column.key, normalizeXmlId(column.key, allocateId));
-      const typeSignature = `${column.type}:${column.length ?? ""}`;
+      const typeSignature = getTypeSignature(column);
       if (!typeIds.has(typeSignature)) {
         const typeId = normalizeXmlId(`type_${typeIds.size + 1}`, allocateId);
         typeIds.set(typeSignature, typeId);
@@ -342,6 +466,8 @@ export function serializeCwmXmiDocument(document: ErdExchangeDocument) {
           id: typeId,
           name: column.type,
           length: column.length ?? null,
+          precision: column.precision ?? null,
+          scale: column.scale ?? null,
         });
       }
     });
@@ -351,10 +477,12 @@ export function serializeCwmXmiDocument(document: ErdExchangeDocument) {
     const tableId = tableIdByKey.get(table.key) ?? allocateId();
     const columnXml = table.columns.map((column) => {
       const columnId = columnIdByKey.get(column.key) ?? allocateId();
-      const typeId = typeIds.get(`${column.type}:${column.length ?? ""}`) ?? allocateId();
+      const typeId = typeIds.get(getTypeSignature(column)) ?? allocateId();
       const lengthAttr = column.length === null || column.length === undefined ? "" : ` length="${column.length}"`;
+      const precisionAttr = column.precision === null || column.precision === undefined ? "" : ` precision="${column.precision}"`;
+      const scaleAttr = column.scale === null || column.scale === undefined ? "" : ` scale="${column.scale}"`;
       const nullable = column.nullable ? "columnNullable" : "columnNoNulls";
-      return `                                <CWMRDB:Column xmi.id="${escapeXmlAttr(columnId)}" name="${escapeXmlAttr(column.name)}" isNullable="${nullable}" visibility="public"${lengthAttr} type="${escapeXmlAttr(typeId)}" owner="${escapeXmlAttr(tableId)}"/>`;
+      return `                                <CWMRDB:Column xmi.id="${escapeXmlAttr(columnId)}" name="${escapeXmlAttr(column.name)}" isNullable="${nullable}" visibility="public"${lengthAttr}${precisionAttr}${scaleAttr} type="${escapeXmlAttr(typeId)}" owner="${escapeXmlAttr(tableId)}"/>`;
     }).join("\n");
 
     const primaryKeyXml = table.constraints
@@ -419,7 +547,9 @@ export function serializeCwmXmiDocument(document: ErdExchangeDocument) {
 
   const typeXml = typeEntries.map((type) => {
     const lengthAttr = type.length === null ? "" : ` characterMaximumLength="${type.length}"`;
-    return `        <CWMRDB:SQLSimpleType xmi.id="${escapeXmlAttr(type.id)}" name="${escapeXmlAttr(type.name)}" visibility="public"${lengthAttr}/>`;
+    const precisionAttr = type.precision === null ? "" : ` numericPrecision="${type.precision}"`;
+    const scaleAttr = type.scale === null ? "" : ` numericScale="${type.scale}"`;
+    return `        <CWMRDB:SQLSimpleType xmi.id="${escapeXmlAttr(type.id)}" name="${escapeXmlAttr(type.name)}" visibility="public"${lengthAttr}${precisionAttr}${scaleAttr}/>`;
   }).join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE XMI SYSTEM "cwm.dtd">\n<XMI xmi.version="1.1" xmlns:CWM="org.omg.CWM1.0" xmlns:CWMRDB="org.omg.CWM1.0/Relational">\n    <XMI.header>\n        <XMI.documentation>\n            <XMI.exporter>Web ERD</XMI.exporter>\n            <XMI.exporterVersion>1.0</XMI.exporterVersion>\n        </XMI.documentation>\n        <XMI.metamodel xmi.name="CWM" xmi.version="1.0"/>\n    </XMI.header>\n    <XMI.content>\n        <CWMRDB:Catalog xmi.id="${escapeXmlAttr(catalogId)}" name="Model" visibility="public">\n            <CWM:Namespace.ownedElement>\n                <CWMRDB:Schema xmi.id="${escapeXmlAttr(schemaId)}" name="${escapeXmlAttr(document.folder.name)}" visibility="public" namespace="${escapeXmlAttr(catalogId)}">\n                    <CWM:Namespace.ownedElement>\n${tableXml}${indexXml ? `\n${indexXml}` : ""}\n                    </CWM:Namespace.ownedElement>\n                </CWMRDB:Schema>\n            </CWM:Namespace.ownedElement>\n        </CWMRDB:Catalog>\n${typeXml}\n    </XMI.content>\n</XMI>\n`;
