@@ -42,12 +42,14 @@ ERwin XML은 버전별 구조 차이가 있을 수 있으므로, 가져오기 �
 - 대상: Dataware Modeler 5가 내보낸 CWM 1.0 / CWMRDB Relational 기반 파일, DA#에서 사용하는 것으로 보이는 CWM XMI 기반 파일, 웹 ERD 관리 사이트가 CWM XMI 호환 구조로 내보낸 파일
 - 우선 추출 정보:
   - `CWMRDB:Table`로 표현된 테이블 물리명
-  - `CWMRDB:Column`으로 표현된 컬럼 물리명, 외부 포맷의 nullable, 타입 참조, 길이
-  - `CWMRDB:SQLSimpleType`으로 표현된 타입명과 길이 보조 정보
+  - `CWMRDB:Column`으로 표현된 컬럼 물리명, 외부 포맷의 nullable, 타입 참조, 길이, precision, scale
+  - `CWMRDB:SQLSimpleType`으로 표현된 타입명과 길이·precision·scale 보조 정보
   - `CWMRDB:PrimaryKey`, `CWMRDB:ForeignKey`, `CWMRDB:SQLIndex`로 표현된 PK, FK, Unique, Index 정보
   - tagged value 또는 확장 속성에 들어 있는 논리명, 설명, 타입 보조 정보가 있으면 후속 매핑 대상으로 둔다.
 
-CWM XMI는 도구별 확장 태그 차이가 크므로, 초기 버전은 Dataware Modeler 5 샘플에서 확인한 표준 CWMRDB 구조를 기준으로 매핑 규칙을 확정한다. 이 구조에는 논리명과 캔버스 좌표가 없을 수 있으므로 첫 버전은 물리명을 테이블명/컬럼명으로 저장하고, 표시명은 비워 두며, 좌표가 없는 테이블은 자동 배치를 적용한다. 표준 CWM 요소와 DA# 확장 태그가 동시에 존재할 경우 DA# 확장 태그를 우선 사용할 수 있게 후속 확장 포인트를 둔다. Dataware Modeler 5 샘플처럼 업무 메타데이터 없이 `Physical` 스키마 하나에 여러 업무 테이블이 섞여 있고 테이블명이 업무 접두어로 구분되는 경우에는 `Physical` 하나로 합치지 않고 테이블명의 첫 `_` 앞 축약어를 업무명으로 자동 생성한다. 지정된 축약어는 `OD`를 `주문`, `PY`를 `결제`, `GD`를 `상품`으로 변환하고, 지정되지 않은 축약어는 `PR`, `DS`, `EV`, `CT`, `SC`처럼 축약어 자체를 업무명으로 사용한다. 이때 업무 안에 포함된 테이블끼리 연결되는 관계만 해당 업무 ERD에 포함한다. 컬럼 순서는 원본 컬럼 태그 순서를 기본으로 하되, 동일 컬럼셋의 Unique Index가 PK 컬럼 순서를 더 명확하게 제공하는 경우 식별 컬럼을 해당 순서대로 먼저 배치하고 나머지 컬럼은 원본 순서를 유지한다. 내보내기는 가져오기에서 지원하는 CWMRDB 기준 CWM XMI 매핑과 같은 구조로 생성한다.
+CWM XMI는 도구별 확장 태그 차이가 크므로, 초기 버전은 Dataware Modeler 5 샘플에서 확인한 표준 CWMRDB 구조를 기준으로 매핑 규칙을 확정한다. 이 구조에는 논리명과 캔버스 좌표가 없을 수 있으므로 첫 버전은 물리명을 테이블명/컬럼명으로 저장하고, 표시명은 비워 두며, 좌표가 없는 테이블은 자동 배치를 적용한다. 표준 CWM 요소와 DA# 확장 태그가 동시에 존재할 경우 DA# 확장 태그를 우선 사용할 수 있게 후속 확장 포인트를 둔다. Dataware Modeler 5 샘플처럼 업무 메타데이터 없이 `Physical` 스키마 하나에 여러 업무 테이블이 섞여 있고 테이블명이 업무 접두어로 구분되는 경우에는 `Physical` 하나로 합치지 않고 테이블명의 첫 `_` 앞 축약어를 업무명으로 자동 생성한다. 지정된 축약어는 `OD`를 `주문`, `PY`를 `결제`, `GD`를 `상품`으로 변환하고, 지정되지 않은 축약어는 `PR`, `DS`, `EV`, `CT`, `SC`처럼 축약어 자체를 업무명으로 사용한다. 이때 업무 안에 포함된 테이블끼리 연결되는 관계만 해당 업무 ERD에 포함한다. 컬럼 순서는 원본 컬럼 태그 순서를 기본으로 하되, 동일 컬럼셋의 Unique Index가 PK 컬럼 순서를 더 명확하게 제공하는 경우 식별 컬럼을 해당 순서대로 먼저 배치하고 나머지 컬럼은 원본 순서를 유지한다.
+
+숫자형(`numeric`, `decimal`, `number`) 컬럼은 `CWMRDB:Column` 또는 `CWMRDB:SQLSimpleType`의 `precision`/`numericPrecision`(또는 Dataware Modeler 5가 자릿수 표기에 사용하는 `length`/`characterMaximumLength`)을 `precision`으로, `scale`/`numericScale`을 `scale`로 매핑하며, `length`는 비워 둔다. 복합 PK를 참조하는 외래키가 컬럼별 개별 `CWMRDB:ForeignKey` 태그로 나뉘어 동일한 `uniqueKey`를 가리키는 경우에는 같은 `(자식 테이블, uniqueKey)` 그룹 단위로 묶어 부모 PK 컬럼과 컬럼명(대소문자 무시)이 일치하는 컬럼을 우선 1:1 매칭하고, 이름이 다른 남은 컬럼은 아직 매칭되지 않은 부모 PK 컬럼 순서대로 매칭한다. 내보내기는 가져오기에서 지원하는 CWMRDB 기준 CWM XMI 매핑과 같은 구조로 생성하며 `precision`/`scale` 정보를 함께 직렬화한다.
 
 ### 3.3 JSON
 
@@ -362,6 +364,8 @@ DDL에는 업무 폴더 개념이 없으므로 가져오기 문서 1개로 변�
 - 가져오기 실패 시 업무 폴더, ERD 작업 공간, 테이블, 컬럼, 제약조건, 관계 중 일부만 남지 않는다.
 - 원본의 복합 PK, 복합 UK, 복합 INDEX가 제약조건 모델로 저장된다.
 - 원본의 FK 관계가 내부 관계 모델로 저장된다.
+- Dataware Modeler 5처럼 복합 PK를 참조하는 FK가 컬럼별 개별 `CWMRDB:ForeignKey` 태그로 분리된 CWM XMI를 가져올 때 각 자식 컬럼이 대응되는 부모 PK 컬럼에 정확히 매핑된다.
+- CWM XMI의 숫자형(`numeric`, `decimal`, `number`) 컬럼에 정의된 `precision`/`scale` 정보가 손실 없이 보존되며, 내보내기 후 다시 가져와도 유지된다.
 - 원본 좌표가 없는 경우 테이블 자동 배치가 적용된다.
 - 프로젝트 DBMS와 원본 DBMS가 다르면 경고가 표시된다.
 - 소유자와 편집자는 현재 업무 ERD를 ERwin XML, CWM XMI, JSON 파일로 내보낼 수 있다.
